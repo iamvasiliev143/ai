@@ -6,14 +6,37 @@ Project terms. A new term is added here first and only then used in documents, c
 
 | Term | Definition | Details |
 | --- | --- | --- |
+| Activation profile | A named set of agents (by tier, department or list) generated into runtimes and whose skills are linked; the session's context budget. | [Structure](organization/structure.md#activation-profiles) |
 | ADR | Architecture Decision Record — a record of an architecture decision: context, options, decision, consequences. | [ADR](adr/README.md) |
-| Agent | An executable AI agent profile with one zone of responsibility and a set of skills; canonical location — `.agents/agents/`. | [Agents](agents.md) |
+| Agent | An executable AI agent profile with one zone of responsibility, roles, skills, KPIs and a prompt template; canonical location — `.agents/agents/`. | [Agents](agents.md), [catalog](catalog/agents.md) |
+| Agent preamble | Operating rules shared by every agent, appended to generated agents; canonical location — `.agents/agent-preamble.md`. | [Preamble](../.agents/agent-preamble.md) |
 | Allowed files | Files and directories the task assignee may change. | [Workflow](agents.md#agent-task) |
+| Autonomy level | What an agent may do without a human: L0 advise, L1 draft, L2 implement, L3 coordinate; L4 operate is human-only. | [Autonomy levels](../policies/autonomy-levels.md) |
+| Brain entry | A typed, dated, owned knowledge record in `project-brain/` (pattern, anti-pattern, lesson, incident, report, release, design note, context). | [Project Brain](../project-brain/README.md#entry-format) |
 | Canonical document | The single document where a fact, number or rule lives; all others link to it. | [CONTRIBUTING](../CONTRIBUTING.md#documentation) |
-| Handoff report | Result, changed files, evidence of checks, limitations, open questions and the next owner. | [Workflow](agents.md#agent-task) |
+| Catalog | The generated roster of agents, roles and skills in `docs/catalog/`; never edited by hand. | [Agent catalog](catalog/agents.md) |
+| Consensus record | The council's output: tally, recommendation, conditions, vetoes, dissent and an empty human decision line. | [Template](../templates/council-record.md) |
+| Council | A chartered group of agents that recommends on a class of major decisions after blind positions, critique and a tally. | [Councils](organization/councils.md) |
+| Debate mode | Structured rounds between agents with opposing positions to expose the crux of a disagreement. | [Debate and consensus](organization/debate-and-consensus.md) |
+| Decision agent | A read-only agent that compares alternatives on a standard matrix and recommends with a confidence score; never writes code. | [Decision board](catalog/agents.md#decision-board) |
+| Decision record | A structured comparison of options with weights, scores, recommendation, confidence and reversal conditions. | [Template](../templates/decision-record.md) |
+| Department | A group of agents with a shared mission and a core lead. | [Structure](organization/structure.md#departments) |
+| Eval case | A reference task with input, expected result and rubric that proves an agent or skill works. | [Evals](../evals/README.md) |
+| Fallback agent | The core agent that covers an extended agent's zone when the extended agent is not in the active profile. | [Structure](organization/structure.md#activation-profiles) |
+| Handoff report | Result, changed files, evidence of checks, limitations, open questions and the next owner. | [Template](../templates/handoff-report.md) |
 | Independent review | A check of a result by another agent or human in a separate session with a fresh context; the author never approves their own change. | [Workflow](agents.md#workflow) |
-| MCP | Model Context Protocol — the protocol for connecting tools to agents; in this project — the GitHub and Notion servers. | [Rules and authority](agents.md#rules-and-authority) |
-| Skill | An agent's working method in `.agents/skills/<name>/SKILL.md`: steps with completion criteria ("Done when"), checks. | [Agents](agents.md) |
+| KPI | A metric from the metrics dictionary attached to an agent; targets are set by humans. | [Metrics](organization/metrics.md) |
+| Major decision | A decision classified in the approval matrix as requiring a council recommendation and a human approver. | [Approval matrix](../policies/approval-matrix.md) |
+| MCP | Model Context Protocol — the protocol for connecting tools to agents; none are connected by default; the product may build or connect servers via an ADR. | [MCP](../integrations/mcp.md) |
+| Playbook | Step-by-step response to an operational situation; humans act, agents assist. | [Playbooks](../playbooks/README.md) |
+| Project Brain | The persistent project knowledge: one search entry point over canonical documents plus typed entries. | [Project Brain](../project-brain/README.md) |
+| Quality gate | An automated command or evidence requirement a change must pass at a stage. | [Quality gates](../policies/quality-gates.md) |
+| Role | A job title the organization recognizes; served by exactly one agent. | [Role index](catalog/agents.md#role-index) |
+| Skill | An agent's reusable method in `.agents/skills/<name>/SKILL.md`: purpose, inputs, outputs, steps with "Done when", best practices, mistakes, example, prompt. | [Skill standard](../templates/skill.md) |
+| Standard | A normative engineering rule set (naming, testing, logging…). | [Standards](../standards/README.md) |
+| Task card | The contract for one piece of work: owner, allowed files, input contract, acceptance criteria. | [Template](../templates/task-card.md) |
+| Tier | `core` (generalist, active by default) or `extended` (specialist with a fallback). | [Structure](organization/structure.md#activation-profiles) |
+| Workflow | A multi-agent process with actors, sequence, parallel groups, checkpoints, gates, escalation and artifacts. | [Workflows](../workflows/README.md) |
 
 ## Deprecated synonyms
 
@@ -21,4 +44,7 @@ Words we do not use and their replacements.
 
 | Do not use | Use |
 | --- | --- |
-| — | — |
+| `architect` (agent) | `software-architect` or the specific architect agent |
+| `ai-engineer` for the agent that designs this repository's agents | `agent-engineer` (`ai-engineer` builds AI features in the product) |
+| Knowledge base, knowledge folder | Project Brain |
+| Roster table in docs/agents.md | Catalog |
