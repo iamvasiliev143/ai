@@ -1,0 +1,14 @@
+{
+  "description": "Core plus AI feature specialists and the AI model decision agent.",
+  "tiers": [
+    "core"
+  ],
+  "agents": [
+    "ai-engineer",
+    "prompt-engineer",
+    "rag-engineer",
+    "mcp-engineer",
+    "ml-engineer",
+    "ai-model-decision"
+  ]
+}

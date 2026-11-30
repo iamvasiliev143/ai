@@ -1,0 +1,6 @@
+{
+  "description": "Default: one generalist per zone; extended specialists fall back to them.",
+  "tiers": [
+    "core"
+  ]
+}

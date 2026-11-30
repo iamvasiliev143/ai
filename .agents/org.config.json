@@ -1,58 +1,6 @@
 {
-  "$comment": "Organization config: departments, skill categories and activation profiles. Activation decides which agents are generated into .claude/agents and .codex/agents and which skills are linked into .claude/skills; every canonical agent and skill is validated regardless. Override per run: --profile <name> or AI_ORG_PROFILE. Rationale: docs/adr/0002-activation-profiles.md.",
+  "$comment": "Organization config: departments, skill categories, default profile, stack-to-agent mapping. Profiles live in .agents/profiles/<name>.json; the project chooses one in .aios.yml (agents.profile). Override per run: --profile <name> or AI_ORG_PROFILE. Rationale: docs/framework/adr/0002-activation-profiles.md.",
   "profile": "core",
-  "profiles": {
-    "core": {
-      "$comment": "Default: generalists covering every zone; extended specialists fall back to them.",
-      "tiers": [
-        "core"
-      ]
-    },
-    "full": {
-      "$comment": "The whole organization. Costs the most context per session.",
-      "tiers": [
-        "core",
-        "extended"
-      ]
-    },
-    "web-product": {
-      "$comment": "Example of a project profile: core plus web stack specialists.",
-      "tiers": [
-        "core"
-      ],
-      "agents": [
-        "backend-engineer",
-        "frontend-engineer",
-        "api-engineer",
-        "database-engineer",
-        "accessibility-tester",
-        "automation-engineer"
-      ]
-    },
-    "ai-product": {
-      "$comment": "Example of a project profile: core plus AI feature specialists and the AI decision agent.",
-      "tiers": [
-        "core"
-      ],
-      "agents": [
-        "ai-engineer",
-        "prompt-engineer",
-        "rag-engineer",
-        "mcp-engineer",
-        "ml-engineer",
-        "ai-model-decision"
-      ]
-    },
-    "platform": {
-      "$comment": "Example of a project profile: core plus the infrastructure department.",
-      "tiers": [
-        "core"
-      ],
-      "departments": [
-        "infrastructure"
-      ]
-    }
-  },
   "alwaysLinkSkills": [
     "orchestration",
     "project-brain",
@@ -129,5 +77,156 @@
     "documentation": "Documentation",
     "engineering-excellence": "Engineering excellence",
     "ai-platform": "AI platform"
+  },
+  "stackAgents": {
+    "angular": [
+      "frontend-engineer",
+      "accessibility-tester"
+    ],
+    "react": [
+      "frontend-engineer",
+      "accessibility-tester"
+    ],
+    "vue": [
+      "frontend-engineer"
+    ],
+    "nextjs": [
+      "frontend-engineer",
+      "backend-engineer"
+    ],
+    "svelte": [
+      "frontend-engineer"
+    ],
+    "nestjs": [
+      "backend-engineer",
+      "api-engineer"
+    ],
+    "node": [
+      "backend-engineer"
+    ],
+    "express": [
+      "backend-engineer",
+      "api-engineer"
+    ],
+    "fastapi": [
+      "backend-engineer",
+      "api-engineer"
+    ],
+    "python": [
+      "backend-engineer"
+    ],
+    "go": [
+      "backend-engineer"
+    ],
+    "java": [
+      "backend-engineer"
+    ],
+    "graphql": [
+      "api-engineer"
+    ],
+    "grpc": [
+      "api-engineer"
+    ],
+    "postgres": [
+      "database-engineer"
+    ],
+    "postgresql": [
+      "database-engineer"
+    ],
+    "mysql": [
+      "database-engineer"
+    ],
+    "mongodb": [
+      "database-engineer"
+    ],
+    "redis": [
+      "database-engineer"
+    ],
+    "kafka": [
+      "backend-engineer"
+    ],
+    "rabbitmq": [
+      "backend-engineer"
+    ],
+    "opensearch": [
+      "rag-engineer"
+    ],
+    "elasticsearch": [
+      "rag-engineer"
+    ],
+    "docker": [
+      "devops-engineer"
+    ],
+    "kubernetes": [
+      "kubernetes-engineer"
+    ],
+    "terraform": [
+      "terraform-engineer"
+    ],
+    "aws": [
+      "cloud-engineer"
+    ],
+    "azure": [
+      "cloud-engineer"
+    ],
+    "gcp": [
+      "cloud-engineer"
+    ],
+    "github-actions": [
+      "cicd-engineer"
+    ],
+    "react-native": [
+      "mobile-engineer"
+    ],
+    "flutter": [
+      "mobile-engineer"
+    ],
+    "ios": [
+      "mobile-engineer"
+    ],
+    "android": [
+      "mobile-engineer"
+    ],
+    "unity": [
+      "game-engineer"
+    ],
+    "godot": [
+      "game-engineer"
+    ],
+    "unreal": [
+      "game-engineer"
+    ],
+    "phaser": [
+      "game-engineer"
+    ],
+    "llm": [
+      "ai-engineer",
+      "prompt-engineer"
+    ],
+    "openai": [
+      "ai-engineer"
+    ],
+    "anthropic": [
+      "ai-engineer"
+    ],
+    "langchain": [
+      "ai-engineer",
+      "rag-engineer"
+    ],
+    "pgvector": [
+      "rag-engineer"
+    ],
+    "pinecone": [
+      "rag-engineer"
+    ],
+    "mcp": [
+      "mcp-engineer"
+    ],
+    "pytorch": [
+      "ml-engineer"
+    ],
+    "tensorflow": [
+      "ml-engineer"
+    ]
   }
 }

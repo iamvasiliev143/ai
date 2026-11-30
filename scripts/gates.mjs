@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
+import { loadProjectConfig } from './lib/org.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -14,11 +16,13 @@ export function loadGates(file = join(root, 'policies', 'quality-gates.json')) {
   return JSON.parse(readFileSync(file, 'utf8')).gates;
 }
 
-export function selectGates(gates, stage) {
+// Gates marked frameworkOnly (e.g. the framework's own script tests) run only in the framework source repository,
+// not in projects where AI OS is installed (.aios/lock.json present).
+export function selectGates(gates, stage, { installed = existsSync(join(root, '.aios', 'lock.json')) } = {}) {
   const order = ['pre-merge', 'pre-release'];
   const upTo = order.indexOf(stage);
   if (upTo === -1) throw new Error(`unknown stage "${stage}"; known: ${order.join(', ')}`);
-  return gates.filter((g) => order.indexOf(g.stage) <= upTo);
+  return gates.filter((g) => order.indexOf(g.stage) <= upTo && !(installed && g.frameworkOnly));
 }
 
 export function runGates(gates, { strict = false, run = defaultRun } = {}) {
@@ -49,7 +53,8 @@ function main(argv) {
     for (const g of gates) console.log(`${g.stage.padEnd(12)} ${g.kind.padEnd(8)} ${g.required ? 'required' : 'optional'}  ${g.id} — ${g.command ?? g.evidence ?? 'not configured'}`);
     return 0;
   }
-  const { results, ok, blocking } = runGates(gates, { strict: argv.includes('--strict') });
+  const strict = argv.includes('--strict') || loadProjectConfig(root)?.quality?.strict === true;
+  const { results, ok, blocking } = runGates(gates, { strict });
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ stage, ok, results }, null, 2));
   } else {

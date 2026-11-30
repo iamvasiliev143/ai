@@ -3,6 +3,7 @@
 // catalog, validate-framework, brain and gates. No external dependencies.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseYaml } from './yaml.mjs';
 
 // Agent, skill and metric ids are substituted into YAML, TOML and paths — kebab-case only.
 export const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -157,29 +158,63 @@ const DEFAULT_CONFIG = {
   alwaysLinkSkills: [],
 };
 
+// Organization config (.agents/org.config.json) + profiles (.agents/profiles/*.json, file name = profile name)
+// + project config (.aios.yml). Profiles in the folder override same-named profiles in the config file.
 export function loadConfig(root) {
   const file = join(root, '.agents', 'org.config.json');
-  if (!existsSync(file)) return { ...DEFAULT_CONFIG, file: null };
-  const raw = JSON.parse(readFileSync(file, 'utf8'));
-  return { ...DEFAULT_CONFIG, ...raw, file };
+  const raw = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const profiles = { ...DEFAULT_CONFIG.profiles, ...(raw.profiles ?? {}) };
+  const dir = join(root, '.agents', 'profiles');
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+      profiles[f.replace(/\.json$/, '')] = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    }
+  }
+  return { ...DEFAULT_CONFIG, ...raw, profiles, file: existsSync(file) ? file : null, project: loadProjectConfig(root) };
 }
 
-// Profile resolution order: --profile <name> argument, AI_ORG_PROFILE variable, config "profile".
+// Project config: .aios.yml at the repository root (project, stack, agents, memory, quality, runtimes).
+export function loadProjectConfig(root) {
+  const file = join(root, '.aios.yml');
+  if (!existsSync(file)) return null;
+  try {
+    return parseYaml(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new Error(`.aios.yml: ${e.message}`);
+  }
+}
+
+// Profile resolution order: --profile <name> argument, AI_ORG_PROFILE variable, .aios.yml agents.profile,
+// the organization default.
 export function profileName(config, argv = process.argv, env = process.env) {
   const i = argv.indexOf('--profile');
   if (i !== -1 && argv[i + 1]) return argv[i + 1];
   const eq = argv.find((a) => a.startsWith('--profile='));
   if (eq) return eq.slice('--profile='.length);
-  return env.AI_ORG_PROFILE || config.profile;
+  return env.AI_ORG_PROFILE || config.project?.agents?.profile || config.profile;
+}
+
+// Agents the project config adds on top of the profile: agents.extra, plus agents mapped from the
+// declared stack via org.config "stackAgents" unless agents.auto_stack is false.
+export function projectExtraAgents(config) {
+  const p = config.project;
+  if (!p) return [];
+  const extra = Array.isArray(p.agents?.extra) ? [...p.agents.extra] : [];
+  if (p.agents?.auto_stack !== false && p.stack && config.stackAgents) {
+    const techs = Object.values(p.stack).flatMap((v) => (Array.isArray(v) ? v : [v])).map((t) => String(t).toLowerCase());
+    for (const t of techs) extra.push(...(config.stackAgents[t] ?? []));
+  }
+  return [...new Set(extra)];
 }
 
 // Agents active in a profile: by tier, by department, or listed explicitly; minus exclusions.
-export function activeAgentIds(agents, config, name) {
+// Pass { extra } to add project-specific agents (see projectExtraAgents).
+export function activeAgentIds(agents, config, name, { extra = [] } = {}) {
   const profile = config.profiles?.[name];
-  if (!profile) throw new Error(`profile "${name}" is not defined in .agents/org.config.json`);
+  if (!profile) throw new Error(`profile "${name}" is not defined (.agents/profiles/ or .agents/org.config.json)`);
   const tiers = new Set(profile.tiers ?? []);
   const departments = new Set(profile.departments ?? []);
-  const explicit = new Set(profile.agents ?? []);
+  const explicit = new Set([...(profile.agents ?? []), ...extra]);
   const excluded = new Set(profile.exclude ?? []);
   return new Set(
     agents

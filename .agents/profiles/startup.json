@@ -1,0 +1,15 @@
+{
+  "description": "Small product team moving fast: core plus full-stack builders, API and data, AI features and cost awareness.",
+  "tiers": [
+    "core"
+  ],
+  "agents": [
+    "tech-lead",
+    "backend-engineer",
+    "frontend-engineer",
+    "api-engineer",
+    "database-engineer",
+    "ai-engineer",
+    "finops-engineer"
+  ]
+}

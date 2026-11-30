@@ -1,0 +1,17 @@
+{
+  "description": "One developer: a lean team that plans, builds, reviews and ships with minimal context cost.",
+  "agents": [
+    "product-manager",
+    "software-architect",
+    "software-engineer",
+    "qa-engineer",
+    "code-reviewer",
+    "security-reviewer",
+    "devops-engineer",
+    "sre",
+    "technical-writer",
+    "knowledge-curator",
+    "researcher",
+    "incident-commander"
+  ]
+}

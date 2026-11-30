@@ -1,0 +1,17 @@
+{
+  "description": "AI-native product company: core plus AI engineering, retrieval, MCP, ML and model decisions.",
+  "tiers": [
+    "core"
+  ],
+  "agents": [
+    "ai-engineer",
+    "prompt-engineer",
+    "rag-engineer",
+    "mcp-engineer",
+    "ml-engineer",
+    "ai-model-decision",
+    "search-engine-decision",
+    "tech-lead",
+    "backend-engineer"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Core plus web stack specialists.",
+  "tiers": [
+    "core"
+  ],
+  "agents": [
+    "backend-engineer",
+    "frontend-engineer",
+    "api-engineer",
+    "database-engineer",
+    "accessibility-tester",
+    "automation-engineer"
+  ]
+}

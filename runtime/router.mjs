@@ -3,7 +3,7 @@
 // the agent itself if active, otherwise its core fallback.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { activeAgentIds, loadAgents, loadConfig, profileName, section } from '../scripts/lib/org.mjs';
+import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section } from '../scripts/lib/org.mjs';
 import { search } from '../scripts/brain.mjs';
 
 export function loadWorkflows(root) {
@@ -27,7 +27,7 @@ export function resolveProfile(root, profile) {
   const config = loadConfig(root);
   const name = profile ?? profileName(config);
   const agents = loadAgents(root);
-  const active = activeAgentIds(agents, config, name);
+  const active = activeAgentIds(agents, config, name, { extra: projectExtraAgents(config) });
   const assigneeOf = (id) => {
     const a = agents.find((x) => x.id === id);
     if (!a) return null;

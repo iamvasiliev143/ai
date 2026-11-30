@@ -1,0 +1,18 @@
+{
+  "description": "Governed organization: core plus architecture, security, review, operations and delivery departments.",
+  "tiers": [
+    "core"
+  ],
+  "departments": [
+    "architecture",
+    "security",
+    "review",
+    "operations",
+    "product-delivery"
+  ],
+  "agents": [
+    "compliance-engineer",
+    "release-validator",
+    "production-readiness-reviewer"
+  ]
+}

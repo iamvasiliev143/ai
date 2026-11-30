@@ -1,0 +1,7 @@
+{
+  "description": "The whole organization. Costs the most context per session.",
+  "tiers": [
+    "core",
+    "extended"
+  ]
+}

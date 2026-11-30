@@ -5,7 +5,7 @@
 // lowest-priority first (brain results, then less relevant skills) and reported.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadAgents, loadSkills } from '../scripts/lib/org.mjs';
+import { loadAgents, loadProjectConfig, loadSkills } from '../scripts/lib/org.mjs';
 import { loadEntries, search } from '../scripts/brain.mjs';
 
 const ALWAYS = new Set(['task-execution', 'project-brain']);
@@ -38,7 +38,8 @@ export function loadContext(root, agentId, task = '', { budgetTokens = 24000, br
     fileItem(root, '.agents/agent-preamble.md', 'shared operating rules', 0),
     ...skills.map((s, i) => fileItem(root, `.agents/skills/${s.id}/SKILL.md`, s.always ? 'process skill' : `skill (relevance ${s.score})`, s.always ? 1 : 2 + i)),
   ];
-  const brain = task ? search(loadEntries(root).filter((d) => d.type !== 'agent' && d.type !== 'skill'), task, { limit: brainLimit }) : [];
+  const memoryOn = loadProjectConfig(root)?.memory?.enabled !== false;
+  const brain = task && memoryOn ? search(loadEntries(root).filter((d) => d.type !== 'agent' && d.type !== 'skill'), task, { limit: brainLimit }) : [];
   items.push(...brain.map((r, i) => ({ ...fileItem(root, r.path, `Project Brain: ${r.type}`, 100 + i), snippet: r.snippet })));
 
   const kept = [];

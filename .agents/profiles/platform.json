@@ -1,0 +1,9 @@
+{
+  "description": "Core plus the infrastructure department.",
+  "tiers": [
+    "core"
+  ],
+  "departments": [
+    "infrastructure"
+  ]
+}

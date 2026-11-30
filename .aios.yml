@@ -1,0 +1,28 @@
+# AI Engineering OS — project configuration (docs/installation.md#project-configuration-aiosyml).
+# This file describes the framework's own source repository.
+version: 1
+
+project:
+  name: ai-engineering-os
+  type: framework
+  description: Source repository of AI Engineering OS.
+
+stack:
+  tooling:
+    - node
+    - github-actions
+
+agents:
+  profile: core
+  auto_stack: false
+  extra: []
+
+memory:
+  enabled: true
+
+quality:
+  strict: false
+
+runtimes:
+  - claude
+  - codex

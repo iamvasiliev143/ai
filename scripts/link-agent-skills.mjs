@@ -7,7 +7,7 @@
 // Usage: npm run skills:link [-- --profile full]
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { activeAgentIds, loadAgents, loadConfig, profileName } from './lib/org.mjs';
+import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents } from './lib/org.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, '.agents', 'skills');
@@ -47,7 +47,7 @@ if (!existsSync(source)) {
 const config = loadConfig(root);
 const agents = loadAgents(root);
 const profile = profileName(config);
-const active = activeAgentIds(agents, config, profile);
+const active = activeAgentIds(agents, config, profile, { extra: projectExtraAgents(config) });
 const wanted = new Set([
   ...agents.filter((a) => active.has(a.id)).flatMap((a) => (Array.isArray(a.meta.skills) ? a.meta.skills : [])),
   ...(config.alwaysLinkSkills ?? []),
