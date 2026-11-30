@@ -1,15 +1,4 @@
 {
-  "mcpServers": {
-    "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer ${GITHUB_PAT}"
-      }
-    },
-    "notion": {
-      "type": "http",
-      "url": "https://mcp.notion.com/mcp"
-    }
-  }
+  "$comment": "No MCP servers by default (ADR 0006). To connect one, follow integrations/mcp.md.",
+  "mcpServers": {}
 }
