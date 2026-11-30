@@ -1,0 +1,29 @@
+name: ai-checks
+
+# Automatic runs are disabled: manual runs only (Actions → ai-checks → Run workflow).
+# To run on every PR and push to main, add the pull_request and push triggers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - name: Generate agents and skill links
+        run: npm run setup:ai
+      - name: Docs, agents, skills and script tests
+        run: npm run check

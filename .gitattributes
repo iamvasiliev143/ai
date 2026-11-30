@@ -1,0 +1,6 @@
+# Consistent line endings on every OS: the scripts parse frontmatter and TOML line by line.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary

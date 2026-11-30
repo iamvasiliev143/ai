@@ -1,0 +1,17 @@
+{
+  "name": "ai-native-template",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "setup:ai": "npm run skills:link && npm run agents:sync",
+    "check": "npm run check:docs && npm test",
+    "check:docs": "node .agents/skills/documentation/scripts/check-links.mjs && node scripts/sync-agents.mjs --check",
+    "skills:link": "node scripts/link-agent-skills.mjs",
+    "agents:sync": "node scripts/sync-agents.mjs",
+    "agents:check": "node scripts/sync-agents.mjs --check",
+    "test": "node --test \"scripts/tests/*.test.mjs\""
+  }
+}

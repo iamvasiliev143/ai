@@ -1,0 +1,8 @@
+# MCP servers for Codex. The same as in .mcp.json for Claude Code.
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT"
+
+[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"

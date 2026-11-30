@@ -1,0 +1,53 @@
+---
+name: delivery-planning
+description: Planning and executing work — vertical breakdown, the task card with an owner, allowed files, input and criteria (Definition of Ready), dependency graph and critical path, task states, status report, release coordination, escalating blockers. Use it when an accepted specification or ADR needs to become tasks for agents and humans and be taken to release (task decomposition, planning, dependencies, status report, release coordination, escalation).
+---
+
+# Planning and executing work
+
+This skill turns an accepted specification or ADR into a graph of tasks that agents and humans can pick up without clarification, and drives them to release. It does not change requirements or architecture: a discrepancy goes back to the specification owner or the architect. A production release is approved by a human.
+
+## Read first
+
+- [Agents and workflow](../../../docs/agents.md): [agents table](../../../docs/agents.md#agents), [agent task](../../../docs/agents.md#agent-task), [task states](../../../docs/agents.md#task-states), [rules and authority](../../../docs/agents.md#rules-and-authority).
+- [AGENTS.md](../../../AGENTS.md) — [invariants](../../../AGENTS.md#invariants) and working rules.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — rules for code, documentation and [working with AI agents](../../../CONTRIBUTING.md#working-with-ai-agents).
+- Implementation plan, acceptance matrix and release procedure, if the project has them (for example `docs/implementation-plan.md`, `docs/acceptance-matrix.md`).
+- Templates for the card, graph, status report and release — [references/templates.md](references/templates.md).
+
+## Steps
+
+1. **Input.** Take an accepted specification, ADR or defect. If there is no input or it contradicts the documents, the task stays in analysis and the owner gets a question.
+   Done when the work has a link to an accepted input and its owner.
+2. **Vertical breakdown.** Cut the work into tasks with a verifiable result from the interface to the test: "sign-up by email with confirmation", not "users table". The first task is an end-to-end thin thread; the others build on it.
+   **Rule:** one task — one owner agent from the [agents table](../../../docs/agents.md#agents) and one file zone. A task that needs two agents is split.
+   Done when every task can be handed off and verified separately.
+3. **Task card (Definition of Ready).** Owner, allowed files, input (specification, ADR, contract version), "Done when" criteria, required checks and independent reviewers. Changes affecting [invariants](../../../AGENTS.md#invariants), authorization, secrets, personal data and external integrations always get an independent reviewer (`code-reviewer`, `security-reviewer`, for personal data — `privacy-specialist`).
+   Done when the card is filled in per the template and the task moves to ready.
+   **Rule:** cards, the graph and status reports do not duplicate documents. Tasks can be tracked in GitHub Issues/Projects or in Notion — the project records the choice and location; a card links to documents instead of copying them.
+4. **Dependency graph.** Blocking and unblocked tasks, including external ones: access, an agreement, a customer decision. An external dependency has an addressee and a deadline, not just a "waiting" mark.
+   **Rule:** two tasks do not change the same files at the same time; the contract between parts of the system is agreed before parallel work.
+   Done when the graph has no cycles, the critical path is named and external dependencies are marked.
+5. **Execution.** Track the [task states](../../../docs/agents.md#task-states). Blocking — with a reason and an addressee; a change request returns the task to the assignee; completion — only with evidence of checks.
+   Done when every task in progress has a state, an owner and the date of the last change.
+6. **Status report.** Done with evidence, in progress, blockers with addressees, release risks, decisions needed from humans.
+   Done when every field of the status report template is filled in and every blocker has an addressee.
+7. **Escalation.** A blocker goes to the owner of the decision: product — `product-manager`, architecture — `architect`, anything unresolved — a human. The time after which a blocker is escalated is set by the project; if it is not set — a question for the owner.
+   Done when the escalation contains facts, options and the decision needed.
+8. **Release.** Release contents, backward compatibility of migrations and configuration, rollback order, closed acceptance criteria, independent reports. Preparation and rollout — the `release-delivery` skill. Agents do not deliver to production without human approval.
+   Done when the release checklist is filled in and the human approval is recorded.
+
+## Checks
+
+- [ ] Every task has one owner, allowed files, an input and criteria.
+- [ ] Changes to invariants, access, secrets and personal data have independent reviewers.
+- [ ] The graph has no cycles; the critical path and external dependencies have addressees.
+- [ ] Completion is confirmed by check commands (`npm run check`, `npm run check:docs` when documentation changed) and their outcome.
+- [ ] Cards and reports link to documents instead of copying them.
+- [ ] Release: contents, rollback order, compatibility, human approval.
+
+## Out of scope
+
+- The content of requirements — `product-requirements`; architecture — `architecture-decisions`.
+- Implementing a task — `task-execution`; rollout and rollback — `release-delivery`.
+- Operations after release — `operations`.

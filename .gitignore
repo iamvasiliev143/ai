@@ -1,0 +1,20 @@
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local agent settings
+.claude/settings.local.json
+# Generated from .agents/skills by npm run skills:link
+.claude/skills/
+# Generated from .agents/agents by npm run agents:sync
+.claude/agents/
+.codex/agents/
