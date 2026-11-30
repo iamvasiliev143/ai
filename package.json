@@ -6,12 +6,21 @@
     "node": ">=26"
   },
   "scripts": {
-    "setup:ai": "npm run skills:link && npm run agents:sync",
-    "check": "npm run check:docs && npm test",
-    "check:docs": "node .agents/skills/documentation/scripts/check-links.mjs && node scripts/sync-agents.mjs --check",
+    "setup:ai": "node scripts/setup.mjs",
+    "check": "node scripts/gates.mjs --stage pre-merge",
+    "check:docs": "npm run check:links && npm run agents:check && npm run catalog:check",
+    "check:links": "node .agents/skills/documentation/scripts/check-links.mjs",
+    "check:framework": "node scripts/validate-framework.mjs",
+    "gates": "node scripts/gates.mjs",
     "skills:link": "node scripts/link-agent-skills.mjs",
     "agents:sync": "node scripts/sync-agents.mjs",
     "agents:check": "node scripts/sync-agents.mjs --check",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check",
+    "brain": "node scripts/brain.mjs",
+    "council": "node scripts/council.mjs",
+    "evals": "node scripts/evals.mjs",
+    "new": "node scripts/new.mjs",
     "test": "node --test \"scripts/tests/*.test.mjs\""
   }
 }

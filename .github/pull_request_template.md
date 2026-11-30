@@ -8,8 +8,13 @@
 
 **Evidence of checks:**
 
-- [ ] `npm run check` — <!-- outcome -->
-- [ ] `npm run check:docs` — <!-- outcome, if documents, agents or skills changed -->
+- [ ] `npm run check` (pre-merge gates) — <!-- outcome -->
+- [ ] Manual gates (policies/quality-gates.md) — <!-- review reports, security review, performance report, if applicable -->
+- [ ] `npm run catalog` — <!-- if agents or skills changed -->
+
+**Decisions:** <!-- ADR / council record links, or "none" -->
+
+**Project Brain:** <!-- entries consulted; entries added (lessons, patterns, reports) -->
 
 **Limitations and open questions:** <!-- what was not done and why, where the owner's answer is needed -->
 
