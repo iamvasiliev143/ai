@@ -25,7 +25,7 @@ const agentLink = (id) => `[\`${id}\`](../../.agents/agents/${id}.md)`;
 const skillLink = (id) => `[\`${id}\`](../../.agents/skills/${id}/SKILL.md)`;
 const anchor = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replace(/ /g, '-');
 
-const profileSummary = Object.entries(config.profiles ?? {}).map(([name]) => {
+const profileSummary = Object.entries(config.profiles ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([name]) => {
   const n = activeAgentIds(agents, config, name).size;
   return `\`${name}\` — ${n} agents`;
 });
