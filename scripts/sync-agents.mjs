@@ -9,7 +9,7 @@
 // (SKILL_SECTIONS); used by at least one agent; relative links in its .md files exist.
 //
 // Usage: npm run agents:sync — check and generate; npm run agents:check — check only (part of check:docs).
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
   AGENT_SECTIONS,
@@ -23,12 +23,12 @@ import {
   loadMetricIds,
   loadSkills,
   profileName,
+  projectExtraAgents,
   section,
 } from './lib/org.mjs';
+import { generateRuntimes } from './lib/runtimes.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const claudeDir = join(root, '.claude', 'agents');
-const codexDir = join(root, '.codex', 'agents');
 const preambleFile = join(root, '.agents', 'agent-preamble.md');
 const checkOnly = process.argv.includes('--check');
 
@@ -127,11 +127,24 @@ for (const skill of skills) {
   }
 }
 
+// Profiles and stack mapping reference existing agents and departments.
+const agentIds = new Set(agents.map((a) => a.id));
+for (const [name, p] of Object.entries(config.profiles ?? {})) {
+  for (const id of [...(p.agents ?? []), ...(p.exclude ?? [])]) if (!agentIds.has(id)) errors.push(`profile ${name}: agent "${id}" does not exist`);
+  for (const d of p.departments ?? []) if (config.departments && !config.departments.includes(d)) errors.push(`profile ${name}: department "${d}" does not exist`);
+}
+for (const [tech, ids] of Object.entries(config.stackAgents ?? {})) {
+  for (const id of ids) if (!agentIds.has(id)) errors.push(`org.config stackAgents.${tech}: agent "${id}" does not exist`);
+}
+
 let profile;
 let active;
+let extra = [];
 try {
   profile = profileName(config);
-  active = activeAgentIds(agents, config, profile);
+  extra = projectExtraAgents(config);
+  for (const id of extra) if (!agentIds.has(id)) errors.push(`.aios.yml agents.extra: agent "${id}" does not exist`);
+  active = activeAgentIds(agents, config, profile, { extra });
 } catch (e) {
   errors.push(e.message);
 }
@@ -141,7 +154,8 @@ for (const id of config.alwaysLinkSkills ?? []) {
 
 if (errors.length) {
   for (const e of errors) console.error(`agents: ${e}`);
-  console.error(`\nagents: ${errors.length} problem(s)`);
+  console.error(`
+agents: ${errors.length} problem(s)`);
   process.exit(1);
 }
 
@@ -150,56 +164,6 @@ if (checkOnly) {
   process.exit(0);
 }
 
-for (const dir of [claudeDir, codexDir]) {
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
-}
-
-const preamble = existsSync(preambleFile) ? readFileSync(preambleFile, 'utf8').replace(/\r\n/g, '\n').trim() : '';
-const readonlyNote = 'Mode: read-only. You do not change repository files; your result is a report.';
-const skillDescription = new Map(skills.map((s) => [s.id, s.meta.description]));
-
-for (const { id, meta, body } of agents.filter((a) => active.has(a.id))) {
-  const skillList = meta.skills.map((s) => `.agents/skills/${s}/SKILL.md`).join(', ');
-  const skillLines = meta.skills.map((s) => `- \`${s}\` — ${String(skillDescription.get(s) ?? '').split(' — ')[0]}`);
-  const composed = [
-    ...(meta.readonly ? [readonlyNote, ''] : []),
-    body,
-    '',
-    '## Reusable skills',
-    '',
-    ...skillLines,
-    ...(preamble ? ['', preamble] : []),
-  ].join('\n');
-
-  const claude = [
-    '---',
-    `name: ${id}`,
-    `description: ${JSON.stringify(meta.description)}`,
-    'skills:',
-    ...meta.skills.map((s) => `  - ${s}`),
-    ...(meta.readonly ? ['disallowedTools: Edit, Write, NotebookEdit'] : []),
-    '---',
-    '',
-    '<!-- Generated from .agents/agents by npm run agents:sync. Edit the canonical file. -->',
-    '',
-    composed,
-    '',
-  ].join('\n');
-  writeFileSync(join(claudeDir, `${id}.md`), claude);
-
-  const codex = [
-    '# Generated from .agents/agents by npm run agents:sync. Edit the canonical file.',
-    `name = ${JSON.stringify(id)}`,
-    `description = ${JSON.stringify(meta.description)}`,
-    "developer_instructions = '''",
-    `Before starting, read the skills: ${skillList}.`,
-    '',
-    composed,
-    "'''",
-    '',
-  ].join('\n');
-  writeFileSync(join(codexDir, `${id}.toml`), codex);
-}
-
-console.log(`agents:sync — profile "${profile}": ${active.size} of ${agents.length} agents generated (.claude/agents, .codex/agents)`);
+const runtimes = new Set(Array.isArray(config.project?.runtimes) ? config.project.runtimes : ['claude', 'codex']);
+const generated = generateRuntimes(root, { agents: agents.filter((a) => active.has(a.id)), skills, config, runtimes, preambleFile });
+console.log(`agents:sync — profile "${profile}": ${active.size} of ${agents.length} agents generated (${generated.join(', ')})`);
