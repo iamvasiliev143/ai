@@ -41,6 +41,7 @@ flowchart TB
 | Methods | How is each kind of work done, step by step? | [skills](catalog/skills.md), [workflows](../workflows/README.md), [playbooks](../playbooks/README.md), [templates](../templates/README.md), [checklists](../checklists/README.md), [standards](../standards/README.md), [prompts](../prompts/README.md) |
 | Memory | What did we decide and learn? | [project-brain/](../project-brain/README.md), [ADRs](adr/README.md), [RFCs](rfc/README.md), [glossary](glossary.md) |
 | Runtime | How does a task move: routing, planning, context, run state, review, evaluation? | [runtime/](../runtime/README.md) |
+| Distribution | How does the framework get into a project and stay updated without overwriting it? | [installation](installation.md), `.aios.yml`, `.aios/lock.json` |
 | Tooling | How is consistency enforced automatically? | [scripts/](../scripts/README.md), [evals/](../evals/README.md) |
 
 ## Data flow: from canonical files to running agents
@@ -59,14 +60,15 @@ flowchart LR
   K --> CAT
 ```
 
-- **Validation covers everything; generation covers the active profile.** `agents:check` validates all agents and skills regardless of profile ([ADR 0002](adr/0002-activation-profiles.md)).
+- **Validation covers everything; generation covers the active profile.** `agents:check` validates all agents and skills regardless of profile ([ADR 0002](framework/adr/0002-activation-profiles.md)).
 - **Generated files are never edited or committed** except the catalog, which is committed and checked for freshness so the roster is readable on GitHub.
 
 ## Repository layout
 
 | Path | Purpose | README |
 | --- | --- | --- |
-| `AGENTS.md`, `CLAUDE.md` | Entry point for every agent | — |
+| `AGENTS.md`, `CLAUDE.md` | Entry point for every agent: project part plus the AI OS block | — |
+| `.aios.yml`, `.aios/lock.json` | Project configuration; installed framework version and file hashes | [installation](installation.md) |
 | `.agents/agents/` | Canonical agents (schema: [templates/agent.md](../templates/agent.md)) | [catalog](catalog/agents.md) |
 | `.agents/skills/` | Canonical skills (schema: [templates/skill.md](../templates/skill.md)) | [catalog](catalog/skills.md) |
 | `.agents/agent-preamble.md`, `.agents/org.config.json` | Shared agent rules; departments, categories, profiles | — |
@@ -80,7 +82,7 @@ flowchart LR
 | `prompts/` | Orchestration, council, review and brain prompts | [README](../prompts/README.md) |
 | `project-brain/` | Persistent project knowledge | [README](../project-brain/README.md) |
 | `evals/` | Reference cases for agents and skills | [README](../evals/README.md) |
-| `examples/` | Worked end-to-end examples | [README](../examples/README.md) |
+| `examples/` | Worked end-to-end examples | [README](https://github.com/iamvasiliev143/ai/tree/main/examples) |
 | `integrations/` | Runtimes, GitHub, CI, Notion, MCP | [README](../integrations/README.md) |
 | `runtime/` | Router, task planner, memory loader, executor, reviewer, evaluator | [README](../runtime/README.md) |
 | `scripts/` | Zero-dependency tooling and its tests | [README](../scripts/README.md) |

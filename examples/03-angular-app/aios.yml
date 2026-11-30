@@ -1,0 +1,22 @@
+# AI Engineering OS — project configuration (docs/installation.md).
+# Detected by ai-os init; edit freely — this file belongs to the project.
+version: 1
+project:
+  name: storefront
+  type: frontend-app
+stack:
+  frontend:
+    - angular
+  api:
+    - graphql
+agents:
+  profile: web-product
+  auto_stack: true
+  extra: []
+memory:
+  enabled: true
+quality:
+  strict: false
+runtimes:
+  - claude
+  - cursor
