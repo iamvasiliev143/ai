@@ -1,0 +1,17 @@
+{
+  "$comment": "Changed-file rules that pick independent reviewers (runtime/reviewer.mjs, npm run org -- review). Patterns are case-insensitive regular expressions over repository paths. code-reviewer reviews every change. Changing these rules is an Engineering Council decision; security rules also need the Security Council.",
+  "always": ["code-reviewer"],
+  "rules": [
+    { "pattern": "(auth|session|token|permission|access|rbac|acl|crypto|secret)", "reviewers": ["security-reviewer"], "reason": "access, sessions, secrets" },
+    { "pattern": "(^|/)\\.env|(^|/)\\.claude/settings|(^|/)\\.mcp\\.json$|(^|/)\\.codex/config", "reviewers": ["security-reviewer"], "reason": "secrets and agent permissions" },
+    { "pattern": "(^|/)\\.agents/(agents|agent-preamble|org\\.config)", "reviewers": ["security-reviewer", "ai-evaluator"], "reason": "agent permissions and behaviour" },
+    { "pattern": "(^|/)\\.agents/skills/", "reviewers": ["ai-evaluator"], "reason": "skill behaviour" },
+    { "pattern": "(^|/)(package(-lock)?\\.json|pnpm-lock\\.yaml|yarn\\.lock|requirements[^/]*\\.txt|go\\.(mod|sum)|Cargo\\.(toml|lock))$", "reviewers": ["dependency-reviewer"], "reason": "dependencies" },
+    { "pattern": "(^|/)(migrations?|schema)(/|\\.)|\\.sql$", "reviewers": ["database-engineer"], "reason": "schema and data migrations" },
+    { "pattern": "(^|/)\\.github/workflows/", "reviewers": ["cicd-engineer", "security-reviewer"], "reason": "CI pipelines" },
+    { "pattern": "\\.(tf|tfvars)$|(^|/)(k8s|helm|charts|deploy)/|Dockerfile", "reviewers": ["devops-engineer"], "reason": "infrastructure and deployment" },
+    { "pattern": "(^|/)(openapi|swagger)[^/]*\\.(ya?ml|json)$|\\.proto$|\\.graphql$", "reviewers": ["api-engineer"], "reason": "API contracts" },
+    { "pattern": "(^|/)(policies|standards)/|(^|/)docs/adr/", "reviewers": ["architecture-reviewer"], "reason": "policies, standards and decisions" },
+    { "pattern": "(prompt|llm|rag|embedding|agent)s?/", "reviewers": ["ai-evaluator"], "reason": "AI behaviour" }
+  ]
+}

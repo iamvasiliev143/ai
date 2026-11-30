@@ -43,6 +43,7 @@ You stay in charge of: product vision, approving PRDs and ADRs, merging, releasi
 ## 5. Useful commands
 
 ```bash
+npm run org -- start "<task>"                              # route + plan + start a tracked run
 npm run brain -- query "<topic>"                           # what do we already know?
 npm run council -- tally <dir> --council architecture       # consensus record from positions
 npm run gates -- --stage pre-release                        # release gates

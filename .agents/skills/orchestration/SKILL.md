@@ -34,6 +34,14 @@ Route every request to the agent and workflow that own it, run independent work 
 - [Workflows](../../../workflows/README.md)
 - [Autonomy levels](../../../policies/autonomy-levels.md)
 
+## Runtime
+
+The steps below are implemented by the [runtime](../../../runtime/README.md): `npm run org -- start "<request>"` (classify, route, plan), `next` and `dispatch` (delegate with a context pack), `complete` and `approve` (handoffs and human gates), `review` (reviewers by changed files). Use them; confirm the plan with the human before dispatching.
+
+## Runtime
+
+The steps below are implemented by the [runtime](../../../runtime/README.md): `npm run org -- start "<request>"` (classify, route, plan), `next` and `dispatch` (delegate with a context pack), `complete` and `approve` (handoffs and human gates), `review` (reviewers by changed files). Use them, and confirm the plan with the human before dispatching.
+
 ## Steps
 
 1. **Classify.** Match the request to a workflow (feature, bug, incident, migration…) from `workflows/README.md`; if none fits, use the closest and note the gap.

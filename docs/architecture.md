@@ -40,6 +40,7 @@ flowchart TB
 | Organization | Which agent owns which zone, with which skills, KPIs and fallbacks? | [.agents/agents/](catalog/agents.md), [.agents/org.config.json](../.agents/org.config.json) |
 | Methods | How is each kind of work done, step by step? | [skills](catalog/skills.md), [workflows](../workflows/README.md), [playbooks](../playbooks/README.md), [templates](../templates/README.md), [checklists](../checklists/README.md), [standards](../standards/README.md), [prompts](../prompts/README.md) |
 | Memory | What did we decide and learn? | [project-brain/](../project-brain/README.md), [ADRs](adr/README.md), [RFCs](rfc/README.md), [glossary](glossary.md) |
+| Runtime | How does a task move: routing, planning, context, run state, review, evaluation? | [runtime/](../runtime/README.md) |
 | Tooling | How is consistency enforced automatically? | [scripts/](../scripts/README.md), [evals/](../evals/README.md) |
 
 ## Data flow: from canonical files to running agents
@@ -81,6 +82,7 @@ flowchart LR
 | `evals/` | Reference cases for agents and skills | [README](../evals/README.md) |
 | `examples/` | Worked end-to-end examples | [README](../examples/README.md) |
 | `integrations/` | Runtimes, GitHub, CI, Notion, MCP | [README](../integrations/README.md) |
+| `runtime/` | Router, task planner, memory loader, executor, reviewer, evaluator | [README](../runtime/README.md) |
 | `scripts/` | Zero-dependency tooling and its tests | [README](../scripts/README.md) |
 
 Consolidations made on purpose: knowledge lives in `project-brain/` (no separate `knowledge/`); RFCs and ADRs live under `docs/` (the ADR checker enforces numbering there); framework architecture lives in this document (no separate `architecture/`); all tooling lives in `scripts/` (no separate `tools/`); role-specific prompts live in agents and skills, only orchestration prompts in `prompts/`.

@@ -7,6 +7,7 @@ Rules that govern what agents may do, who approves what, and what every change m
 | [Autonomy levels](autonomy-levels.md) | What agents do on their own, with review, or only with a human |
 | [Approval matrix](approval-matrix.md) | Who decides and approves each type of decision; RACI |
 | [Quality gates](quality-gates.md) | The automated and manual gates every change passes; config in [quality-gates.json](quality-gates.json) |
+| [Review routing](review-routing.json) | Which independent reviewers a change needs, by changed paths ([runtime](../runtime/README.md)) |
 | [Councils](councils.json) | Machine-readable council charters ([explained](../docs/organization/councils.md)) |
 | [Agent safety](agent-safety.md) | External content, tools, MCP, prompt injection, secrets |
 | [Data handling](data-handling.md) | Synthetic data, personal data, production data, retention of agent artefacts |

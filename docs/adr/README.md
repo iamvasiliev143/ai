@@ -12,7 +12,7 @@ An ADR records a significant decision: context, options considered, the choice a
 
 ## Index
 
-The framework's own decisions (0001–0006) are `proposed` until the repository owner accepts them; a project adopting the template continues numbering after them.
+The framework's own decisions (0001–0007) are `proposed` until the repository owner accepts them; a project adopting the template continues numbering after them.
 
 | ADR | Title | Status |
 | --- | --- | --- |
@@ -22,3 +22,4 @@ The framework's own decisions (0001–0006) are `proposed` until the repository 
 | [0004](0004-project-brain.md) | Project Brain as a search layer over canonical knowledge | proposed |
 | [0005](0005-quality-gates-runner.md) | Quality gates from one configuration | proposed |
 | [0006](0006-no-default-mcp-servers.md) | No MCP servers by default | proposed |
+| [0007](0007-runtime-layer.md) | Runtime layer: deterministic orchestration, LLM execution in agent runtimes | proposed |

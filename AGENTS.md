@@ -14,12 +14,12 @@ This repository runs an AI engineering organization: departments of agents with 
 - `docs/` — documentation ([table of contents](docs/README.md)): organization, ADRs, RFCs, glossary, generated catalog.
 - `workflows/`, `playbooks/`, `templates/`, `checklists/`, `standards/`, `prompts/` — methods ([layout](docs/architecture.md#repository-layout)).
 - `policies/` — autonomy, approvals, quality gates, councils, safety, data, models.
-- `project-brain/` — persistent project knowledge; `evals/` — agent eval cases; `examples/` — worked examples; `integrations/` — runtimes, GitHub, CI, Notion, MCP; `scripts/` — tooling.
+- `project-brain/` — persistent project knowledge; `evals/` — agent eval cases; `examples/` — worked examples; `integrations/` — runtimes, GitHub, CI, Notion, MCP; `runtime/` — router, planner, memory loader, executor, reviewer, evaluator; `scripts/` — tooling.
 - `.mcp.json` and `.codex/config.toml` — project MCP servers: none by default; GitHub is reached through the `gh` CLI ([integrations](integrations/README.md)).
 
 ## Commands
 
-Commands — in [README.md](README.md#commands) and [package.json](package.json). Before handing off work — `npm run check` (pre-merge [quality gates](policies/quality-gates.md)). Before deciding anything — `npm run brain -- query "<topic>"`.
+Commands — in [README.md](README.md#commands) and [package.json](package.json). Before handing off work — `npm run check` (pre-merge [quality gates](policies/quality-gates.md)). Before deciding anything — `npm run brain -- query "<topic>"`. To route, plan and track multi-agent work — `npm run org` ([runtime](runtime/README.md)).
 
 ## How an agent works
 

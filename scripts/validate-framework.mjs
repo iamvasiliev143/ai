@@ -16,7 +16,7 @@ const problems = [];
 const toPosix = (p) => p.split(sep).join('/');
 const rel = (f) => toPosix(relative(root, f));
 
-export const FRAMEWORK_DIRS = ['workflows', 'playbooks', 'templates', 'checklists', 'standards', 'policies', 'prompts', 'project-brain', 'evals', 'examples', 'integrations', 'docs', 'scripts'];
+export const FRAMEWORK_DIRS = ['workflows', 'playbooks', 'templates', 'checklists', 'standards', 'policies', 'prompts', 'project-brain', 'evals', 'examples', 'integrations', 'docs', 'scripts', 'runtime'];
 
 export const REQUIRED = {
   workflows: ['Purpose', 'Trigger', 'Actors', 'Inputs', 'Sequence', 'Parallel execution', 'Checkpoints', 'Quality gates', 'Escalation', 'Outputs and artifacts'],
@@ -53,7 +53,7 @@ for (const d of FRAMEWORK_DIRS) {
     continue;
   }
   if (!existsSync(join(dir, 'README.md'))) problems.push(`${d}/: missing README.md`);
-  if (d === 'docs' || d === 'scripts') continue; // docs/ incoming links are enforced by check:links; scripts/ has code
+  if (d === 'docs' || d === 'scripts' || d === 'runtime') continue; // docs/ incoming links are enforced by check:links; scripts/ has code
   const files = walk(dir).filter((f) => f.endsWith('.md'));
   const readmes = files.filter((f) => f.endsWith('README.md'));
   const linked = new Set(readmes.flatMap((r) => [...linksIn(r)]));

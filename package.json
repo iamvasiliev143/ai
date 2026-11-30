@@ -20,6 +20,7 @@
     "brain": "node scripts/brain.mjs",
     "council": "node scripts/council.mjs",
     "evals": "node scripts/evals.mjs",
+    "org": "node runtime/cli.mjs",
     "new": "node scripts/new.mjs",
     "test": "node --test \"scripts/tests/*.test.mjs\""
   }
