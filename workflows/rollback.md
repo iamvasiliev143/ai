@@ -8,6 +8,8 @@ Return to the last good version quickly and safely when a release misbehaves.
 
 SLO breach, failed verification, or incident linked to a release.
 
+Keywords: rollback, roll back, revert release, undo deploy, previous version.
+
 ## Actors
 
 - `incident-commander` — coordination

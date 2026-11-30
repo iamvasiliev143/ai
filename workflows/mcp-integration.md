@@ -8,6 +8,8 @@ Build or connect an MCP server with least privilege and an approved ADR.
 
 Agents or the product need a capability exposed via MCP, or a third-party MCP server is proposed.
 
+Keywords: mcp, model context protocol, mcp server, tool server, connect tool.
+
 ## Actors
 
 - `mcp-engineer` — builds or assesses the server

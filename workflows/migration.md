@@ -8,6 +8,8 @@ Move a system, platform, framework or cloud workload to a new target in reversib
 
 An accepted ADR that requires moving from current to target state.
 
+Keywords: migrate, migration, move, cloud, platform, framework upgrade, strangler, cutover, replatform.
+
 ## Actors
 
 - `software-architect` — plan owner (or `cloud-architect` for cloud)

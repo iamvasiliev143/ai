@@ -8,6 +8,8 @@ Coordinate a crisis spanning several systems, regions or a security and availabi
 
 Region outage, multi-system failure, major security breach, or data loss risk.
 
+Keywords: region down, disaster, multiple systems, data loss, crisis, emergency, ransomware.
+
 ## Actors
 
 - `incident-commander` — overall command

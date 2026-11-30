@@ -8,6 +8,8 @@ Restore service quickly, communicate clearly and learn without blame.
 
 An SLO burn alert, a monitoring signal or user reports of degraded service.
 
+Keywords: outage, down, incident, sev1, errors in production, unavailable, degraded, alert firing.
+
 ## Actors
 
 - `incident-commander` — coordination, timeline, updates

@@ -8,6 +8,8 @@ Improve speed or efficiency where it matters, proven by before/after measurement
 
 A budget breach, regression, user complaint or capacity concern.
 
+Keywords: slow, performance, latency, speed up, optimize, p95, throughput, cpu, memory, bundle size.
+
 ## Actors
 
 - `performance-engineer` — measure, profile, optimize

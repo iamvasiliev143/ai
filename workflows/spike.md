@@ -8,6 +8,8 @@ Reduce uncertainty with a time-boxed, throwaway experiment that ends in a decisi
 
 A question that blocks design or estimation and cannot be answered from documents.
 
+Keywords: spike, prototype, experiment, feasibility, proof of concept, unknown, try, evaluate approach.
+
 ## Actors
 
 - `tech-lead` — frames and owns the spike

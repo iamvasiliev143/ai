@@ -8,6 +8,8 @@ Ship a verified release with a council recommendation and a human decision.
 
 Release calendar date or an owner request.
 
+Keywords: release, ship, deploy, go live, version, changelog, release notes, go/no-go.
+
 ## Actors
 
 - `release-manager` — release record and go/no-go package

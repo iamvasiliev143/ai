@@ -8,6 +8,8 @@ Take a product idea to a released, documented feature with evidence at every ste
 
 An approved idea or request from the product owner; or a roadmap item entering "now".
 
+Keywords: add, build, implement, create, feature, capability, support, enable, new, integrate, login, page, endpoint, story, epic.
+
 ## Actors
 
 - `product-manager` — brief, PRD, stories, acceptance

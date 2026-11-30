@@ -8,6 +8,8 @@ Change schema or data without downtime and with rollback notes.
 
 A task card that changes schema or migrates data.
 
+Keywords: schema, column, table, index, database migration, backfill, rename field, data migration.
+
 ## Actors
 
 - `database-engineer` — migration design and scripts

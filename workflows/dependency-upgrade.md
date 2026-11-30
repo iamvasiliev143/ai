@@ -8,6 +8,8 @@ Keep dependencies current and safe with evidence that nothing broke.
 
 Scheduled upgrade window, security advisory, or a needed feature in a newer version.
 
+Keywords: upgrade, update dependencies, bump, outdated, vulnerable package, npm audit, renovate, dependabot.
+
 ## Actors
 
 - `dependency-engineer` — plans and performs upgrades

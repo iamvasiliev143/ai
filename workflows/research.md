@@ -8,6 +8,8 @@ Answer a factual question from primary sources with citations and confidence.
 
 A decision needs external facts (standards, vendor capabilities, versions, prior art).
 
+Keywords: research, investigate, find out, documentation, prior art, how does, which version.
+
 ## Actors
 
 - `researcher` — research and synthesis

@@ -8,6 +8,8 @@ Ship grounded question answering over permitted sources with measured retrieval 
 
 A PRD for search or assistants over documents or knowledge.
 
+Keywords: rag, retrieval, search over documents, knowledge base, embeddings, vector, semantic search, q&a.
+
 ## Actors
 
 - `product-manager` — PRD and question set

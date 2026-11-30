@@ -8,6 +8,8 @@ Ship an urgent fix for a production problem fast, without skipping independent r
 
 A production defect with high severity where rollback or a flag is not enough.
 
+Keywords: hotfix, urgent fix, production bug, patch release, critical fix.
+
 ## Actors
 
 - `incident-commander` — coordinates

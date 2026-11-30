@@ -8,6 +8,8 @@ Make a significant structural or technology decision collectively and record it.
 
 A design needs a new decision: storage, boundaries, integration, new technology or service, data ownership.
 
+Keywords: architecture, redesign, choose, should we use, vs, versus, or, which one, alternatives, trade-offs, compare options, technology, database, queue, framework, service boundaries, adr, rfc, decision, replace.
+
 ## Actors
 
 - `software-architect` — RFC and ADR author

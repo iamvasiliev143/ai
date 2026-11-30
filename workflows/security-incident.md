@@ -8,6 +8,8 @@ Contain, eradicate and recover from a security event while preserving evidence.
 
 Suspected breach, leaked secret, exploited vulnerability, malicious dependency, or agent safety event.
 
+Keywords: breach, leak, leaked, compromised, vulnerability exploited, security incident, attack, credentials exposed.
+
 ## Actors
 
 - `incident-commander` — coordination

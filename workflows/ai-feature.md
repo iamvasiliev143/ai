@@ -8,6 +8,8 @@ Ship an AI-powered feature that is measured by evals, guarded against misuse and
 
 A PRD that includes LLM or ML behaviour.
 
+Keywords: ai, llm, gpt, claude, model, prompt, chatbot, assistant, summarize, classify, generate, agentic.
+
 ## Actors
 
 - `product-manager` — PRD with quality expectations
