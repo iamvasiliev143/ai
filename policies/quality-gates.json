@@ -1,0 +1,25 @@
+{
+  "$comment": "Single source of quality gates. kind=command runs 'npm run <script>' (args allowed); kind=manual is an evidence gate listed for the handoff or release record. command=null means not configured: reported as NOT CONFIGURED, fails only with --strict. Explained in policies/quality-gates.md.",
+  "gates": [
+    { "id": "docs-links", "name": "Documentation links and anchors", "category": "documentation", "stage": "pre-merge", "kind": "command", "command": "check:links", "required": true },
+    { "id": "agents-schema", "name": "Agents and skills schema", "category": "architecture", "stage": "pre-merge", "kind": "command", "command": "agents:check", "required": true },
+    { "id": "catalog", "name": "Catalog up to date", "category": "documentation", "stage": "pre-merge", "kind": "command", "command": "catalog:check", "required": true },
+    { "id": "framework", "name": "Framework structure", "category": "architecture", "stage": "pre-merge", "kind": "command", "command": "check:framework", "required": true },
+    { "id": "brain", "name": "Project Brain entries", "category": "documentation", "stage": "pre-merge", "kind": "command", "command": "brain -- check", "required": true },
+    { "id": "evals", "name": "Eval cases valid", "category": "quality", "stage": "pre-merge", "kind": "command", "command": "evals", "required": true },
+    { "id": "script-tests", "name": "Script tests", "category": "tests", "stage": "pre-merge", "kind": "command", "command": "test", "required": true },
+    { "id": "lint", "name": "Project lint", "category": "lint", "stage": "pre-merge", "kind": "command", "command": null, "required": true },
+    { "id": "format", "name": "Formatting", "category": "formatting", "stage": "pre-merge", "kind": "command", "command": null, "required": true },
+    { "id": "types", "name": "Type check", "category": "lint", "stage": "pre-merge", "kind": "command", "command": null, "required": true },
+    { "id": "project-tests", "name": "Project tests", "category": "tests", "stage": "pre-merge", "kind": "command", "command": null, "required": true },
+    { "id": "architecture-rules", "name": "Architecture rules", "category": "architecture", "stage": "pre-merge", "kind": "command", "command": null, "required": false },
+    { "id": "secret-scan", "name": "Secret scanning", "category": "security", "stage": "pre-merge", "kind": "command", "command": null, "required": true },
+    { "id": "dependency-audit", "name": "Dependency audit", "category": "security", "stage": "pre-merge", "kind": "command", "command": null, "required": false },
+    { "id": "code-review", "name": "Independent code review", "category": "review", "stage": "pre-merge", "kind": "manual", "evidence": "code-reviewer report with verdict Ready to merge (templates/code-review-report.md)", "required": true },
+    { "id": "security-review", "name": "Independent security review", "category": "security", "stage": "pre-merge", "kind": "manual", "evidence": "security-reviewer PASS when access, secrets, trust boundaries or invariants change (templates/security-report.md)", "required": true },
+    { "id": "performance", "name": "Performance validation", "category": "performance", "stage": "pre-release", "kind": "manual", "evidence": "performance report within approved budgets for hot-path changes (templates/performance-report.md)", "required": false },
+    { "id": "observability", "name": "Observability validation", "category": "observability", "stage": "pre-release", "kind": "manual", "evidence": "logs, metrics, traces and alerts for new behaviour per standards/observability.md", "required": true },
+    { "id": "production-readiness", "name": "Production readiness", "category": "readiness", "stage": "pre-release", "kind": "manual", "evidence": "checklists/production-readiness.md for new services or major features", "required": false },
+    { "id": "release-review", "name": "Release review", "category": "release", "stage": "pre-release", "kind": "manual", "evidence": "checklists/release-review.md completed by release-validator", "required": true }
+  ]
+}
