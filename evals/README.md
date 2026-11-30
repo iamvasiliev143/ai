@@ -4,7 +4,8 @@ Reference tasks that prove agents and skills work, and keep working after change
 
 ## Layout
 
-- [cases/](cases/README.md) — one Markdown file per reference case.
+- [cases/](cases/README.md) — one Markdown file per reference case: a role's process, scored with a rubric.
+- [agent-quality/](agent-quality/README.md) — capability suites (architecture, coding, security, product thinking): open-ended inputs with expected concepts and red flags, scored automatically by `npm run org -- evaluate quality`.
 - Results and cost reports are attached to the PR that changes an agent or skill (format: the skill's [reference task and report format](../.agents/skills/agent-evaluation/references/eval-format.md)).
 
 ## Case format

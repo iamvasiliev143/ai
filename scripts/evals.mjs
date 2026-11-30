@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { headings, loadAgents, loadSkills, parseFrontmatter } from './lib/org.mjs';
+import { parseQualitySuite } from '../runtime/evaluator.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const casesDir = join(root, 'evals', 'cases');
@@ -49,9 +50,27 @@ for (const f of files) {
   for (const s of SECTIONS) if (!present.has(s)) errors.push(`${where}: missing section "## ${s}"`);
 }
 
+// Agent-quality suites: unique ids, existing agents, input and at least three expected concepts.
+const suiteDir = join(root, 'evals', 'agent-quality');
+let scenarios = 0;
+for (const f of existsSync(suiteDir) ? readdirSync(suiteDir).filter((x) => x.endsWith('.md') && x !== 'README.md') : []) {
+  const where = `evals/agent-quality/${f}`;
+  const parsed = parseQualitySuite(readFileSync(join(suiteDir, f), 'utf8'));
+  if (!parsed.length) errors.push(`${where}: no scenarios`);
+  for (const s of parsed) {
+    scenarios++;
+    if (ids.has(s.id)) errors.push(`${where}: duplicate id ${s.id}`);
+    ids.add(s.id);
+    if (!s.input) errors.push(`${where}: ${s.id} has no Input`);
+    if (s.expected.length < 3) errors.push(`${where}: ${s.id} needs at least three expected concepts`);
+    if (!s.agents.length) errors.push(`${where}: ${s.id} names no agents`);
+    for (const a of s.agents) if (!agentIds.has(a)) errors.push(`${where}: ${s.id} agent "${a}" does not exist`);
+  }
+}
+
 const core = agents.filter((a) => a.meta.tier === 'core').map((a) => a.id);
 const coreCovered = core.filter((id) => covered.has(id));
-const summary = { cases: files.length, agentsCovered: covered.size, agents: agents.length, coreCovered: coreCovered.length, core: core.length, coreMissing: core.filter((id) => !covered.has(id)) };
+const summary = { cases: files.length, qualityScenarios: scenarios, agentsCovered: covered.size, agents: agents.length, coreCovered: coreCovered.length, core: core.length, coreMissing: core.filter((id) => !covered.has(id)) };
 
 if (process.argv.includes('--strict') && summary.coreMissing.length) errors.push(`core agents without eval cases: ${summary.coreMissing.join(', ')}`);
 
@@ -61,6 +80,6 @@ if (errors.length) {
   process.exit(1);
 }
 if (!process.argv.includes('--json')) {
-  console.log(`evals — cases: ${summary.cases}; eval coverage: core ${summary.coreCovered}/${summary.core}, all ${summary.agentsCovered}/${summary.agents}`);
+  console.log(`evals — cases: ${summary.cases}, quality scenarios: ${summary.qualityScenarios}; eval coverage: core ${summary.coreCovered}/${summary.core}, all ${summary.agentsCovered}/${summary.agents}`);
   if (summary.coreMissing.length) console.log(`evals — core agents without cases: ${summary.coreMissing.join(', ')}`);
 }
