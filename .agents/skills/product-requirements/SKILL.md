@@ -1,20 +1,35 @@
 ---
 name: product-requirements
 description: Product requirements — feature brief, requirements specification (PRD), "Done when" acceptance criteria, release scope, prioritization and roadmap, metrics, open questions for the owner. Use it when a feature idea needs to become a verifiable specification before design and planning (product brief, PRD, requirements, acceptance criteria, user stories, roadmap, prioritization).
+metadata:
+  category: product
 ---
 
 # Product requirements
 
+## Purpose
+
 This skill turns a feature idea into a verifiable specification: brief, requirements, acceptance criteria and its place in a release. The product decision is made by the product owner. The skill gathers facts from documents, shows options and records open questions — it does not invent business rules, external agreements or deadlines.
+
+## Inputs
+
+- Idea or request, product vision, stakeholders.
+- Constraints: invariants, ADRs, business context.
+
+## Outputs
+
+- Brief and PRD with acceptance criteria (`templates/prd.md`).
+- Open questions with addressees.
 
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "requirements acceptance criteria"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the project's [invariants](../../../AGENTS.md#invariants) and the agents' working rules.
 - [Documentation table of contents](../../../docs/README.md) and the [glossary](../../../docs/glossary.md).
 - [Agents and workflow](../../../docs/agents.md#workflow) — who takes the work after the requirements.
 - [ADR index](../../../docs/adr/README.md) — decisions that constrain the feature.
 - Scope and plan documents, if the project has them: product boundaries, release scope, implementation plan, acceptance matrix (for example `docs/product-scope.md`, `docs/release-scope.md`, `docs/acceptance-matrix.md`).
-- Brief and specification templates — [references/templates.md](references/templates.md).
+- Brief and specification templates — [../../../templates/prd.md](../../../templates/prd.md).
 
 ## Steps
 
@@ -36,10 +51,36 @@ This skill turns a feature idea into a verifiable specification: brief, requirem
    Done when the feature has a proposed priority, release, reasoning and the owner of the decision.
 8. **Metrics.** A product and an operational metric with a data source and a threshold.
    Done when every metric has a source and a threshold or the note "not applicable" with a reason.
-9. **Handover** per the [workflow](../../../docs/agents.md#workflow): technical design and ADR — `architect` (`architecture-decisions`), access requirements — `security-architect` (`threat-modeling`), personal data — `privacy-specialist`, plan — `delivery-manager` (`delivery-planning`), test plan — `qa-engineer` (`test-strategy`).
+9. **Handover** per the [workflow](../../../docs/agents.md#workflow): technical design and ADR — `software-architect` (`architecture-decisions`), access requirements — `security-architect` (`threat-modeling`), personal data — `privacy-specialist`, plan — `delivery-manager` (`delivery-planning`), test plan — `qa-engineer` (`test-strategy`).
    Done when open questions are listed with addressees and the next owner is named.
 
 Tasks and questions can be tracked in GitHub Issues/Projects or in Notion — the project decides where. The specification stays in the repository; the tracker links to it.
+
+## Best practices
+
+- Criteria describe observable results with evidence.
+- Negative scenarios are criteria too.
+- Non-goals prevent scope creep.
+
+## Common mistakes
+
+- Inventing business rules.
+- Criteria like "fast" or "reliable".
+- Mixing solution design into requirements.
+
+## Example
+
+Team invitations brief → PRD with 6 scenarios and criteria like "an expired link returns 410 and creates no membership — integration test".
+
+## Reusable prompt
+
+```text
+Apply the product-requirements skill (.agents/skills/product-requirements/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Turn the idea into a brief and PRD with scope, non-goals, scenarios and observable acceptance criteria; list open questions.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

@@ -1,16 +1,29 @@
 ---
 name: agent-evaluation
 description: Evaluating the project's agents and skills — reference tasks, runs with and without a skill, scoring against acceptance criteria and the skill's checks, regression when a skill or agent changes, root cause analysis of errors, level confirmation, run cost: model and effort per role, context size (agent evaluation, eval, regression, benchmark, cost, model routing, tokens).
+metadata:
+  category: ai-platform
 ---
 
 # Evaluating agents and skills
+
+## Purpose
 
 This skill verifies that a skill or agent actually improves the result and tracks the cost of runs. Evaluation is based on the task's acceptance criteria and the skill's checks, not on impressions. Roles: AI Evaluation Engineer, AI Cost Optimizer.
 
 Creating skills — `skill-engineering`; agent profiles and orchestration — `agent-engineering`.
 
+## Inputs
+
+- Changed agent, skill, prompt or model; eval cases.
+
+## Outputs
+
+- Eval report with before/after scores and cost.
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "agent evaluation"` for prior decisions, patterns and lessons.
 - [docs/agents.md](../../../docs/agents.md) — agents, roles, levels, workflow and retry limits.
 - [AGENTS.md](../../../AGENTS.md) — invariants: violating one in a run is a failure regardless of everything else.
 - [CONTRIBUTING.md](../../../CONTRIBUTING.md#working-with-ai-agents) — a task with an owner, allowed files, an input contract and acceptance criteria.
@@ -36,6 +49,30 @@ Creating skills — `skill-engineering`; agent profiles and orchestration — `a
    Done when the level proposal is based on the results table.
 8. **Cost.** Claude Code supports `model` and `effort` fields for an agent, but the canonical agent format does not carry them over: the [generation script](../../../scripts/sync-agents.mjs) writes only `name`, `description`, `skills` and the editing restriction for reviewers. Setting a model or effort per role requires changing the script, with the owner's approval; choosing the values is also the owner's decision, the skill prepares a comparison. Context is reduced by links instead of copies and by reading `references/` as needed. The report contains only costs measured by the run tool; no estimates "by eye".
    Done when the cost report contains measured values or explicitly says "not measured".
+
+## Best practices
+
+- Identical cases and settings before and after.
+- Several runs per case; report variance.
+
+## Common mistakes
+
+- Tuning the rubric to pass.
+- Single-run comparisons.
+
+## Example
+
+Shortened reviewer prompt: recall 11/12 → 9/12 on seeded bugs; regression blocked.
+
+## Reusable prompt
+
+```text
+Apply the agent-evaluation skill (.agents/skills/agent-evaluation/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Run the reference cases before and after the change with identical settings and report scores, variance, cost and a verdict.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

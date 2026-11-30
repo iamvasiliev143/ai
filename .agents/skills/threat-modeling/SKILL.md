@@ -1,22 +1,35 @@
 ---
 name: threat-modeling
 description: Threat model of a system or feature — assets, data flows and trust boundaries, STRIDE per boundary, attack trees, a threat and mitigation register with an owner, an ADR and a test, security requirements, residual risk for a human decision (threat model, STRIDE, attack tree, security architecture, risk register).
+metadata:
+  category: security
 ---
 
 # Threat model
+
+## Purpose
 
 This skill builds and updates the project's threat model: from a new feature, ADR or external integration to a threat register with mitigations, owners and evidence. The model relies only on accepted documents: if a trust boundary or a mitigation is not described in them, it is an open question for the owner, not the agent's decision. Residual risk is accepted by a human.
 
 This is a design-time skill. Checking a specific diff before merging is done by `independent-security-review`, and the threat model gives it the list of what to check.
 
+## Inputs
+
+- Feature design, data flows, ADRs.
+
+## Outputs
+
+- Threat model (`templates/threat-model.md`) with register and review items.
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "threat model"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections.
 - [ADR register](../../../docs/adr/README.md) — decisions on authentication, access, tenant isolation, data storage, integrations and deployment.
 - The architecture document, if the project has one (for example `docs/architecture.md`) — components, data ownership, external systems.
 - The current threat model, if the project has one (for example `docs/security/threat-model.md`); if not, create it from the template below.
 - [Glossary](../../../docs/glossary.md) — project terms.
-- Template: [references/threat-model-template.md](references/threat-model-template.md).
+- Template: [../../../templates/threat-model.md](../../../templates/threat-model.md).
 
 ## Steps
 
@@ -35,6 +48,31 @@ This is a design-time skill. Checking a specific diff before merging is done by 
    Done when every requirement is phrased as "conforms to document X" or "requires confirmation" with a link to a repository document.
 7. **Register and residual risk.** Fill in the register: threat, boundary, likelihood and impact, mitigation, evidence, owner, residual risk. Residual risk above low goes to a human for a decision.
    Done when the register is handed to the owner and the items for `independent-security-review` are listed.
+
+## Best practices
+
+- Model per trust boundary.
+- Every mitigation has evidence or is open.
+- Residual risk accepted by a human.
+
+## Common mistakes
+
+- Generic threats without this system's flows.
+- Mitigations without tests.
+
+## Example
+
+Partner API: 3 boundaries, 14 threats, mitigations with tests, 2 residual risks for owner decision.
+
+## Reusable prompt
+
+```text
+Apply the threat-modeling skill (.agents/skills/threat-modeling/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Build or update the threat model: assets, flows, boundaries, STRIDE threats, mitigations with evidence and owners, residual risks.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

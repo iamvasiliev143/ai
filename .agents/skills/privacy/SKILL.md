@@ -1,14 +1,27 @@
 ---
 name: privacy
 description: Privacy of a change — personal data map, minimization, access by scope and role, masking, no personal data in logs, events and analytics, export with confirmation, data subject requests, retention, questions for a lawyer. Use for privacy review, personal data, PII, data minimization, masking, data subject request, retention.
+metadata:
+  category: security
 ---
 
 # Privacy
 
+## Purpose
+
 This skill checks that a change collects only the personal data it needs, shows it only to those entitled and in masked form, keeps it out of logs and analytics, and exports it only with confirmation. The legal basis for processing, retention periods, how data subject requests are answered and the applicable law are defined by the product owner and a lawyer: the skill records what the project's documents describe and raises the rest as questions. The agent gives no legal opinions.
+
+## Inputs
+
+- Feature design, data model, integrations.
+
+## Outputs
+
+- Personal data map, requirements, questions for counsel.
 
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "privacy personal data"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections: the project's rules on personal data.
 - The task specification (`product-requirements` skill) — which action requires each field.
 - The data register or data model, if the project has one (for example `docs/data-model.md`) — where personal data is stored and who owns it.
@@ -32,6 +45,31 @@ This skill checks that a change collects only the personal data it needs, shows 
    Done when the change does not bypass the described process and undescribed steps are listed as questions.
 7. **Retention.** Only from a project document; otherwise "not defined, question for the owner". Test data and fixtures are synthetic, with no real personal data.
    Done when the change has no retention period without a source and no real personal data in the repository.
+
+## Best practices
+
+- Collect less.
+- Mask by default in UI and logs.
+- Design deletion and export from the start.
+
+## Common mistakes
+
+- Personal data in logs or analytics.
+- Agents giving legal opinions.
+
+## Example
+
+Phone number field: purpose question, masking in admin UI and logs, deletion path, retention tied to account.
+
+## Reusable prompt
+
+```text
+Apply the privacy skill (.agents/skills/privacy/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Map the personal data of the change, apply minimization and masking, define access, retention and deletion, and list questions for counsel.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

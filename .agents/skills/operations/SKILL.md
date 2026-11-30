@@ -1,21 +1,34 @@
 ---
 name: operations
 description: Operations — observability (logs, metrics, traces), signals and alerts with an owner and an action, on-call runbooks, blameless incident review, backups, restore and drills, SLOs only from approved documents. Use for SRE, observability, alerts, runbook, incident review, postmortem, backup, restore drill, disaster recovery.
+metadata:
+  category: reliability
 ---
 
 # Operations
+
+## Purpose
 
 This skill covers what the project ships for operations: signals, dashboards and alert rules with an owner and an action, on-call runbooks, incident reviews, requirements for backups, restore and drills. The skill writes documents and monitoring configuration as code; execution in production is done by humans.
 
 Agents have no access to production or production secrets. An agent works from exports of logs, metrics and protocols handed to it by a human, without personal data and secrets; it sends and publishes nothing.
 
+## Inputs
+
+- Service design, SLOs, incidents.
+
+## Outputs
+
+- Alerts, runbooks (`templates/runbook.md`), postmortems (`templates/postmortem.md`).
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "operations runbook"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections.
 - [docs/agents.md](../../../docs/agents.md#workflow) — the task workflow: fixes after an incident go the usual way.
 - [ADR register](../../../docs/adr/README.md) — decisions on observability, storage, backups and deployment.
 - Documents, if the project has them: SLOs and thresholds (for example `docs/operations/slo.md`), runbooks (for example `docs/runbooks/`), incident reviews (for example `docs/incidents/`), backup requirements with RPO and RTO. What is missing is created from the templates below or raised as a question for the owner.
-- Templates: [references/runbook-template.md](references/runbook-template.md), [references/incident-review.md](references/incident-review.md).
+- Templates: [../../../templates/runbook.md](../../../templates/runbook.md), [../../../templates/postmortem.md](../../../templates/postmortem.md).
 
 ## Steps
 
@@ -27,14 +40,38 @@ Agents have no access to production or production secrets. An agent works from e
    Done when dashboards and rules are in the repository and every rule links to a runbook.
 4. **Action on a signal.** The action is chosen from documented ones: version rollback, disabling a feature with a flag, load shedding, failover to a standby, pausing background processing. A new action with side effects — only by the owner's decision.
    Done when every action in a runbook links to the document where it is defined.
-5. **Runbook.** Fill in the [template](references/runbook-template.md): signal, check, actions, resumption, escalation. The runbook can be executed by the on-call engineer step by step without the change's author.
+5. **Runbook.** Fill in the [template](../../../templates/runbook.md): signal, check, actions, resumption, escalation. The runbook can be executed by the on-call engineer step by step without the change's author.
    Done when every section of the template is filled in and every step is verifiable.
 6. **Backups and restore.** For every data store: what is backed up, how often, where the copy is stored, who has access, how it is restored. RPO and RTO values are given as a link to an approved document, never invented. Restore includes fencing the old writer, an isolated restore and reconciling data after the restore point with external systems, if any.
    Done when the restore runbook describes every step and missing RPO, RTO and procedures are recorded as questions to the owner.
 7. **Drills.** Restoring from a backup and the key runbooks are verified by drills in a non-production environment; the protocol records the actual RPO and RTO and the gaps found. Until a drill is done, the runbook's status is "draft".
    Done when the drill protocol is filled in, or the runbook is marked "draft" with a planned drill.
-8. **Incident review.** A review per the [template](references/incident-review.md): timeline, impact, root cause, what worked, actions with owners. Blameless. Fixes go through the usual task workflow from [docs/agents.md](../../../docs/agents.md#workflow).
+8. **Incident review.** A review per the [template](../../../templates/postmortem.md): timeline, impact, root cause, what worked, actions with owners. Blameless. Fixes go through the usual task workflow from [docs/agents.md](../../../docs/agents.md#workflow).
    Done when every action has an owner and a link to a task or an ADR.
+
+## Best practices
+
+- Every alert has an owner, runbook and action.
+- Blameless reviews with evidence.
+
+## Common mistakes
+
+- Alerts nobody acts on.
+- Runbooks never drilled.
+
+## Example
+
+Checkout: burn-rate alerts with runbooks; queue backlog postmortem with 4 owned actions.
+
+## Reusable prompt
+
+```text
+Apply the operations skill (.agents/skills/operations/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Define signals and alerts with owners and runbooks, or write the blameless incident review from the provided evidence.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

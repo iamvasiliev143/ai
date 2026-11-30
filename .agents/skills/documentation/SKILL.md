@@ -1,16 +1,30 @@
 ---
 name: documentation
 description: Project documentation — editing docs/*.md, README, ADRs, the glossary, the table of contents, templates and training examples; one fact in one place, relative links, checking links and ADR numbering. Use it when creating or changing a document, ADR or term (docs, ADR, glossary, README, documentation, check:docs).
+metadata:
+  category: documentation
 ---
 
 # Project documentation
+
+## Purpose
 
 This skill guides edits to documents in `docs/` and the root `*.md` files so that every fact lives in one place, terms match the glossary, and links and the ADR index stay intact. The architecture decision is chosen by the owner: the skill records the decision, it does not invent it. Role: Technical Writer.
 
 When working with ADRs and the glossary, the rules of this repository take precedence over global and third-party skills.
 
+## Inputs
+
+- Changed behaviour, decisions, terms.
+- Existing documents and ToC.
+
+## Outputs
+
+- Updated documents passing `npm run check:docs`.
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "documentation"` for prior decisions, patterns and lessons.
 - [CONTRIBUTING.md](../../../CONTRIBUTING.md#documentation) — one fact in one document, canonical sources, statuses, examples.
 - [docs/README.md](../../../docs/README.md) — table of contents and sections.
 - [docs/adr/README.md](../../../docs/adr/README.md) — ADR rules, index, template.
@@ -32,6 +46,31 @@ When working with ADRs and the glossary, the rules of this repository take prece
    Done when `npm run check:docs` finishes with exit code 0.
 7. **Statuses and evidence.** Actual results, approvals and sign-offs are recorded only in trackers and protocols, based on evidence. A result is phrased as "conforms to document X" or "requires confirmation by the owner / a specialist"; the words "compliant" and "certified" are not used.
    Done when every statement about a result links to evidence or is marked as requiring confirmation.
+
+## Best practices
+
+- Link, do not copy.
+- Glossary first for new terms.
+- Every new document gets an incoming link.
+
+## Common mistakes
+
+- Duplicate facts in two documents.
+- Broken anchors after renaming headings.
+
+## Example
+
+New gate added → `policies/quality-gates.md` updated, README table updated, duplicate paragraph in CONTRIBUTING replaced by a link.
+
+## Reusable prompt
+
+```text
+Apply the documentation skill (.agents/skills/documentation/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Update the documents for the change, keeping one fact in one place, glossary terms and valid links; run check:docs.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

@@ -1,21 +1,35 @@
 ---
 name: performance
 description: Performance — before and after measurements on the same load profile and in the same environment, p95/p99 thresholds only from approved documents, profiling the server side (response time, CPU, storage queries, locks, connection pools, queues, external calls) and the client (bundle size, time to interactive, rendering), load test protocol and measurement report. Use for performance profiling, load testing, latency p95/p99, benchmark before/after, bundle size, regression.
+metadata:
+  category: performance
 ---
 
 # Performance
+
+## Purpose
 
 This skill guides performance measurements of the server side, background processes and the client. Rule: a performance claim ("faster", "no worse", "will hold up") is made only with before and after measurements on the same load profile and in the same environment. The skill does not set thresholds: p95/p99 budgets and acceptable error rates come from the project's approved documents. If there is no threshold, the report says "threshold not approved".
 
 Fixing the bottleneck found is done by the task assignee; this skill provides the measurement and the location of the problem.
 
+## Inputs
+
+- Change or scenario, approved budgets.
+- Environment and load profile.
+
+## Outputs
+
+- Performance report (`templates/performance-report.md`).
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "performance measurement"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections: the project's rules on measurements and environments.
 - A document with performance budgets or non-functional requirements, if the project has one (for example `docs/performance-budgets.md`); otherwise thresholds are a question for the owner.
 - [ADR register](../../../docs/adr/README.md) — the chosen storage, queues, caches and tools, including a load testing tool if one was chosen.
 - Client build budget configuration, if any (bundler budgets, `size-limit` and similar).
-- Report template: [references/measurement-report.md](references/measurement-report.md).
+- Report template: [../../../templates/performance-report.md](../../../templates/performance-report.md).
 
 Neighbouring skills — read their SKILL.md instead of repeating them: `test-strategy` (quality gates), `architecture-decisions` (changing the architecture after a measurement), `operations` (observability in production).
 
@@ -36,8 +50,33 @@ Neighbouring skills — read their SKILL.md instead of repeating them: `test-str
 6. **Load acceptance** (if required). Scenarios: sustained load, a sharp peak, a slow or failing external dependency, repeated requests and webhooks, concurrent changes to one resource, bulk export, storage failure and recovery. Load against a third-party test environment — only with its owner's permission; against production — never without the owner's decision, and never by an agent.
    **Rule:** if the project has not chosen a load testing tool, an ADR is needed. Until the ADR the tool is not added to dependencies; a one-off run names the tool in the report as "preliminary, requires an ADR".
    Done when every scenario has a result or the entry "not run" with a reason.
-7. **Report.** Write it per the [template](references/measurement-report.md). The outcome is "conforms to the threshold of document X", "does not conform" or "threshold not approved".
+7. **Report.** Write it per the [template](../../../templates/performance-report.md). The outcome is "conforms to the threshold of document X", "does not conform" or "threshold not approved".
    Done when the report is attached to the task and tied to the build version and the profile.
+
+## Best practices
+
+- Same profile and environment before and after.
+- Compare tails, not means.
+- Name the cost location with evidence.
+
+## Common mistakes
+
+- Claims without measurements.
+- Invented thresholds.
+
+## Example
+
+Search p95 840 → 190 ms after fixing N+1, measured 3 × 5 minutes on the same profile.
+
+## Reusable prompt
+
+```text
+Apply the performance skill (.agents/skills/performance/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Measure before and after on the same profile, profile the cost location and report against the approved threshold.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

@@ -1,19 +1,34 @@
 ---
 name: architecture-decisions
 description: Architecture decisions — the question and constraints, an RFC with options and consequences (security, performance, cost, operations, reversibility), writing the ADR, technical design of a task, reviewing code or a specification against accepted ADRs. Use it when you need to choose an approach, add a dependency or infrastructure, design a task or check conformance to decisions (RFC, ADR, architecture review, technical design, trade-offs).
+metadata:
+  category: architecture
 ---
 
 # Architecture decisions and review
 
+## Purpose
+
 This skill takes a decision from the question to an ADR and checks whether code or a specification conforms to accepted decisions. The owner chooses the decision. The skill prepares options and consequences, records the chosen option and finds discrepancies — it does not choose for the owner where documents are silent.
+
+## Inputs
+
+- Decision question, constraints, NFRs.
+- Accepted ADRs and Project Brain.
+
+## Outputs
+
+- RFC (`templates/rfc.md`) and ADR (`templates/adr.md`) as `proposed`.
+- Review against ADRs.
 
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "architecture decision"` for prior decisions, patterns and lessons.
 - [ADR rules and template](../../../docs/adr/README.md) — statuses, links between ADRs, numbering.
 - [AGENTS.md](../../../AGENTS.md) — the project's [invariants](../../../AGENTS.md#invariants): a decision must preserve them.
 - [Documentation table of contents](../../../docs/README.md) — architecture and technology stack, if the project has them (for example `docs/architecture.md`, `docs/tech-stack.md`).
 - Accepted ADRs affected by the question.
-- RFC and review report templates — [references/templates.md](references/templates.md).
+- RFC and review report templates — [../../../templates/rfc.md](../../../templates/rfc.md).
 
 ## Steps
 
@@ -35,6 +50,32 @@ This skill takes a decision from the question to an ADR and checks whether code 
    Done when every field of the task card from `delivery-planning` (file zone, input, criteria, reviewers) follows from the design with a link to its section.
 8. **Review against ADRs.** Go through the applicable ADRs and record every discrepancy — file and line, which decision is violated, the consequence. A discrepancy is fixed in code or by a new ADR, not by a silent exception.
    Done when the review report has a verdict for every applicable ADR.
+
+## Best practices
+
+- Include "change nothing" as an option.
+- Major decisions go to the Architecture Council.
+- State reversibility explicitly.
+
+## Common mistakes
+
+- ADR written after the code.
+- Rewriting an accepted ADR.
+- Options without cost and operations impact.
+
+## Example
+
+Uploads up to 5 GB: RFC compares proxy, pre-signed direct and resumable uploads; council 4–1 for pre-signed; ADR proposed.
+
+## Reusable prompt
+
+```text
+Apply the architecture-decisions skill (.agents/skills/architecture-decisions/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Write the RFC with options and consequences, consult affected roles, and draft the ADR as proposed for the owner.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

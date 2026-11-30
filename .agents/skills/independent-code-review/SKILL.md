@@ -1,23 +1,36 @@
 ---
 name: independent-code-review
 description: Independent code review standard — the reviewer works in a fresh context, two axes "Specification" and "Standards", severity calibration (blocker, major, suggestion), evidence as file:line and a failure scenario, handing over to security and privacy review, report and verdict. Use it before merging any change or when asked to review a PR, diff or branch (code review, PR review, pull request, diff review, reviewer).
+metadata:
+  category: quality
 ---
 
 # Independent code review
+
+## Purpose
 
 This skill defines how to review a change before merging: what to read, which axes to check, how to rate a finding's severity and how to write the verdict. The reviewer is not the author of the change and works in a separate session without the author's history: it sees only the task, the acceptance criteria and the diff. Read-only: no code is changed, the result is a report.
 
 The skill is a general frame. Domain checklists are in the "Checks" sections of the relevant skills (`test-strategy`, `privacy`, `performance`, `documentation` and the skills added by the project). Security review is done by `independent-security-review`.
 
+## Inputs
+
+- Diff, task card, acceptance criteria, ADRs.
+
+## Outputs
+
+- Review report (`templates/code-review-report.md`) with verdict.
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "code review findings"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — [invariants](../../../AGENTS.md#invariants) (a violation is a blocker) and the agents' working rules.
 - [CONTRIBUTING.md](../../../CONTRIBUTING.md) — rules for code, [documentation](../../../CONTRIBUTING.md#documentation) and [working with AI agents](../../../CONTRIBUTING.md#working-with-ai-agents).
 - [Agents and workflow](../../../docs/agents.md#workflow) — where review sits in a task and whom to hand over to next.
 - [ADR index](../../../docs/adr/README.md); the ADRs the task links to.
 - Code architecture, if the project has it (for example `docs/architecture.md`).
 - The task: owner, allowed files, input, acceptance criteria. Diff: the whole `git diff <base>...<head>`. If there are no commits yet — the working tree: `git status`, `git diff`, `git diff --cached` and untracked files (`git ls-files --others --exclude-standard`), each read in full.
-- Report template and severity scale — [references/review-report.md](references/review-report.md).
+- Report template and severity scale — [../../../templates/code-review-report.md](../../../templates/code-review-report.md).
 
 ## Steps
 
@@ -40,6 +53,32 @@ The skill is a general frame. Domain checklists are in the "Checks" sections of 
    Done when the report states what was handed over and to whom, or "no handover needed" with a reason.
 8. **Verdict.** "Ready to merge" — no blockers and no major findings without an accepted decision. "Changes needed" — otherwise. Open questions to the owner are not resolved by the reviewer.
    Done when the report is handed to the author (for example as a PR comment) and the code is unchanged.
+
+## Best practices
+
+- Review in a fresh session without the author's history.
+- Every finding: severity, file:line, scenario or rule.
+- Mark each criterion met / not met / not verifiable.
+
+## Common mistakes
+
+- Style nits as blockers.
+- Findings without a failure scenario.
+- "LGTM" without checking criteria.
+
+## Example
+
+Invitation PR: Blocker — non-constant-time token comparison and expired tokens accepted (`invite.service.ts:54`); Major — no reused-token test.
+
+## Reusable prompt
+
+```text
+Apply the independent-code-review skill (.agents/skills/independent-code-review/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Review the diff against the task, criteria, ADRs and standards; report findings with severity, location and scenario, and a verdict.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

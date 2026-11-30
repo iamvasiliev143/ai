@@ -1,19 +1,34 @@
 ---
 name: task-execution
 description: An agent executing a task from readiness to handoff — checking the input (owner, allowed files, contract, criteria), context, branch and worktree, code together with tests, checks, self-check, PR with a handoff report. Use it when an agent implements a task or fixes a bug (implement task, fix bug, worktree, handoff report, pull request).
+metadata:
+  category: governance
 ---
 
 # Task execution
 
+## Purpose
+
 This skill guides the assignee through the workflow steps so that the result can be verified independently: a change within the allowed files, code with tests, evidence of checks and a handoff report. What exactly to build is decided by the requirements and ADRs; the skill is about how to take the task to review.
+
+## Inputs
+
+- Task card: owner, allowed files, input contract, acceptance criteria.
+- Skills of the zone, ADRs, Project Brain entries.
+
+## Outputs
+
+- PR with code and tests.
+- Handoff report with gate evidence.
 
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "task execution"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — invariants, restrictions, skills table.
 - [docs/agents.md](../../../docs/agents.md#agent-task) — agent task steps, states, rules and authority.
 - [CONTRIBUTING.md](../../../CONTRIBUTING.md) — rules for code and documentation.
 - Project stack skills from the table in `AGENTS.md` — for the affected area.
-- Handoff report format: [references/handoff-report.md](references/handoff-report.md).
+- Handoff report format: [../../../templates/handoff-report.md](../../../templates/handoff-report.md).
 
 ## Steps
 
@@ -35,6 +50,32 @@ This skill guides the assignee through the workflow steps so that the result can
    Done when the PR is open, the report is filled in, the next owner is assigned and the reviewer is not you.
 9. **Fixes after review.** Every finding gets a fix or a reasoned answer. No more than 3 retries of a step; after that — a question for the owner.
    Done when there are no blocking findings.
+
+## Best practices
+
+- Smallest diff that meets every criterion.
+- Failing test first for bugs.
+- Record gate output verbatim in the handoff report.
+
+## Common mistakes
+
+- Starting without acceptance criteria.
+- Touching files outside the allowed list "while there".
+- Disabling a failing check.
+
+## Example
+
+Task "rate-limit password reset": readiness confirmed, failing test written, limiter added, `npm run check` exit 0, PR with handoff naming `code-reviewer` and `security-reviewer`.
+
+## Reusable prompt
+
+```text
+Apply the task-execution skill (.agents/skills/task-execution/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Check readiness, plan files and tests, implement in a worktree with tests, run the gates and open a PR with a handoff report.
+Cite evidence for every claim; list open questions separately.
+```
 
 ## Checks
 

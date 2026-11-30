@@ -1,16 +1,29 @@
 ---
 name: independent-security-review
 description: Independent security review of a change, read-only — authentication and sessions, authorization and tenant isolation, audit, input validation, secrets and logs, external integrations and SSRF, supply chain; PASS/FAIL report with evidence against the project's ADRs (security review, authn, authz, tenant isolation, CSRF, secrets, supply chain).
+metadata:
+  category: security
 ---
 
 # Independent security review
+
+## Purpose
 
 This skill is a reviewer, not an author: it reads the diff and the code, runs tests and checks, writes a report and **does not change files**. Run it in a separate session or subagent, not in the one where the code was written, and not on behalf of the change's author (the independent review rule from [CONTRIBUTING.md](../../../CONTRIBUTING.md) and [docs/agents.md](../../../docs/agents.md#rules-and-authority)). Required before merging changes to authentication, authorization, sessions, external integrations, secrets, dependencies and personal data. It complements the built-in `/security-review` with a checklist based on this repository's ADRs.
 
 A result is phrased as "conforms to ADR NNNN" or "requires the owner's confirmation"; the words "compliant" and "certified" are not used. No active attacks on environments, scanning of third-party systems or exploitation attempts.
 
+## Inputs
+
+- Diff, threat model, ADRs, task card.
+
+## Outputs
+
+- PASS/FAIL security report (`templates/security-report.md`).
+
 ## Read first
 
+- [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "security review"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections: which security guarantees the project declared mandatory.
 - [ADR register](../../../docs/adr/README.md) — accepted decisions on authentication, access, isolation, data storage, integrations and dependencies. The checklist below is checked against them, not against general notions.
 - The threat model, if the project has one (for example `docs/security/threat-model.md`) — the list of threats and mitigations to verify in this change; it is built by the `threat-modeling` skill.
@@ -61,6 +74,32 @@ Command output: ...
 Open questions for the owner: ...
 Requires confirmation by a lawyer: ...
 Conclusion: ready to merge / not ready to merge until critical and high FAILs are fixed.
+```
+
+## Best practices
+
+- Start from the threat model's review items.
+- Test negative access paths.
+- Never include secret values in reports.
+
+## Common mistakes
+
+- Reviewing your own change.
+- Calling something "compliant".
+- Active attacks on environments.
+
+## Example
+
+Sharing PR: FAIL — IDOR at `share.controller.ts:88` (no tenant scope); PASS on secrets, logging, dependencies.
+
+## Reusable prompt
+
+```text
+Apply the independent-security-review skill (.agents/skills/independent-security-review/SKILL.md).
+Context: {{task card or question; links to PRD, ADRs, code paths}}
+Constraints: {{approved thresholds, deadlines, allowed files}}
+Review the change against the checklist and ADRs in read-only mode and return PASS/FAIL with evidence per item.
+Cite evidence for every claim; list open questions separately.
 ```
 
 ## Checks
