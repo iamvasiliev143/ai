@@ -1,10 +1,55 @@
 {
-  "name": "ai-native-template",
-  "private": true,
+  "name": "ai-os",
+  "version": "1.0.0",
+  "description": "AI Engineering Operating System for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "agent-skills",
+    "ai-engineering",
+    "developer-tools",
+    "project-template"
+  ],
   "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ai-os": "bin/ai-os.mjs"
+  },
   "engines": {
     "node": ">=26"
   },
+  "files": [
+    ".agents/",
+    ".claude/settings.json",
+    ".codex/config.toml",
+    ".mcp.json",
+    ".env.example",
+    ".github/pull_request_template.md",
+    ".github/workflows/ai-checks.yml",
+    "AGENTS.md",
+    "aios.manifest.json",
+    "bin/",
+    "checklists/",
+    "docs/",
+    "evals/",
+    "integrations/",
+    "playbooks/",
+    "policies/",
+    "project-brain/",
+    "prompts/",
+    "runtime/",
+    "scripts/",
+    "!scripts/tests/",
+    "skills-lock.json",
+    "standards/",
+    "templates/",
+    "workflows/",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "setup:ai": "node scripts/setup.mjs",
     "check": "node scripts/gates.mjs --stage pre-merge",

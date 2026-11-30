@@ -1,0 +1,140 @@
+// Installer tests: init into empty and existing projects (then the framework checks run inside the target),
+// three-way update behaviour, stack detection and runtime adapters.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { detectStack, guessProject, hash, init, status, update, VERSION } from '../../bin/ai-os.mjs';
+import { parseYaml } from '../lib/yaml.mjs';
+
+const tmp = (t, name) => {
+  const base = mkdtempSync(join(tmpdir(), 'aios-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const dir = join(base, name);
+  mkdirSync(dir, { recursive: true });
+  return dir;
+};
+const run = (dir, script, ...args) => spawnSync(process.execPath, [join(dir, script), ...args], { cwd: dir, encoding: 'utf8', env: { ...process.env, AI_ORG_PROFILE: '' } });
+const write = (dir, path, text) => {
+  mkdirSync(join(dir, path, '..'), { recursive: true });
+  writeFileSync(join(dir, path), text);
+};
+
+test('yaml: nested maps, lists, inline lists, scalars, comments', () => {
+  const y = parseYaml('a:\n  b: 1 # c\n  list:\n    - x\n    - "y # z"\n  inline: [p, q]\nflag: true\nnone: ~\n');
+  assert.deepEqual(y, { a: { b: 1, list: ['x', 'y # z'], inline: ['p', 'q'] }, flag: true, none: null });
+  assert.throws(() => parseYaml('a:\n  - x\n  b: 1\n'), /map entry inside a list/);
+});
+
+test('stack detection and project guess', (t) => {
+  const dir = tmp(t, 'shop');
+  write(dir, 'package.json', JSON.stringify({ dependencies: { '@angular/core': '1', '@nestjs/core': '1', pg: '1' } }));
+  write(dir, 'Dockerfile', 'FROM node');
+  const stack = detectStack(dir);
+  assert.deepEqual(stack, { frontend: ['angular'], backend: ['nestjs'], database: ['postgres'], infrastructure: ['docker'] });
+  assert.deepEqual(guessProject(stack), { type: 'web-app', profile: 'web-product' });
+});
+
+test('init into an empty directory: everything installed and all framework checks pass inside it', (t) => {
+  const dir = tmp(t, 'empty');
+  const r = init(dir, { runtimes: ['claude', 'cursor', 'opencode'] });
+  assert.ok(r.ops.length > 400);
+  assert.equal(JSON.parse(readFileSync(join(dir, '.aios/lock.json'), 'utf8')).version, VERSION);
+  assert.equal(run(dir, 'scripts/setup.mjs').status, 0);
+  assert.ok(existsSync(join(dir, '.cursor/rules/aios.mdc')));
+  assert.ok(existsSync(join(dir, '.opencode/agent/code-reviewer.md')));
+  assert.match(readFileSync(join(dir, '.opencode/agent/code-reviewer.md'), 'utf8'), /mode: subagent[\s\S]*write: false/);
+  assert.equal(existsSync(join(dir, '.codex/agents')), false, 'codex not enabled');
+  for (const s of ['.agents/skills/documentation/scripts/check-links.mjs', 'scripts/validate-framework.mjs', 'scripts/catalog.mjs']) {
+    const c = run(dir, s, ...(s.endsWith('catalog.mjs') ? ['--check'] : []));
+    assert.equal(c.status, 0, `${s}: ${c.stdout}${c.stderr}`);
+  }
+  assert.equal(run(dir, 'scripts/sync-agents.mjs', '--check').status, 0);
+  assert.equal(run(dir, 'scripts/brain.mjs', 'check').status, 0);
+  assert.equal(run(dir, 'scripts/evals.mjs').status, 0);
+});
+
+test('init into an existing project keeps the project\'s files and adds blocks', (t) => {
+  const dir = tmp(t, 'nest-shop');
+  write(dir, 'package.json', JSON.stringify({ name: 'nest-shop', scripts: { check: 'tsc', test: 'jest' }, dependencies: { '@nestjs/core': '1' } }, null, 2));
+  write(dir, 'AGENTS.md', '# Agents\n\nUse pnpm.\n');
+  write(dir, 'docs/README.md', '# Docs\n\n- [API](api.md)\n');
+  write(dir, 'docs/api.md', '# API\n');
+  write(dir, '.gitignore', 'dist/\n');
+  write(dir, '.claude/agents/my-agent.md', '---\nname: my-agent\ndescription: mine\n---\nmine\n');
+  write(dir, 'workflows/README.md', '# Our workflows\n');
+  init(dir, {});
+  const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts.check, 'tsc');
+  assert.equal(pkg.scripts.test, 'jest');
+  assert.equal(pkg.scripts['aios:check'], 'node scripts/gates.mjs --stage pre-merge');
+  const agents = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
+  assert.match(agents, /^# Agents\n\nUse pnpm\./);
+  assert.match(agents, /<!-- aios:start[\s\S]*### Invariants[\s\S]*<!-- aios:end -->/);
+  assert.match(readFileSync(join(dir, 'docs/README.md'), 'utf8'), /\[API\]\(api\.md\)[\s\S]*aios:start/);
+  assert.match(readFileSync(join(dir, '.gitignore'), 'utf8'), /^dist\/\n[\s\S]*# aios:start/);
+  assert.equal(readFileSync(join(dir, 'workflows/README.md'), 'utf8'), '# Our workflows\n', 'existing file kept');
+  assert.ok(existsSync(join(dir, 'workflows/README.md.aios-new')), 'framework version written next to it');
+  assert.equal(readFileSync(join(dir, 'CLAUDE.md'), 'utf8'), '@AGENTS.md\n');
+  assert.match(readFileSync(join(dir, '.aios.yml'), 'utf8'), /nestjs/);
+  assert.equal(run(dir, 'scripts/setup.mjs').status, 0);
+  assert.equal(readFileSync(join(dir, '.claude/agents/my-agent.md'), 'utf8'), '---\nname: my-agent\ndescription: mine\n---\nmine\n', 'user agent untouched');
+  assert.ok(existsSync(join(dir, '.claude/agents/backend-engineer.md')), 'stack-based agent activated');
+  assert.throws(() => init(dir, {}), /already installed/);
+});
+
+test('update: unchanged files refresh, changed files are kept, conflicts get .aios-new, removals respected', (t) => {
+  const dir = tmp(t, 'proj');
+  init(dir, {});
+  const lockFile = join(dir, '.aios/lock.json');
+  const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
+  const OLD = '# old framework version\n';
+  // A: installed old version, untouched → must be replaced.
+  write(dir, 'standards/naming.md', OLD);
+  lock.files['standards/naming.md'] = hash(Buffer.from(OLD));
+  // B: user changed a file whose framework version did not change → kept, no .aios-new.
+  write(dir, 'standards/testing.md', '# our testing rules\n');
+  // C: installed old version and the user changed it → conflict.
+  write(dir, 'standards/logging.md', '# our logging rules\n');
+  lock.files['standards/logging.md'] = hash(Buffer.from(OLD));
+  // D: user deleted a framework file → stays deleted.
+  rmSync(join(dir, 'standards/tracing.md'));
+  // E: a file removed from the framework, untouched by the user → deleted.
+  write(dir, 'standards/obsolete.md', OLD);
+  lock.files['standards/obsolete.md'] = hash(Buffer.from(OLD));
+  lock.version = '0.9.0';
+  writeFileSync(lockFile, JSON.stringify(lock));
+
+  const r = update(dir, {});
+  assert.equal(r.from, '0.9.0');
+  assert.notEqual(readFileSync(join(dir, 'standards/naming.md'), 'utf8'), OLD);
+  assert.equal(readFileSync(join(dir, 'standards/testing.md'), 'utf8'), '# our testing rules\n');
+  assert.equal(existsSync(join(dir, 'standards/testing.md.aios-new')), false);
+  assert.equal(readFileSync(join(dir, 'standards/logging.md'), 'utf8'), '# our logging rules\n');
+  assert.ok(existsSync(join(dir, 'standards/logging.md.aios-new')));
+  assert.equal(existsSync(join(dir, 'standards/tracing.md')), false);
+  assert.equal(existsSync(join(dir, 'standards/obsolete.md')), false);
+  assert.ok(r.log.some((l) => l.startsWith('conflict: standards/logging.md')));
+
+  const s = status(dir);
+  assert.equal(s.version, VERSION);
+  assert.ok(s.modified.includes('standards/testing.md'));
+  assert.ok(s.missing.includes('standards/tracing.md'));
+  assert.ok(s.conflicts.includes('standards/logging.md.aios-new'));
+});
+
+test('update keeps project-owned seed files and the project part of AGENTS.md', (t) => {
+  const dir = tmp(t, 'proj');
+  init(dir, {});
+  const agents = readFileSync(join(dir, 'AGENTS.md'), 'utf8').replace('<Project name>', 'Qorvanta');
+  writeFileSync(join(dir, 'AGENTS.md'), agents.replace(/(<!-- aios:start[^>]*-->)[\s\S]*?(<!-- aios:end -->)/, '$1\nstale block\n$2'));
+  writeFileSync(join(dir, '.aios.yml'), 'version: 1\nproject:\n  name: qorvanta\n');
+  update(dir, {});
+  const after = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
+  assert.match(after, /^# Qorvanta/);
+  assert.doesNotMatch(after, /stale block/);
+  assert.match(after, /### Invariants/);
+  assert.equal(readFileSync(join(dir, '.aios.yml'), 'utf8'), 'version: 1\nproject:\n  name: qorvanta\n');
+});

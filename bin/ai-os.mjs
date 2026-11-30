@@ -1,0 +1,300 @@
+#!/usr/bin/env node
+// AI Engineering OS installer.
+//   ai-os init   [dir] [--profile p] [--name n] [--type t] [--runtimes claude,codex,…] [--dry-run] [--no-setup]
+//   ai-os update [dir] [--dry-run] [--no-setup]
+//   ai-os status [dir]
+//   ai-os --version
+// What is installed and how: aios.manifest.json (managed / seed / blocks). State: <dir>/.aios/lock.json.
+// Run without installing: npx ai-os init (before the npm release: npx iamvasiliev143/ai init)
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { classify, frameworkFiles, loadManifest } from '../scripts/lib/manifest.mjs';
+import { toYaml } from '../scripts/lib/yaml.mjs';
+import { RUNTIMES } from '../scripts/lib/runtimes.mjs';
+
+export const SOURCE = resolve(import.meta.dirname, '..');
+export const VERSION = JSON.parse(readFileSync(join(SOURCE, 'package.json'), 'utf8')).version;
+const FRAMEWORK_ONLY_SCRIPTS = new Set(['test']);
+const BLOCK_RE = /<!-- aios:start[^>]*-->[\s\S]*?<!-- aios:end -->/;
+const HASH_BLOCK_RE = /# aios:start[^\n]*\n[\s\S]*?# aios:end/;
+
+const norm = (buf) => buf.toString('utf8').replace(/\r\n/g, '\n');
+export const hash = (buf) => createHash('sha256').update(norm(buf)).digest('hex').slice(0, 16);
+const read = (f) => (existsSync(f) ? readFileSync(f) : null);
+
+// ---------- stack detection ----------
+
+const DEP_TECH = {
+  '@angular/core': ['frontend', 'angular'], react: ['frontend', 'react'], next: ['frontend', 'nextjs'], vue: ['frontend', 'vue'], svelte: ['frontend', 'svelte'],
+  '@nestjs/core': ['backend', 'nestjs'], express: ['backend', 'express'], fastify: ['backend', 'node'], koa: ['backend', 'node'],
+  pg: ['database', 'postgres'], postgres: ['database', 'postgres'], mysql2: ['database', 'mysql'], mongoose: ['database', 'mongodb'], mongodb: ['database', 'mongodb'], redis: ['database', 'redis'], ioredis: ['database', 'redis'],
+  kafkajs: ['messaging', 'kafka'], amqplib: ['messaging', 'rabbitmq'], graphql: ['api', 'graphql'], '@grpc/grpc-js': ['api', 'grpc'],
+  openai: ['ai', 'openai'], '@anthropic-ai/sdk': ['ai', 'anthropic'], langchain: ['ai', 'langchain'], '@modelcontextprotocol/sdk': ['ai', 'mcp'], pgvector: ['ai', 'pgvector'],
+  'react-native': ['mobile', 'react-native'], phaser: ['game', 'phaser'],
+};
+const FILE_TECH = [
+  ['Dockerfile', 'infrastructure', 'docker'], ['.github/workflows', 'infrastructure', 'github-actions'], ['pyproject.toml', 'backend', 'python'], ['requirements.txt', 'backend', 'python'],
+  ['go.mod', 'backend', 'go'], ['pom.xml', 'backend', 'java'], ['build.gradle', 'backend', 'java'], ['pubspec.yaml', 'mobile', 'flutter'], ['project.godot', 'game', 'godot'],
+  ['ProjectSettings/ProjectVersion.txt', 'game', 'unity'], ['helm', 'infrastructure', 'kubernetes'], ['k8s', 'infrastructure', 'kubernetes'], ['main.tf', 'infrastructure', 'terraform'],
+];
+
+export function detectStack(dir) {
+  const stack = {};
+  const add = (layer, tech) => {
+    stack[layer] = [...new Set([...(stack[layer] ?? []), tech])];
+  };
+  const pkg = read(join(dir, 'package.json'));
+  if (pkg) {
+    const p = JSON.parse(norm(pkg));
+    for (const dep of Object.keys({ ...p.dependencies, ...p.devDependencies })) if (DEP_TECH[dep]) add(...DEP_TECH[dep]);
+    if (!stack.backend && !stack.frontend) add('backend', 'node');
+  }
+  for (const [f, layer, tech] of FILE_TECH) if (existsSync(join(dir, f))) add(layer, tech);
+  return stack;
+}
+
+export function guessProject(stack) {
+  if (stack.game) return { type: 'game', profile: 'game-dev' };
+  if (stack.ai) return { type: 'ai-product', profile: 'ai-product' };
+  if (stack.frontend && stack.backend) return { type: 'web-app', profile: 'web-product' };
+  if (stack.frontend) return { type: 'frontend-app', profile: 'web-product' };
+  if (stack.mobile) return { type: 'mobile-app', profile: 'core' };
+  if (stack.backend) return { type: 'service', profile: 'core' };
+  return { type: 'software', profile: 'core' };
+}
+
+// ---------- blocks ----------
+
+function blockOf(sourceText, re) {
+  const m = sourceText.match(re);
+  if (!m) throw new Error('source block markers missing');
+  return m[0];
+}
+
+function mergeMarkdownBlock(target, sourceFile, newFileTemplate) {
+  const block = blockOf(norm(readFileSync(sourceFile)), BLOCK_RE);
+  const cur = read(target);
+  if (!cur) return newFileTemplate(block);
+  const text = norm(cur);
+  return BLOCK_RE.test(text) ? text.replace(BLOCK_RE, block) : `${text.trimEnd()}\n\n${block}\n`;
+}
+
+export function gitignoreBlock(manifest) {
+  return ['# aios:start — managed by AI Engineering OS; edit outside this block', ...manifest.gitignore, '# aios:end'].join('\n');
+}
+
+function mergeHashBlock(target, block) {
+  const cur = read(target);
+  if (!cur) return `${block}\n`;
+  const text = norm(cur);
+  return HASH_BLOCK_RE.test(text) ? text.replace(HASH_BLOCK_RE, block) : `${text.trimEnd()}\n\n${block}\n`;
+}
+
+function mergeScripts(target, lock, log) {
+  const src = JSON.parse(norm(readFileSync(join(SOURCE, 'package.json'))));
+  const cur = read(target);
+  const pkg = cur ? JSON.parse(norm(cur)) : { name: basename(dirname(target)).toLowerCase().replace(/[^a-z0-9-]/g, '-'), private: true };
+  pkg.scripts ??= {};
+  const owned = {};
+  for (const [name, cmd] of Object.entries(src.scripts)) {
+    if (FRAMEWORK_ONLY_SCRIPTS.has(name)) continue;
+    const prev = lock?.scripts?.[name];
+    const key = name in pkg.scripts && pkg.scripts[name] !== cmd && pkg.scripts[name] !== prev ? `aios:${name}` : name;
+    if (key !== name) log.push(`package.json: "${name}" already exists — AI OS script added as "${key}"`);
+    pkg.scripts[key] = cmd;
+    owned[key] = cmd;
+  }
+  return { text: `${JSON.stringify(pkg, null, 2)}\n`, owned };
+}
+
+function mergeDenyRules(target) {
+  const src = JSON.parse(norm(readFileSync(join(SOURCE, '.claude', 'settings.json'))));
+  const cur = read(target);
+  const s = cur ? JSON.parse(norm(cur)) : { $schema: src.$schema };
+  s.permissions ??= {};
+  s.permissions.deny = [...new Set([...(s.permissions.deny ?? []), ...(src.permissions?.deny ?? [])])];
+  return `${JSON.stringify(s, null, 2)}\n`;
+}
+
+const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. Add project documents outside the aios block. -->\n\n## Product\n\n## Architecture\n\n- [Architecture decisions (ADR)](adr/README.md) — this project's decisions.\n- [RFCs](rfc/README.md) — open questions before decisions.\n- [Glossary](glossary.md) — project terms.\n\n${block}\n`;
+
+// ---------- install / update ----------
+
+function plan(dir, { lock, options, mode }) {
+  const manifest = loadManifest(SOURCE);
+  const files = frameworkFiles(SOURCE, manifest);
+  const ops = [];
+  const log = [];
+  const newLock = { version: VERSION, updatedAt: new Date().toISOString(), installedAt: lock?.installedAt ?? new Date().toISOString(), files: {}, scripts: {} };
+
+  for (const p of files.managed) {
+    const src = readFileSync(join(SOURCE, p));
+    const sh = hash(src);
+    const cur = read(join(dir, p));
+    const base = lock?.files?.[p];
+    newLock.files[p] = sh;
+    if (!cur) {
+      if (base) log.push(`kept deleted: ${p} (you removed it; delete the line from .aios/lock.json to restore it)`);
+      else ops.push({ kind: 'write', path: p, data: src, note: 'added' });
+      continue;
+    }
+    const ch = hash(cur);
+    if (ch === sh) continue;
+    if (base && ch === base) ops.push({ kind: 'write', path: p, data: src, note: 'updated' });
+    else if (base && sh === base) log.push(`kept local changes: ${p}`);
+    else {
+      ops.push({ kind: 'write', path: `${p}.aios-new`, data: src, note: 'conflict' });
+      log.push(`conflict: ${p} differs from AI OS ${VERSION} — yours is kept, the framework version is in ${p}.aios-new`);
+    }
+  }
+  for (const [p, base] of Object.entries(lock?.files ?? {})) {
+    if (p in newLock.files) continue;
+    const cur = read(join(dir, p));
+    if (cur && hash(cur) === base) ops.push({ kind: 'delete', path: p, note: 'removed upstream' });
+    else if (cur) log.push(`kept: ${p} was removed from AI OS but you changed it`);
+  }
+  for (const p of files.seed) {
+    if (p === '.aios.yml') continue;
+    if (!existsSync(join(dir, p))) ops.push({ kind: 'write', path: p, data: readFileSync(join(SOURCE, p)), note: 'seeded' });
+  }
+  if (mode === 'init' && !existsSync(join(dir, '.aios.yml'))) {
+    const stack = detectStack(dir);
+    const guess = guessProject(stack);
+    const runtimes = options.runtimes ?? ['claude', 'codex'];
+    const bad = runtimes.filter((r) => !RUNTIMES.includes(r));
+    if (bad.length) throw new Error(`unknown runtimes: ${bad.join(', ')} (known: ${RUNTIMES.join(', ')})`);
+    const cfg = {
+      version: 1,
+      project: { name: options.name ?? basename(dir), type: options.type ?? guess.type },
+      stack: Object.keys(stack).length ? stack : { backend: [] },
+      agents: { profile: options.profile ?? guess.profile, auto_stack: true, extra: [] },
+      memory: { enabled: true },
+      quality: { strict: false },
+      runtimes,
+    };
+    ops.push({ kind: 'write', path: '.aios.yml', data: Buffer.from(`# AI Engineering OS — project configuration (docs/installation.md).\n# Detected by ai-os init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
+    log.push(`detected: type ${cfg.project.type}, profile ${cfg.agents.profile}, stack ${JSON.stringify(stack)}`);
+  }
+
+  // Blocks
+  ops.push({ kind: 'write', path: 'AGENTS.md', data: Buffer.from(mergeMarkdownBlock(join(dir, 'AGENTS.md'), join(SOURCE, 'AGENTS.md'), () => norm(readFileSync(join(SOURCE, 'AGENTS.md'))))), note: 'block' });
+  ops.push({ kind: 'write', path: 'docs/README.md', data: Buffer.from(mergeMarkdownBlock(join(dir, 'docs', 'README.md'), join(SOURCE, 'docs', 'README.md'), NEW_DOCS_README)), note: 'block' });
+  ops.push({ kind: 'write', path: '.gitignore', data: Buffer.from(mergeHashBlock(join(dir, '.gitignore'), gitignoreBlock(manifest))), note: 'block' });
+  const claudeMd = read(join(dir, 'CLAUDE.md'));
+  if (!claudeMd || !norm(claudeMd).split('\n').some((l) => l.trim() === '@AGENTS.md')) {
+    ops.push({ kind: 'write', path: 'CLAUDE.md', data: Buffer.from(claudeMd ? `${norm(claudeMd).trimEnd()}\n\n@AGENTS.md\n` : '@AGENTS.md\n'), note: 'block' });
+  }
+  const scripts = mergeScripts(join(dir, 'package.json'), lock, log);
+  newLock.scripts = scripts.owned;
+  ops.push({ kind: 'write', path: 'package.json', data: Buffer.from(scripts.text), note: 'block' });
+  ops.push({ kind: 'write', path: '.claude/settings.json', data: Buffer.from(mergeDenyRules(join(dir, '.claude', 'settings.json'))), note: 'block' });
+  ops.push({ kind: 'write', path: '.aios/lock.json', data: Buffer.from(`${JSON.stringify(newLock, null, 2)}\n`), note: 'lock' });
+  return { ops: ops.filter((o) => o.kind === 'delete' || !existsSync(join(dir, o.path)) || hash(readFileSync(join(dir, o.path))) !== hash(o.data) || o.note === 'lock'), log };
+}
+
+function apply(dir, ops) {
+  for (const op of ops) {
+    const full = join(dir, op.path);
+    if (op.kind === 'delete') rmSync(full, { force: true });
+    else {
+      mkdirSync(dirname(full), { recursive: true });
+      writeFileSync(full, op.data);
+    }
+  }
+}
+
+function summary(ops) {
+  const c = {};
+  for (const o of ops) c[o.note] = (c[o.note] ?? 0) + 1;
+  return Object.entries(c).map(([k, v]) => `${k} ${v}`).join(', ');
+}
+
+function setup(dir) {
+  const r = spawnSync(process.execPath, [join(dir, 'scripts', 'setup.mjs')], { cwd: dir, stdio: 'inherit' });
+  return r.status === 0;
+}
+
+export function init(dir, options = {}) {
+  if (resolve(dir) === SOURCE) throw new Error('this is the AI OS source repository; run init in a project directory');
+  if (existsSync(join(dir, '.aios', 'lock.json'))) throw new Error('AI OS is already installed here — use `ai-os update`');
+  mkdirSync(dir, { recursive: true });
+  const p = plan(dir, { lock: null, options, mode: 'init' });
+  if (!options.dryRun) apply(dir, p.ops);
+  return p;
+}
+
+export function update(dir, options = {}) {
+  const lockFile = join(dir, '.aios', 'lock.json');
+  if (!existsSync(lockFile)) throw new Error('AI OS is not installed here — use `ai-os init`');
+  const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
+  const p = plan(dir, { lock, options, mode: 'update' });
+  p.from = lock.version;
+  if (!options.dryRun) apply(dir, p.ops);
+  return p;
+}
+
+export function status(dir) {
+  const lockFile = join(dir, '.aios', 'lock.json');
+  if (!existsSync(lockFile)) return { installed: false };
+  const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
+  const modified = [];
+  const missing = [];
+  const conflicts = [];
+  for (const [p, h] of Object.entries(lock.files)) {
+    const cur = read(join(dir, p));
+    if (!cur) missing.push(p);
+    else if (hash(cur) !== h) modified.push(p);
+    if (existsSync(join(dir, `${p}.aios-new`))) conflicts.push(`${p}.aios-new`);
+  }
+  return { installed: true, version: lock.version, available: VERSION, modified, missing, conflicts };
+}
+
+function main(argv) {
+  const opt = (k) => {
+    const i = argv.indexOf(k);
+    return i === -1 ? undefined : argv[i + 1];
+  };
+  const flagsWithValues = new Set(['--profile', '--name', '--type', '--runtimes']);
+  const pos = argv.filter((a, i) => !a.startsWith('--') && !flagsWithValues.has(argv[i - 1]));
+  const [cmd, dirArg] = pos;
+  if (argv.includes('--version') || cmd === 'version') return console.log(VERSION), 0;
+  const dir = resolve(dirArg ?? process.cwd());
+  const dryRun = argv.includes('--dry-run');
+  try {
+    if (cmd === 'init' || cmd === 'update') {
+      const options = { profile: opt('--profile'), name: opt('--name'), type: opt('--type'), runtimes: opt('--runtimes')?.split(','), dryRun };
+      const r = cmd === 'init' ? init(dir, options) : update(dir, options);
+      for (const l of r.log) console.log(`  ${l}`);
+      console.log(`ai-os ${cmd}${dryRun ? ' (dry run)' : ''} — ${cmd === 'update' ? `${r.from} → ` : ''}${VERSION}: ${summary(r.ops) || 'nothing to change'}`);
+      if (!dryRun && !argv.includes('--no-setup')) {
+        console.log('ai-os — generating agents and linking skills (npm run setup:ai)');
+        if (!setup(dir)) return 1;
+      }
+      if (cmd === 'init' && !dryRun) console.log('\nNext: review .aios.yml, fill in the project part of AGENTS.md and project-brain/context/, then run `npm run check`. Guide: docs/installation.md');
+      return 0;
+    }
+    if (cmd === 'status') {
+      const s = status(dir);
+      if (!s.installed) return console.log('AI OS is not installed here.'), 1;
+      console.log(`AI OS ${s.version} installed${s.available !== s.version ? ` (this installer: ${s.available} — run ai-os update)` : ''}`);
+      console.log(`modified framework files: ${s.modified.length}${s.modified.length ? `\n  ${s.modified.join('\n  ')}` : ''}`);
+      if (s.missing.length) console.log(`removed by you: ${s.missing.length}`);
+      if (s.conflicts.length) console.log(`pending merges (*.aios-new): ${s.conflicts.length}\n  ${s.conflicts.join('\n  ')}`);
+      return 0;
+    }
+    console.error('Usage: ai-os <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--dry-run] [--no-setup]');
+    return 1;
+  } catch (e) {
+    console.error(`ai-os: ${e.message}`);
+    return 1;
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main(process.argv.slice(2));
+}
+
+export { classify };
