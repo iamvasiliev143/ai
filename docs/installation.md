@@ -11,7 +11,7 @@ npx ai-os init --profile solo-dev --runtimes claude,cursor
 npx ai-os init --dry-run       # show what would change
 ```
 
-Before the first npm release of `ai-os`, run the same commands from GitHub: `npx iamvasiliev143/ai init`.
+Before the first npm release of `ai-os`, run the same commands from GitHub: `npx iamvasiliev143/ai-os init`.
 
 `init` detects the stack (from `package.json` dependencies and files such as `Dockerfile`, `go.mod`, `project.godot`), picks a project type and profile, writes `.aios.yml`, installs the framework, and runs `npm run setup:ai`. Then:
 

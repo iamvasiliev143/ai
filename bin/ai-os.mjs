@@ -5,7 +5,7 @@
 //   ai-os status [dir]
 //   ai-os --version
 // What is installed and how: aios.manifest.json (managed / seed / blocks). State: <dir>/.aios/lock.json.
-// Run without installing: npx ai-os init (before the npm release: npx iamvasiliev143/ai init)
+// Run without installing: npx ai-os init (before the npm release: npx iamvasiliev143/ai-os init)
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';

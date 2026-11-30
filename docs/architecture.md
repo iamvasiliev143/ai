@@ -82,7 +82,7 @@ flowchart LR
 | `prompts/` | Orchestration, council, review and brain prompts | [README](../prompts/README.md) |
 | `project-brain/` | Persistent project knowledge | [README](../project-brain/README.md) |
 | `evals/` | Reference cases for agents and skills | [README](../evals/README.md) |
-| `examples/` | Worked end-to-end examples | [README](https://github.com/iamvasiliev143/ai/tree/main/examples) |
+| `examples/` | Worked end-to-end examples | [README](https://github.com/iamvasiliev143/ai-os/tree/main/examples) |
 | `integrations/` | Runtimes, GitHub, CI, Notion, MCP | [README](../integrations/README.md) |
 | `runtime/` | Router, task planner, memory loader, executor, reviewer, evaluator | [README](../runtime/README.md) |
 | `scripts/` | Zero-dependency tooling and its tests | [README](../scripts/README.md) |

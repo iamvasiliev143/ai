@@ -37,4 +37,4 @@ To report a verified combination, record the runtime version, the framework vers
 
 ## Changelog
 
-Release history of the framework is kept in its source repository: https://github.com/iamvasiliev143/ai/blob/main/CHANGELOG.md
+Release history of the framework is kept in its source repository: https://github.com/iamvasiliev143/ai-os/blob/main/CHANGELOG.md
