@@ -25,7 +25,7 @@ The skill is a general frame. Domain checklists are in the "Checks" sections of 
 
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "code review findings"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — [invariants](../../../AGENTS.md#invariants) (a violation is a blocker) and the agents' working rules.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — rules for code, [documentation](../../../CONTRIBUTING.md#documentation) and [working with AI agents](../../../CONTRIBUTING.md#working-with-ai-agents).
+- [engineering standards](../../../standards/README.md) — rules for code, [documentation standard](../../../standards/documentation.md) and [agents and workflow](../../../docs/agents.md).
 - [Agents and workflow](../../../docs/agents.md#workflow) — where review sits in a task and whom to hand over to next.
 - [ADR index](../../../docs/adr/README.md); the ADRs the task links to.
 - Code architecture, if the project has it (for example `docs/architecture.md`).
@@ -41,8 +41,8 @@ The skill is a general frame. Domain checklists are in the "Checks" sections of 
    Done when every file in the diff is assigned to an area and files outside the allowed ones are marked.
 3. **"Specification" axis.** Every acceptance criterion is met, not met or not verifiable. For a met one, name the test or code line that proves it. Extra behaviour beyond the task is a finding too.
    Done when every criterion has a status and evidence.
-4. **"Standards" axis.** Go through the [invariants](../../../AGENTS.md#invariants), the CONTRIBUTING rules and the related ADRs. For every affected area read the relevant skill's `SKILL.md` and go through its "Checks" section. For `docs/` — the "Checks" of the `documentation` skill and the [ADR rules](../../../docs/adr/README.md): an accepted ADR changes only by status, a link line, or a fix of a typo or broken link. Documents beat general habits: if the code follows an ADR and common practice says otherwise, there is no finding.
-   **Rule:** a violation of an invariant from `AGENTS.md` or a documented rule (ADR, CONTRIBUTING) is a blocker. No failure scenario is needed for it; a link to the violated document line is enough.
+4. **"Standards" axis.** Go through the [invariants](../../../AGENTS.md#invariants), the engineering standards and the related ADRs. For every affected area read the relevant skill's `SKILL.md` and go through its "Checks" section. For `docs/` — the "Checks" of the `documentation` skill and the [ADR rules](../../../docs/adr/README.md): an accepted ADR changes only by status, a link line, or a fix of a typo or broken link. Documents beat general habits: if the code follows an ADR and common practice says otherwise, there is no finding.
+   **Rule:** a violation of an invariant from `AGENTS.md` or a documented rule (ADR, standard) is a blocker. No failure scenario is needed for it; a link to the violated document line is enough.
    Done when every area has the checklist that was applied.
 5. **Tests.** New behaviour is covered by a test; the test fails without the change and passes with it. Concurrent access and data isolation are tested on real infrastructure, not mocks (`test-strategy`). Attach the output of `npm run check` and, for documentation, `npm run check:docs`, for agents and skills — `npm run agents:check` from the author or CI. Run them yourself only if [authority](../../../docs/agents.md#rules-and-authority) and the sandbox allow it.
    Done when the command output is attached or the report says "checks not provided", and uncovered behaviour is listed.

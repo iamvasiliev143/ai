@@ -36,7 +36,7 @@ Every change passes the same gates locally and in CI. The single source is [qual
 
 ## Rules
 
-- A **required** gate that fails blocks the stage. A gate marked "not configured" is reported, not silently passed; the project configures it during setup ([README](../README.md#applying-the-template-to-a-project)).
+- A **required** gate that fails blocks the stage. A gate marked "not configured" is reported, not silently passed; the project configures it during setup ([installation](../docs/installation.md)).
 - **Manual gates** are evidence gates: the runner lists them with the expected evidence; the handoff report or release record carries it.
 - Gates are never disabled or weakened to make a change pass. A waiver is a Release Council decision approved by a human and recorded.
 - Adding or changing a gate: Engineering Council, then update `quality-gates.json`, this page and CI.

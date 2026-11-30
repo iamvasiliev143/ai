@@ -23,7 +23,7 @@ This skill covers the technical side of a release: from a single commit to artif
 
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "release delivery"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — the "Invariants" and "Restrictions" sections.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — branches, review, merge requirements.
+- [engineering standards](../../../standards/README.md) — branches, review, merge requirements.
 - [docs/agents.md](../../../docs/agents.md#rules-and-authority) — what agents are forbidden to do (publishing, production, secrets).
 - [ADR register](../../../docs/adr/README.md) — decisions on build, storage and migrations, deployment, CI, contract versioning.
 - [package.json](../../../package.json) — build and check scripts; `npm run check` — the full project check.

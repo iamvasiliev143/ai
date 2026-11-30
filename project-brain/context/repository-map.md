@@ -22,4 +22,4 @@ Where things are in the repository and why. The framework layout is described in
 
 ## Sources
 
-- [AGENTS.md repository map](../../AGENTS.md#repository-map)
+- [AGENTS.md](../../AGENTS.md) — repository map in the project part

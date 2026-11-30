@@ -26,7 +26,7 @@ This skill turns an accepted specification or ADR into a graph of tasks that age
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "planning dependencies"` for prior decisions, patterns and lessons.
 - [Agents and workflow](../../../docs/agents.md): [agents table](../../../docs/catalog/agents.md), [agent task](../../../docs/agents.md#agent-task), [task states](../../../docs/agents.md#task-states), [rules and authority](../../../docs/agents.md#rules-and-authority).
 - [AGENTS.md](../../../AGENTS.md) — [invariants](../../../AGENTS.md#invariants) and working rules.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — rules for code, documentation and [working with AI agents](../../../CONTRIBUTING.md#working-with-ai-agents).
+- [engineering standards](../../../standards/README.md) — rules for code, documentation and [agents and workflow](../../../docs/agents.md).
 - Implementation plan, acceptance matrix and release procedure, if the project has them (for example `docs/implementation-plan.md`, `docs/acceptance-matrix.md`).
 - Templates for the card, graph, status report and release — [../../../templates/task-card.md](../../../templates/task-card.md).
 

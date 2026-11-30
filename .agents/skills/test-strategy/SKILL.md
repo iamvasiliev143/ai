@@ -25,7 +25,7 @@ Specific test tools are chosen by the project and recorded in an ADR or the stac
 
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "test strategy"` for prior decisions, patterns and lessons.
 - [AGENTS.md](../../../AGENTS.md) — [invariants](../../../AGENTS.md#invariants): every affected invariant must have a test.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — check commands and code rules.
+- [engineering standards](../../../standards/README.md) — check commands and code rules.
 - [ADR index](../../../docs/adr/README.md) — decisions on test tools and mandatory tests.
 - Test plan, acceptance matrix and stack description, if the project has them (for example `docs/test-plan.md`, `docs/acceptance-matrix.md`, `docs/tech-stack.md`).
 - Scenario catalog and report template — [references/test-catalog.md](references/test-catalog.md).

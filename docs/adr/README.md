@@ -12,14 +12,8 @@ An ADR records a significant decision: context, options considered, the choice a
 
 ## Index
 
-The framework's own decisions (0001–0007) are `proposed` until the repository owner accepts them; a project adopting the template continues numbering after them.
+Decisions of this project. The framework's own decisions live separately in [framework ADRs](../framework/adr/README.md), so project numbering starts at `0001` and never collides with framework updates.
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [0001](0001-ai-organization-architecture.md) | AI organization as canonical sources plus generated runtimes | proposed |
-| [0002](0002-activation-profiles.md) | Activation profiles and fallback agents | proposed |
-| [0003](0003-councils-and-consensus.md) | Councils and multi-agent consensus for major decisions | proposed |
-| [0004](0004-project-brain.md) | Project Brain as a search layer over canonical knowledge | proposed |
-| [0005](0005-quality-gates-runner.md) | Quality gates from one configuration | proposed |
-| [0006](0006-no-default-mcp-servers.md) | No MCP servers by default | proposed |
-| [0007](0007-runtime-layer.md) | Runtime layer: deterministic orchestration, LLM execution in agent runtimes | proposed |
+| — | No decisions yet | — |

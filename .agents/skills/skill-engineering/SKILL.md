@@ -26,7 +26,7 @@ The agent for a new skill is set up per `agent-engineering`; the skill is evalua
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "skill"` for prior decisions, patterns and lessons.
 - [docs/agents.md](../../../docs/agents.md) — roles with the "awaiting skills" status and the "Skills needed" column; [how to add an agent](../../../docs/agents.md#adding-or-changing-an-agent).
 - [AGENTS.md](../../../AGENTS.md) — the skills table and the rules a skill cannot weaken.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md#documentation) — documentation rules: one fact in one place, relative links.
+- [documentation standard](../../../standards/documentation.md) — documentation rules: one fact in one place, relative links.
 - Sample skills in the repository: `.agents/skills/task-execution/SKILL.md`, `.agents/skills/independent-security-review/SKILL.md`.
 - [skills-lock.json](../../../skills-lock.json) — third-party skills with source, commit and folder hash ([hash algorithm](references/external-intake.md#skill-folder-hash)); [scripts/link-agent-skills.mjs](../../../scripts/link-agent-skills.mjs) — links for Claude Code.
 - Intake of a third-party skill: [references/external-intake.md](references/external-intake.md).

@@ -1,6 +1,6 @@
 # Scripts
 
-Zero-dependency Node.js tooling that generates and enforces the framework. Shared model: [lib/org.mjs](lib/org.mjs). Tests: [tests/](tests/) (`npm test`).
+Zero-dependency Node.js tooling that generates and enforces the framework. Shared model: [lib/org.mjs](lib/org.mjs). Tests: `scripts/tests/` (`npm test`, framework repository only).
 
 | Script | Command | Does |
 | --- | --- | --- |

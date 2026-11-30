@@ -16,7 +16,7 @@ The template shipped with GitHub and Notion MCP servers in `.mcp.json` and `.cod
 
 ## Decision
 
-Option 3. `.mcp.json` and `.codex/config.toml` are empty; `enabledMcpjsonServers` and `GITHUB_PAT` are removed; agents use `gh` for GitHub; [integrations/mcp.md](../../integrations/mcp.md) keeps opt-in snippets and the connection procedure. MCP remains a product topic (`mcp-engineer`, MCP skills and workflow).
+Option 3. `.mcp.json` and `.codex/config.toml` are empty; `enabledMcpjsonServers` and `GITHUB_PAT` are removed; agents use `gh` for GitHub; [integrations/mcp.md](../../../integrations/mcp.md) keeps opt-in snippets and the connection procedure. MCP remains a product topic (`mcp-engineer`, MCP skills and workflow).
 
 ## Consequences
 

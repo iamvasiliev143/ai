@@ -1,6 +1,6 @@
 # MCP
 
-No MCP servers are connected by default ([ADR 0006](../docs/adr/0006-no-default-mcp-servers.md)): the framework's tooling is local scripts, and GitHub is reached through the `gh` CLI. [.mcp.json](../.mcp.json) (Claude Code) and [.codex/config.toml](../.codex/config.toml) (Codex) are empty and stay in sync.
+No MCP servers are connected by default ([ADR 0006](../docs/framework/adr/0006-no-default-mcp-servers.md)): the framework's tooling is local scripts, and GitHub is reached through the `gh` CLI. [.mcp.json](../.mcp.json) (Claude Code) and [.codex/config.toml](../.codex/config.toml) (Codex) are empty and stay in sync.
 
 ## Connecting a server
 
@@ -49,4 +49,4 @@ Use [`mcp-server-development`](../.agents/skills/mcp-server-development/SKILL.md
 
 | Server | Purpose | Permissions | ADR |
 | --- | --- | --- | --- |
-| — | none connected | — | [0006](../docs/adr/0006-no-default-mcp-servers.md) |
+| — | none connected | — | [0006](../docs/framework/adr/0006-no-default-mcp-servers.md) |

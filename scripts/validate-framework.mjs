@@ -10,6 +10,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { headings, loadAgents, section } from './lib/org.mjs';
+import { classify, frameworkFiles, loadManifest } from './lib/manifest.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const problems = [];
@@ -17,6 +18,8 @@ const toPosix = (p) => p.split(sep).join('/');
 const rel = (f) => toPosix(relative(root, f));
 
 export const FRAMEWORK_DIRS = ['workflows', 'playbooks', 'templates', 'checklists', 'standards', 'policies', 'prompts', 'project-brain', 'evals', 'examples', 'integrations', 'docs', 'scripts', 'runtime'];
+// Present in the framework source only; not installed into projects.
+const OPTIONAL_DIRS = new Set(['examples']);
 
 export const REQUIRED = {
   workflows: ['Purpose', 'Trigger', 'Actors', 'Inputs', 'Sequence', 'Parallel execution', 'Checkpoints', 'Quality gates', 'Escalation', 'Outputs and artifacts'],
@@ -49,7 +52,7 @@ function linksIn(file) {
 for (const d of FRAMEWORK_DIRS) {
   const dir = join(root, d);
   if (!existsSync(dir)) {
-    problems.push(`${d}/: directory missing`);
+    if (!OPTIONAL_DIRS.has(d)) problems.push(`${d}/: directory missing`);
     continue;
   }
   if (!existsSync(join(dir, 'README.md'))) problems.push(`${d}/: missing README.md`);
@@ -112,6 +115,52 @@ for (const f of scanned) {
     if (m[1].includes('<') || /NNNN|YYYY/.test(m[1])) continue;
     if (!existsSync(join(root, m[1]))) problems.push(`${rel(f)}: referenced path ${m[1]} does not exist`);
   }
+}
+
+// 5. Framework files are self-contained: links from managed files point only to managed, seed or block files,
+//    and anchors only into managed files or into the AI OS block of block files — so an installed copy has no broken links.
+const manifest = loadManifest(root);
+if (manifest) {
+  const BLOCK_ANCHORS = new Set(blockAnchors());
+  const installed = frameworkFiles(root, manifest);
+  for (const p of [...installed.managed, ...installed.seed].filter((x) => x.endsWith('.md'))) {
+    const file = join(root, p);
+    const text = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(m[1]) || m[1].startsWith('#')) continue;
+      const [target, anchor] = m[1].split('#');
+      const abs = resolve(dirname(file), decodeURI(target));
+      const rp = rel(abs);
+      if (existsSync(abs) && statSync(abs).isDirectory()) {
+        problems.push(`${p}: links to a directory ${m[1]} — link to its README instead`);
+        continue;
+      }
+      const cls = classify(manifest, rp);
+      if (cls === 'project' || cls === 'exclude') problems.push(`${p}: framework file links to ${rp}, which is not installed with the framework (${cls})`);
+      else if (anchor && cls === 'seed') problems.push(`${p}: anchor into a project-owned file ${rp}#${anchor}`);
+      else if (anchor && cls === 'block' && !BLOCK_ANCHORS.has(`${rp}#${anchor}`)) problems.push(`${p}: anchor ${rp}#${anchor} is outside the AI OS block`);
+    }
+  }
+}
+
+// 6. This repository's .gitignore block equals the manifest (the installer writes the manifest version).
+if (manifest?.gitignore && existsSync(join(root, '.gitignore'))) {
+  const m = readFileSync(join(root, '.gitignore'), 'utf8').replace(/\r\n/g, '\n').match(/# aios:start[^\n]*\n([\s\S]*?)# aios:end/);
+  if (!m || m[1].trimEnd() !== manifest.gitignore.join('\n')) problems.push('.gitignore: the aios block differs from aios.manifest.json gitignore');
+}
+
+// Anchors available inside the AI OS block of AGENTS.md and docs/README.md.
+function blockAnchors() {
+  const out = [];
+  for (const f of ['AGENTS.md', 'docs/README.md']) {
+    const full = join(root, f);
+    if (!existsSync(full)) continue;
+    const block = readFileSync(full, 'utf8').replace(/\r\n/g, '\n').match(/<!-- aios:start[^>]*-->([\s\S]*?)<!-- aios:end -->/);
+    for (const h of block ? [...headings(block[1], 2), ...headings(block[1], 3)] : []) {
+      out.push(`${f}#${h.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replace(/ /g, '-')}`);
+    }
+  }
+  return out;
 }
 
 if (problems.length) {

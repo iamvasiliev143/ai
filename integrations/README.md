@@ -1,6 +1,6 @@
 # Integrations
 
-How the framework connects to agent runtimes, CI, trackers and tools. A new integration (MCP server, SaaS, CI system) requires an ADR; no MCP servers are connected by default ([ADR 0006](../docs/adr/0006-no-default-mcp-servers.md)).
+How the framework connects to agent runtimes, CI, trackers and tools. A new integration (MCP server, SaaS, CI system) requires an ADR; no MCP servers are connected by default ([ADR 0006](../docs/framework/adr/0006-no-default-mcp-servers.md)).
 
 | Integration | Purpose |
 | --- | --- |

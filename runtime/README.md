@@ -1,6 +1,6 @@
 # Runtime
 
-The execution layer of the organization: it turns a task into routed, planned, context-loaded, tracked, reviewed and evaluated work. It is deterministic and has no dependencies. The LLM work itself (reasoning, editing, tool calls) runs in Claude Code or Codex sessions, and the runtime prepares and tracks it ([ADR 0007](../docs/adr/0007-runtime-layer.md)).
+The execution layer of the organization: it turns a task into routed, planned, context-loaded, tracked, reviewed and evaluated work. It is deterministic and has no dependencies. The LLM work itself (reasoning, editing, tool calls) runs in Claude Code or Codex sessions, and the runtime prepares and tracks it ([ADR 0007](../docs/framework/adr/0007-runtime-layer.md)).
 
 ```mermaid
 flowchart LR

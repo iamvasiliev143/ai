@@ -1,6 +1,6 @@
 # Agents and workflow
 
-How a task moves through the AI organization: the task contract, states, review, authority, and how agents and skills are changed. The roster itself is generated: [agent catalog](catalog/agents.md) (agents, roles, tiers, fallbacks, skills) and [skill catalog](catalog/skills.md). Organization design — [structure](organization/structure.md). General rules — [CONTRIBUTING.md](../CONTRIBUTING.md#working-with-ai-agents).
+How a task moves through the AI organization: the task contract, states, review, authority, and how agents and skills are changed. The roster itself is generated: [agent catalog](catalog/agents.md) (agents, roles, tiers, fallbacks, skills) and [skill catalog](catalog/skills.md). Organization design — [structure](organization/structure.md). General rules — [autonomy levels](../policies/autonomy-levels.md).
 
 - **Agent** — an executable profile in `.agents/agents/<name>.md` following the [agent standard](../templates/agent.md). `npm run agents:sync` generates files for Claude Code (`.claude/agents/`) and Codex (`.codex/agents/`) for the active profile and appends the [shared preamble](../.agents/agent-preamble.md).
 - **Skill** — a method in `.agents/skills/<name>/SKILL.md` following the [skill standard](../templates/skill.md).
@@ -38,7 +38,7 @@ Workflows for each kind of work — [workflows/](../workflows/README.md). Every 
 Decision rights, RACI and separation of duties — [approval matrix](../policies/approval-matrix.md); what agents may do alone — [autonomy levels](../policies/autonomy-levels.md); safety rules — [agent safety](../policies/agent-safety.md).
 
 - Restrictions are enforced by tools, not only by instructions: read-only agents (`readonly: true`) have file-editing tools disabled in Claude Code, while the shell remains for reading history and diffs. Codex does not let an agent narrow its sandbox mode, so Codex reviewers are started in read-only mode. The `.env*` restrictions are in [.claude/settings.json](../.claude/settings.json).
-- No MCP servers are connected by default ([ADR 0006](adr/0006-no-default-mcp-servers.md)); agents use the `gh` CLI for GitHub. A new MCP server is connected via an ADR ([MCP integration](../integrations/mcp.md)).
+- No MCP servers are connected by default ([ADR 0006](framework/adr/0006-no-default-mcp-servers.md)); agents use the `gh` CLI for GitHub. A new MCP server is connected via an ADR ([MCP integration](../integrations/mcp.md)).
 - Initial run limits: no more than 3 retries of a step, delegation depth no more than 2. The limits are adjusted based on evaluation results.
 
 ## Adding or changing an agent

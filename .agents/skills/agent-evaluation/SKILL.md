@@ -26,7 +26,7 @@ Creating skills — `skill-engineering`; agent profiles and orchestration — `a
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "agent evaluation"` for prior decisions, patterns and lessons.
 - [docs/agents.md](../../../docs/agents.md) — agents, roles, levels, workflow and retry limits.
 - [AGENTS.md](../../../AGENTS.md) — invariants: violating one in a run is a failure regardless of everything else.
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md#working-with-ai-agents) — a task with an owner, allowed files, an input contract and acceptance criteria.
+- [agents and workflow](../../../docs/agents.md) — a task with an owner, allowed files, an input contract and acceptance criteria.
 - The "Checks" section of the evaluated skill and the body of the evaluated agent in `.agents/agents/`.
 - Format of reference tasks and the report: [references/eval-format.md](references/eval-format.md).
 
