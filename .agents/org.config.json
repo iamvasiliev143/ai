@@ -1,0 +1,133 @@
+{
+  "$comment": "Organization config: departments, skill categories and activation profiles. Activation decides which agents are generated into .claude/agents and .codex/agents and which skills are linked into .claude/skills; every canonical agent and skill is validated regardless. Override per run: --profile <name> or AI_ORG_PROFILE. Rationale: docs/adr/0002-activation-profiles.md.",
+  "profile": "core",
+  "profiles": {
+    "core": {
+      "$comment": "Default: generalists covering every zone; extended specialists fall back to them.",
+      "tiers": [
+        "core"
+      ]
+    },
+    "full": {
+      "$comment": "The whole organization. Costs the most context per session.",
+      "tiers": [
+        "core",
+        "extended"
+      ]
+    },
+    "web-product": {
+      "$comment": "Example of a project profile: core plus web stack specialists.",
+      "tiers": [
+        "core"
+      ],
+      "agents": [
+        "backend-engineer",
+        "frontend-engineer",
+        "api-engineer",
+        "database-engineer",
+        "accessibility-tester",
+        "automation-engineer"
+      ]
+    },
+    "ai-product": {
+      "$comment": "Example of a project profile: core plus AI feature specialists and the AI decision agent.",
+      "tiers": [
+        "core"
+      ],
+      "agents": [
+        "ai-engineer",
+        "prompt-engineer",
+        "rag-engineer",
+        "mcp-engineer",
+        "ml-engineer",
+        "ai-model-decision"
+      ]
+    },
+    "platform": {
+      "$comment": "Example of a project profile: core plus the infrastructure department.",
+      "tiers": [
+        "core"
+      ],
+      "departments": [
+        "infrastructure"
+      ]
+    }
+  },
+  "alwaysLinkSkills": [
+    "orchestration",
+    "project-brain",
+    "council-deliberation"
+  ],
+  "departments": [
+    "product-delivery",
+    "architecture",
+    "engineering",
+    "infrastructure",
+    "security",
+    "quality",
+    "documentation",
+    "decision",
+    "review",
+    "operations",
+    "engineering-excellence",
+    "ai-platform"
+  ],
+  "skillCategories": [
+    "governance",
+    "product",
+    "delivery",
+    "architecture",
+    "design-patterns",
+    "api",
+    "languages-frameworks",
+    "data",
+    "messaging",
+    "infrastructure",
+    "cloud",
+    "observability",
+    "reliability",
+    "performance",
+    "security",
+    "quality",
+    "ai",
+    "documentation",
+    "engineering-excellence",
+    "ai-platform"
+  ],
+  "departmentTitles": {
+    "product-delivery": "Product and delivery",
+    "architecture": "Architecture",
+    "engineering": "Engineering",
+    "infrastructure": "Infrastructure",
+    "security": "Security",
+    "quality": "Quality",
+    "documentation": "Documentation and knowledge",
+    "decision": "Decision board",
+    "review": "Independent review",
+    "operations": "Operations and incidents",
+    "engineering-excellence": "Engineering excellence",
+    "ai-platform": "AI platform"
+  },
+  "categoryTitles": {
+    "governance": "Governance and orchestration",
+    "product": "Product",
+    "delivery": "Delivery and release",
+    "architecture": "Architecture",
+    "design-patterns": "Design patterns",
+    "api": "API",
+    "languages-frameworks": "Languages and frameworks",
+    "data": "Data",
+    "messaging": "Messaging",
+    "infrastructure": "Infrastructure",
+    "cloud": "Cloud",
+    "observability": "Observability",
+    "reliability": "Reliability",
+    "performance": "Performance",
+    "security": "Security",
+    "quality": "Quality",
+    "ai": "AI",
+    "documentation": "Documentation",
+    "engineering-excellence": "Engineering excellence",
+    "ai-platform": "AI platform"
+  }
+}

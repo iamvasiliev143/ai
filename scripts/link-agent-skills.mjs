@@ -1,9 +1,13 @@
 // Links agent skills: the canonical skills live in .agents/skills, Claude Code reads .claude/skills.
-// For every .agents/skills/<name> folder it creates .claude/skills/<name> — a junction on Windows, a symlink elsewhere.
-// An existing copy is replaced with a link only if its content matches the canonical folder; otherwise it warns and skips.
-// Usage: npm run skills:link
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, readlinkSync } from 'node:fs';
-import { join, resolve, relative } from 'node:path';
+// Only the skills of the active profile are linked (skills of active agents plus alwaysLinkSkills from
+// .agents/org.config.json; override with --profile <name> or AI_ORG_PROFILE): every linked skill's
+// description is loaded into each session, so the profile is the context budget.
+// A link is a junction on Windows and a symlink elsewhere. Stale links are removed; an existing copy is
+// replaced with a link only if its content matches the canonical folder, otherwise it warns and skips.
+// Usage: npm run skills:link [-- --profile full]
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { activeAgentIds, loadAgents, loadConfig, profileName } from './lib/org.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, '.agents', 'skills');
@@ -39,12 +43,31 @@ if (!existsSync(source)) {
   console.error(`Directory not found: ${source}`);
   process.exit(1);
 }
+
+const config = loadConfig(root);
+const agents = loadAgents(root);
+const profile = profileName(config);
+const active = activeAgentIds(agents, config, profile);
+const wanted = new Set([
+  ...agents.filter((a) => active.has(a.id)).flatMap((a) => (Array.isArray(a.meta.skills) ? a.meta.skills : [])),
+  ...(config.alwaysLinkSkills ?? []),
+]);
+
 mkdirSync(target, { recursive: true });
+
+let removed = 0;
+for (const entry of readdirSync(target)) {
+  const to = join(target, entry);
+  if (!wanted.has(entry) && isLink(to)) {
+    rmSync(to, { recursive: false, force: true });
+    removed++;
+  }
+}
 
 let linked = 0;
 let skipped = 0;
 for (const entry of readdirSync(source, { withFileTypes: true })) {
-  if (!entry.isDirectory()) continue;
+  if (!entry.isDirectory() || !wanted.has(entry.name)) continue;
   const from = join(source, entry.name);
   const to = join(target, entry.name);
 
@@ -63,5 +86,5 @@ for (const entry of readdirSync(source, { withFileTypes: true })) {
   linked++;
 }
 
-console.log(`skills:link — linked: ${linked}, skipped: ${skipped}`);
+console.log(`skills:link — profile "${profile}": linked ${linked}, removed stale ${removed}, skipped ${skipped}`);
 process.exit(skipped > 0 ? 1 : 0);
