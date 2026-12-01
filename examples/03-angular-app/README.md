@@ -11,7 +11,7 @@ package.json
 ## Install
 
 ```bash
-npx ai-os init --runtimes claude,cursor
+npx iamvasiliev143/ai-os init --runtimes claude,cursor
 ```
 
 Installer notes:

@@ -6,12 +6,12 @@ AI Engineering OS installs into any repository: a new project, an existing codeb
 
 ```bash
 cd my-project
-npx ai-os init
-npx ai-os init --profile solo-dev --runtimes claude,cursor
-npx ai-os init --dry-run       # show what would change
+npx iamvasiliev143/ai-os init
+npx iamvasiliev143/ai-os init --profile solo-dev --runtimes claude,cursor
+npx iamvasiliev143/ai-os init --dry-run       # show what would change
 ```
 
-Before the first npm release of `ai-os`, run the same commands from GitHub: `npx iamvasiliev143/ai-os init`.
+npx fetches the installer straight from the GitHub repository; there is no npm package to install.
 
 `init` detects the stack (from `package.json` dependencies and files such as `Dockerfile`, `go.mod`, `project.godot`), picks a project type and profile, writes `.aios.yml`, installs the framework, and runs `npm run setup:ai`. Then:
 
@@ -35,8 +35,8 @@ Existing files are never overwritten on `init`: a framework file that already ex
 ## Update
 
 ```bash
-npx ai-os update        # from the latest framework version
-npx ai-os status        # installed version, files you changed, pending .aios-new merges
+npx iamvasiliev143/ai-os update        # from the latest framework version
+npx iamvasiliev143/ai-os status        # installed version, files you changed, pending .aios-new merges
 ```
 
 `.aios/lock.json` records the installed version and a hash of every framework file as installed. On update, for each framework file:

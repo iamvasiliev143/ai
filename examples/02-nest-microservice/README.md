@@ -13,7 +13,7 @@ Dockerfile
 ## Install
 
 ```bash
-npx ai-os init 
+npx iamvasiliev143/ai-os init 
 ```
 
 Installer notes:

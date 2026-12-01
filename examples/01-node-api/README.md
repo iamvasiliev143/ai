@@ -12,7 +12,7 @@ src/index.js
 ## Install
 
 ```bash
-npx ai-os init --profile solo-dev
+npx iamvasiliev143/ai-os init --profile solo-dev
 ```
 
 Installer notes:

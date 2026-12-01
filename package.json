@@ -2,6 +2,7 @@
   "name": "ai-os",
   "version": "1.0.0",
   "description": "AI Engineering Operating System for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
+  "private": true,
   "keywords": [
     "ai-agents",
     "multi-agent",

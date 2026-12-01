@@ -11,7 +11,7 @@ package.json
 ## Install
 
 ```bash
-npx ai-os init --profile ai-company --runtimes claude,codex,opencode
+npx iamvasiliev143/ai-os init --profile ai-company --runtimes claude,codex,opencode
 ```
 
 Installer notes:

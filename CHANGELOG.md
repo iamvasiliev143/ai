@@ -8,7 +8,7 @@ First versioned release: the framework becomes installable into any repository.
 
 ### Added
 
-- npm package `ai-os` (`npx ai-os init`); installer `ai-os init | update | status` with an installation manifest (managed, seed and block files), `.aios/lock.json` and three-way protection of local changes (`<file>.aios-new`); stack detection on `init`.
+- Installer run from GitHub with `npx iamvasiliev143/ai-os init`: `ai-os init | update | status` with an installation manifest (managed, seed and block files), `.aios/lock.json` and three-way protection of local changes (`<file>.aios-new`); stack detection on `init`.
 - Project configuration `.aios.yml`: project, stack (stack-based agent activation), profile, memory, quality strictness, runtimes; injected into agents as Project context.
 - Profiles as files in `.agents/profiles/`, adding `solo-dev`, `startup`, `enterprise`, `game-dev`, `fintech`, `ai-company`.
 - Runtime adapters for OpenCode, Cursor, Windsurf and GitHub Copilot next to Claude Code and Codex; generated files carry a marker and files without it are never deleted.

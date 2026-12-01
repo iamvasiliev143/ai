@@ -9,10 +9,10 @@
 
 ```bash
 cd my-project
-npx ai-os init
+npx iamvasiliev143/ai-os init
 ```
 
-Before the first npm release, use the GitHub form: `npx iamvasiliev143/ai-os init`.
+npx runs the installer straight from this GitHub repository; nothing is installed globally.
 
 ## Use cases
 
@@ -62,10 +62,10 @@ Design and data flow — [framework architecture](docs/architecture.md). Vocabul
 ## Install, configure, update
 
 ```bash
-npx ai-os init --dry-run                       # preview
-npx ai-os init --profile startup --runtimes claude,cursor
-npx ai-os status                               # version, local changes, pending merges
-npx ai-os update                               # new framework version, your changes kept
+npx iamvasiliev143/ai-os init --dry-run                       # preview
+npx iamvasiliev143/ai-os init --profile startup --runtimes claude,cursor
+npx iamvasiliev143/ai-os status                               # version, local changes, pending merges
+npx iamvasiliev143/ai-os update                               # new framework version, your changes kept
 ```
 
 One file describes the project to every agent:
