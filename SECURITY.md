@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are made for the latest minor version of AI Engineering OS. Update with `npx iamvasiliev143/ai-os update`.
+Security fixes are made for the latest minor version of Vectora Kit. Update with `npx vectora-os/kit update`.
 
 ## Reporting a vulnerability
 
@@ -14,4 +14,4 @@ You can expect an acknowledgement within a few days and a fix or mitigation plan
 
 In scope: the installer (`bin/`), the tooling in `scripts/` and `runtime/`, generated runtime files, the default permissions and safety policies shipped to projects (`.claude/settings.json` deny rules, `policies/agent-safety.md`), and instructions in agents or skills that could make an agent leak secrets, follow injected instructions or act beyond its autonomy level.
 
-Out of scope: vulnerabilities in the agent runtimes themselves (Claude Code, Codex, Cursor, …) — report those to their vendors — and in projects that installed AI OS, unless the cause is in the framework.
+Out of scope: vulnerabilities in the agent runtimes themselves (Claude Code, Codex, Cursor, …) — report those to their vendors — and in projects that installed Vectora Kit, unless the cause is in the framework.

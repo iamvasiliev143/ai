@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { detectStack, guessProject, hash, init, status, update, VERSION } from '../../bin/ai-os.mjs';
+import { detectStack, guessProject, hash, init, status, update, VERSION } from '../../bin/vectora-kit.mjs';
 import { parseYaml } from '../lib/yaml.mjs';
 import { ciWorkflow } from '../lib/ci-workflow.mjs';
 import { projectContext } from '../lib/runtimes.mjs';
@@ -36,7 +36,7 @@ test('the installer runs when started through a link, as pnpm dlx and npx do', (
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const linked = join(base, 'bin');
   symlinkSync(join(import.meta.dirname, '..', '..', 'bin'), linked, 'junction');
-  const r = spawnSync(process.execPath, [join(linked, 'ai-os.mjs'), '--version'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [join(linked, 'vectora-kit.mjs'), '--version'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout.trim(), VERSION);
 });

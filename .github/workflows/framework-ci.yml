@@ -1,6 +1,6 @@
 name: framework-ci
 
-# CI of the AI Engineering OS source repository (not installed into projects): framework tests and gates
+# CI of the Vectora Kit source repository (not installed into projects): framework tests and gates
 # on every supported Node.js version (package.json engines) and on Linux and Windows.
 on:
   pull_request:
