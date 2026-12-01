@@ -14,6 +14,7 @@ import { classify, frameworkFiles, loadManifest } from '../scripts/lib/manifest.
 import { toYaml } from '../scripts/lib/yaml.mjs';
 import { RUNTIMES } from '../scripts/lib/runtimes.mjs';
 import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
+import { ciWorkflow } from '../scripts/lib/ci-workflow.mjs';
 import { cliArgs, isMain } from '../scripts/lib/entry.mjs';
 
 export const SOURCE = resolve(import.meta.dirname, '..');
@@ -159,7 +160,9 @@ function plan(dir, { lock, options, mode }) {
   }
   for (const p of files.seed) {
     if (p === '.aios.yml') continue;
-    if (!existsSync(join(dir, p))) ops.push({ kind: 'write', path: p, data: readFileSync(join(SOURCE, p)), note: 'seeded' });
+    if (existsSync(join(dir, p))) continue;
+    const src = readFileSync(join(SOURCE, p));
+    ops.push({ kind: 'write', path: p, data: p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src, note: 'seeded' });
   }
   if (mode === 'init' && !existsSync(join(dir, '.aios.yml'))) {
     const stack = detectStack(dir);

@@ -9,6 +9,8 @@ All notable changes to AI Engineering OS. Format: [Keep a Changelog](https://kee
 - The installer and the `brain`, `council`, `gates` and `new` scripts exited silently, doing nothing, when started through a symlink or a short Windows path — which is how `pnpm dlx` starts a bin. The entry check now compares real paths (`scripts/lib/entry.mjs`).
 - pnpm, Yarn and Bun projects: quality gates ran project scripts with `npm run`, which fails where `devEngines.packageManager` forbids npm (`EBADDEVENGINES`). Gates and installer hints now use the project's package manager (`scripts/lib/package-manager.mjs`); installation docs show `pnpm dlx`, `yarn dlx` and `bunx`.
 - pnpm, Yarn and Bun forward `--` to the script, so `pnpm run brain -- check` (and the `brain` gate) failed with a usage error. Gates pass arguments in the form the package manager expects, and every AI OS command ignores a leading `--`.
+- The seeded `ai-checks.yml` workflow ran `npm run` and installed no dependencies, so it failed in pnpm, Yarn and Bun projects and could not run project gates. `init` now builds it for the project's package manager: setup step, cached install from the lockfile, Node version from `.nvmrc` / `.node-version` (`scripts/lib/ci-workflow.mjs`). An npm project without a lockfile still gets the template unchanged.
+- Hints named `npm run` regardless of the project: `org` next steps, task cards and delegation prompts, `brain`, `council` and `new` usage, the project context and the agent preamble in generated agent files now use the project's package manager.
 
 ## [1.0.0] — 2026-11-30
 

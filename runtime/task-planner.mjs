@@ -48,7 +48,7 @@ export function plan(root, workflowId, request, { profile } = {}) {
   return { workflow: workflowId, title: workflow.title, request, profile: org.name, createdAt: new Date().toISOString(), steps, unresolved };
 }
 
-export function renderTaskCard(p, step) {
+export function renderTaskCard(p, step, pm = 'npm') {
   const owner = step.human ? `human (${step.actorText})` : step.assignees.map((a) => `\`${a.assignee}\`${a.via === 'fallback' ? ` (fallback for \`${a.agent}\`)` : ''}`).join(' + ');
   return `# ${p.workflow}-${step.n}. ${step.action}
 
@@ -64,7 +64,7 @@ Workflow: workflows/${p.workflow}.md, step ${step.n}${step.group ? ` (parallel g
 - ${step.output} is produced and handed off.
 ${step.gate ? `- Gate passed: ${step.gate}.\n` : ''}
 ## Checks
-- npm run check
+- ${pm} run check
 
 ## Independent review
 code-reviewer; security-reviewer when access, secrets, trust boundaries or invariants change.

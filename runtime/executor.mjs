@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { loadContext, renderContext } from './memory-loader.mjs';
 import { renderTaskCard } from './task-planner.mjs';
 import { checkHandoff } from './evaluator.mjs';
+import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
 
 export const MAX_ATTEMPTS = 3;
 
@@ -52,14 +53,16 @@ export function dispatch(root, id, n, { dir } = {}) {
   if (!step) throw new Error(`step ${n} not found`);
   if (step.status !== 'pending') throw new Error(`step ${n} is ${step.status}`);
   if (!nextSteps(run).some((s) => s.n === step.n)) throw new Error(`step ${n} is not runnable yet: finish stage ${nextSteps(run)[0]?.stage ?? '—'} first`);
-  const card = renderTaskCard(run, step);
+  const pm = detectPackageManager(root);
+  const completeCmd = scriptHint(pm, 'org', `complete ${id} ${n} --handoff <file>`);
+  const card = renderTaskCard(run, step, pm);
   const parts = [card];
   if (step.human) {
-    parts.push(`\n## Human action required\n\n${step.actorText}: ${step.action}. Record the outcome with \`npm run org -- complete ${id} ${n} --handoff <file>\` or \`approve\`.\n`);
+    parts.push(`\n## Human action required\n\n${step.actorText}: ${step.action}. Record the outcome with \`${completeCmd}\` or \`approve\`.\n`);
   } else {
     for (const a of step.assignees) {
       const pack = loadContext(root, a.assignee, `${run.request} ${step.action} ${step.output}`);
-      parts.push(`\n## Delegation to \`${a.assignee}\`\n\nStart a separate session with this agent (Claude Code: the \`${a.assignee}\` subagent; Codex: the \`${a.assignee}\` agent) and give it this card.\n\n${renderContext(pack)}\n\nFinish with a handoff report (templates/handoff-report.md); then: \`npm run org -- complete ${id} ${n} --handoff <file>\`.\n`);
+      parts.push(`\n## Delegation to \`${a.assignee}\`\n\nStart a separate session with this agent (Claude Code: the \`${a.assignee}\` subagent; Codex: the \`${a.assignee}\` agent) and give it this card.\n\n${renderContext(pack)}\n\nFinish with a handoff report (templates/handoff-report.md); then: \`${completeCmd}\`.\n`);
     }
   }
   const promptPath = join(runsDir(root, dir), id, `step-${n}.md`);

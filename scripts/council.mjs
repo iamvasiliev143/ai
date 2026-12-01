@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseFrontmatter } from './lib/org.mjs';
 import { cliArgs, isMain } from './lib/entry.mjs';
+import { detectPackageManager, scriptHint } from './lib/package-manager.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const VOTES = new Set(['approve', 'conditional', 'reject', 'abstain']);
@@ -144,7 +145,7 @@ function main(argv) {
     return 0;
   }
   if (cmd !== 'tally' || !dir) {
-    console.error('Usage: npm run council -- tally <dir> --council <name> [--json] [--out <file>]');
+    console.error(`Usage: ${scriptHint(detectPackageManager(root), 'council', 'tally <dir> --council <name> [--json] [--out <file>]')}`);
     return 1;
   }
   const name = opt('--council');

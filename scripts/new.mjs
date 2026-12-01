@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve } from 'node:path';
 import { NAME, loadConfig } from './lib/org.mjs';
 import { cliArgs, isMain } from './lib/entry.mjs';
+import { detectPackageManager, scriptHint } from './lib/package-manager.mjs';
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const today = () => new Date().toISOString().slice(0, 10);
@@ -191,6 +192,7 @@ export function scaffoldRfc(root, title) {
 
 function main(argv) {
   const root = resolve(import.meta.dirname, '..');
+  const pm = detectPackageManager(root);
   const [kind, name] = argv;
   const opt = (k) => {
     const i = argv.indexOf(k);
@@ -203,8 +205,8 @@ function main(argv) {
     else if (kind === 'skill') path = scaffoldSkill(root, name, { category: opt('--category'), agent: opt('--agent') });
     else if (kind === 'adr') path = scaffoldAdr(root, name);
     else if (kind === 'rfc') path = scaffoldRfc(root, name);
-    else throw new Error('Usage: npm run new -- agent <id> --department <d> | skill <id> --category <c> | adr "<title>" | rfc "<title>"');
-    console.log(`new: created ${path} — fill in every <placeholder>, then: ${kind === 'adr' ? 'add it to docs/adr/README.md' : kind === 'rfc' ? 'add it to docs/rfc/README.md' : 'npm run catalog && npm run agents:sync && npm run check'}`);
+    else throw new Error(`Usage: ${scriptHint(pm, 'new', 'agent <id> --department <d> | skill <id> --category <c> | adr "<title>" | rfc "<title>"')}`);
+    console.log(`new: created ${path} — fill in every <placeholder>, then: ${kind === 'adr' ? 'add it to docs/adr/README.md' : kind === 'rfc' ? 'add it to docs/rfc/README.md' : `${pm} run catalog && ${pm} run agents:sync && ${pm} run check`}`);
     return 0;
   } catch (e) {
     console.error(`new: ${e.message}`);

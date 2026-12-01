@@ -23,7 +23,7 @@ yarn dlx github:iamvasiliev143/ai-os init
 bunx github:iamvasiliev143/ai-os init
 ```
 
-The installed tooling detects the project's package manager (`packageManager` in `package.json`, then `devEngines.packageManager`, then the lockfile, otherwise npm): quality gates run project scripts through it and hints name it, e.g. `pnpm run check`. The commands below use npm; substitute your package manager.
+The installed tooling detects the project's package manager (`packageManager` in `package.json`, then `devEngines.packageManager`, then the lockfile, otherwise npm): quality gates run project scripts through it; hints, task cards and generated agent files name it, e.g. `pnpm run check`, `pnpm run brain query "<topic>"` (pnpm, Yarn and Bun need no `--` before script arguments). The seeded `.github/workflows/ai-checks.yml` is built for it as well: package manager setup, dependency install from the lockfile, the Node version from `.nvmrc` or `.node-version`. The commands below use npm; substitute your package manager.
 
 `init` detects the stack (from `package.json` dependencies and files such as `Dockerfile`, `go.mod`, `project.godot`), picks a project type and profile, writes `.aios.yml`, installs the framework, and runs `npm run setup:ai`. Then:
 

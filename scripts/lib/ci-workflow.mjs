@@ -1,0 +1,48 @@
+// The project's copy of .github/workflows/ai-checks.yml, built from the framework template for the project's
+// package manager: npm-only steps fail where devEngines.packageManager forbids npm, and project gates (lint,
+// tests, types) need the project's dependencies installed. For an npm project without a lockfile or a Node
+// version file the result is the template itself.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { detectPackageManager, LOCKFILES } from './package-manager.mjs';
+
+function hasPackageManagerField(dir) {
+  try {
+    return typeof JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).packageManager === 'string';
+  } catch {
+    return false;
+  }
+}
+
+function installCommand(pm, dir) {
+  if (pm === 'npm') return 'npm ci';
+  if (pm === 'pnpm') return 'pnpm install --frozen-lockfile';
+  if (pm === 'bun') return 'bun install --frozen-lockfile';
+  return existsSync(join(dir, '.yarnrc.yml')) ? 'yarn install --immutable' : 'yarn install --frozen-lockfile';
+}
+
+export function ciWorkflow(dir, template) {
+  const text = template.toString('utf8').replace(/\r\n/g, '\n');
+  const at = text.indexOf('      - uses: actions/setup-node@');
+  if (at === -1) throw new Error('ai-checks.yml template: setup-node step not found');
+  const setupNode = text.slice(at).match(/actions\/setup-node@(\S+)/)[1];
+  const pm = detectPackageManager(dir);
+  const locked = LOCKFILES.some(([file, owner]) => owner === pm && existsSync(join(dir, file)));
+  const versionFile = ['.nvmrc', '.node-version'].find((f) => existsSync(join(dir, f)));
+
+  const steps = [];
+  if (pm === 'pnpm') {
+    steps.push('      - uses: pnpm/action-setup@v6');
+    if (!hasPackageManagerField(dir)) steps.push('        with:', '          version: latest');
+  }
+  if (pm === 'bun') steps.push('      - uses: oven-sh/setup-bun@v2');
+  steps.push(`      - uses: actions/setup-node@${setupNode}`, '        with:', versionFile ? `          node-version-file: ${versionFile}` : '          node-version: lts/*');
+  if (locked && pm !== 'bun') steps.push(`          cache: ${pm}`);
+  if (pm === 'yarn') {
+    // Node 25+ no longer ships Corepack; install it outside the project so devEngines does not apply.
+    steps.push('      - name: Enable Corepack', '        working-directory: ${{ runner.temp }}', '        run: npm install --global corepack && corepack enable');
+  }
+  if (locked) steps.push('      - name: Install dependencies', `        run: ${installCommand(pm, dir)}`);
+  steps.push('      - name: Generate agents and skill links', `        run: ${pm} run setup:ai`, '      - name: Pre-merge quality gates', `        run: ${pm} run check`);
+  return Buffer.from(`${text.slice(0, at)}${steps.join('\n')}\n`);
+}

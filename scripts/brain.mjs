@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseFrontmatter } from './lib/org.mjs';
 import { cliArgs, isMain } from './lib/entry.mjs';
+import { detectPackageManager, scriptHint } from './lib/package-manager.mjs';
 
 export function brainRoot(root) {
   return join(root, 'project-brain');
@@ -220,6 +221,7 @@ export function newEntry(root, type, title, { owner = 'knowledge-curator', tags 
 
 function main(argv) {
   const root = resolve(import.meta.dirname, '..');
+  const usage = (args) => `Usage: ${scriptHint(detectPackageManager(root), 'brain', args)}`;
   const [cmd, ...rest] = argv;
   const opt = (k) => {
     const i = argv.indexOf(k);
@@ -228,7 +230,7 @@ function main(argv) {
   if (cmd === 'query') {
     const text = rest.filter((a, i) => !a.startsWith('--') && !(rest[i - 1] ?? '').startsWith('--')).join(' ');
     if (!text) {
-      console.error('Usage: npm run brain -- query "<text>" [--type <type>] [--limit 8] [--json]');
+      console.error(usage('query "<text>" [--type <type>] [--limit 8] [--json]'));
       return 1;
     }
     const results = search(loadEntries(root), text, { type: opt('--type'), limit: Number(opt('--limit') ?? 8) });
@@ -240,7 +242,7 @@ function main(argv) {
   if (cmd === 'new') {
     const [type, title] = rest;
     if (!type || !title) {
-      console.error('Usage: npm run brain -- new <type> "<title>" [--owner <agent>] [--tags a,b]');
+      console.error(usage('new <type> "<title>" [--owner <agent>] [--tags a,b]'));
       return 1;
     }
     const path = newEntry(root, type, title, { owner: opt('--owner') ?? 'knowledge-curator', tags: (opt('--tags') ?? '').split(',').filter(Boolean) });
@@ -262,7 +264,7 @@ function main(argv) {
     for (const [t, n] of Object.entries(count).sort()) console.log(`${t.padEnd(20)} ${n}`);
     return 0;
   }
-  console.error('Usage: npm run brain -- <query|new|check|stats> …');
+  console.error(usage('<query|new|check|stats> …'));
   return 1;
 }
 

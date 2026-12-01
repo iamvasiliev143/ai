@@ -8,7 +8,7 @@ import { search, tokenize } from '../brain.mjs';
 import { runGates, selectGates } from '../gates.mjs';
 import { activeAgentIds, parseFrontmatter } from '../lib/org.mjs';
 import { cliArgs } from '../lib/entry.mjs';
-import { detectPackageManager, runScriptCommand, scriptHint } from '../lib/package-manager.mjs';
+import { detectPackageManager, localizeCommands, runScriptCommand, scriptHint } from '../lib/package-manager.mjs';
 import { agent, config, makeRepo, metrics, skill } from './helpers.mjs';
 
 // ---------- org model ----------
@@ -171,6 +171,9 @@ test('package manager: script commands and hints', () => {
   assert.equal(scriptHint('npm', 'org', 'start "x"'), 'npm run org -- start "x"');
   assert.equal(scriptHint('pnpm', 'org', 'start "x"'), 'pnpm run org start "x"');
   assert.equal(scriptHint('bun', 'check'), 'bun run check');
+  const text = 'Run `npm run brain -- query "<topic>"`, then `npm run check`; npm run in prose stays.';
+  assert.equal(localizeCommands(text, 'npm'), text);
+  assert.equal(localizeCommands(text, 'pnpm'), 'Run `pnpm run brain query "<topic>"`, then `pnpm run check`; npm run in prose stays.');
 });
 
 test('cli arguments: a leading -- forwarded by pnpm, Yarn or Bun is dropped', () => {

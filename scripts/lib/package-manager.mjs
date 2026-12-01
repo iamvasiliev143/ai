@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 export const PACKAGE_MANAGERS = ['npm', 'pnpm', 'yarn', 'bun'];
 
-const LOCKFILES = [
+export const LOCKFILES = [
   ['pnpm-lock.yaml', 'pnpm'],
   ['yarn.lock', 'yarn'],
   ['bun.lock', 'bun'],
@@ -58,4 +58,11 @@ export function runScriptCommand(pm, command) {
 // Human-facing form of a script call, e.g. `npm run org -- start "<task>"`, `pnpm run org start "<task>"`.
 export function scriptHint(pm, script, args = '') {
   return `${pm} run ${scriptWithArgs(pm, args ? `${script} -- ${args}` : script)}`;
+}
+
+// Rewrites `npm run <script> [-- args]` code spans in canonical text (agents, preamble) for the project's
+// package manager, so generated agent files give commands that run in a pnpm, Yarn or Bun project.
+export function localizeCommands(text, pm) {
+  if (pm === 'npm') return text;
+  return text.replace(/`npm run ([^`\s]+)(?: -- ([^`]*))?`/g, (_, script, args) => `\`${scriptHint(pm, script, args ?? '')}\``);
 }

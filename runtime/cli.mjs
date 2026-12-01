@@ -19,9 +19,11 @@ import { selectReviewers } from './reviewer.mjs';
 import { checkHandoff, parseQualitySuite, scoreAnswer, scoreFiles } from './evaluator.mjs';
 import { readFileSync } from 'node:fs';
 import { cliArgs } from '../scripts/lib/entry.mjs';
+import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const argv = cliArgs();
+const org = (args) => scriptHint(detectPackageManager(root), 'org', args);
 const flags = new Set(['--profile', '--budget', '--workflow', '--handoff', '--reason', '--base', '--files', '--card', '--dir']);
 const opt = (k) => {
   const i = argv.indexOf(k);
@@ -50,7 +52,7 @@ const commands = {
     const p = plan(root, pos[1], pos[2] ?? '', { profile });
     if (argv.includes('--run')) {
       const run = startRun(root, p, { dir });
-      return out(run, `${showPlan(p)}\n\nRun started: ${run.id}. Next: npm run org -- next ${run.id}`);
+      return out(run, `${showPlan(p)}\n\nRun started: ${run.id}. Next: ${org(`next ${run.id}`)}`);
     }
     out(p, showPlan(p));
   },
@@ -59,12 +61,12 @@ const commands = {
     const wf = opt('--workflow') ?? r.workflow;
     if (!wf) throw new Error('no workflow matched; pass --workflow <id>');
     const run = startRun(root, plan(root, wf, pos[1], { profile }), { dir });
-    out(run, `${showPlan(run)}\n\nRun started: ${run.id}. Next: npm run org -- next ${run.id}`);
+    out(run, `${showPlan(run)}\n\nRun started: ${run.id}. Next: ${org(`next ${run.id}`)}`);
   },
   next() {
     const run = loadRun(root, pos[1], { dir });
     const steps = nextSteps(run);
-    out(steps, steps.length ? steps.map((s) => `${s.n}. ${s.action} — ${s.human ? 'human' : s.assignees.map((a) => a.assignee).join(' + ')}  → npm run org -- dispatch ${run.id} ${s.n}`).join('\n') : runStatus(run).done ? 'Run complete.' : 'Nothing runnable: steps are in progress, waiting for approval or blocked (see status).');
+    out(steps, steps.length ? steps.map((s) => `${s.n}. ${s.action} — ${s.human ? 'human' : s.assignees.map((a) => a.assignee).join(' + ')}  → ${org(`dispatch ${run.id} ${s.n}`)}`).join('\n') : runStatus(run).done ? 'Run complete.' : 'Nothing runnable: steps are in progress, waiting for approval or blocked (see status).');
   },
   status() {
     const s = runStatus(loadRun(root, pos[1], { dir }));
@@ -119,7 +121,7 @@ Red flags: ${r.redFlags.join(', ')}` : ''}`);
 
 try {
   const cmd = commands[pos[0]];
-  if (!cmd) throw new Error(`Usage: npm run org -- <${Object.keys(commands).join('|')}> … (see runtime/README.md)`);
+  if (!cmd) throw new Error(`Usage: ${org(`<${Object.keys(commands).join('|')}> …`)} (see runtime/README.md)`);
   cmd();
 } catch (e) {
   console.error(`org: ${e.message}`);
