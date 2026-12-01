@@ -69,3 +69,19 @@ for (const [name, files, expected] of failures) {
     assert.match(r.out, expected);
   });
 }
+
+test('third-party skills pinned in skills-lock.json are not checked; other skills still are', (t) => {
+  const broken = '# Vendor\n\n[Setup](../../vendor-setup/SKILL.md)\n';
+  const repo = makeRepo(
+    base({
+      '.agents/skills/vendor-ui/SKILL.md': broken,
+      '.agents/skills/ours/SKILL.md': broken,
+      'skills-lock.json': JSON.stringify({ version: 2, skills: { 'vendor-ui': { source: 'vendor/skills' } } }),
+    }),
+  );
+  t.after(repo.cleanup);
+  const r = repo.run('links');
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /\.agents\/skills\/ours\/SKILL\.md/);
+  assert.doesNotMatch(r.out, /vendor-ui/);
+});

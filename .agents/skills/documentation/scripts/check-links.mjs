@@ -31,13 +31,24 @@ const EXCLUDED_DIRS = new Set([
   '.vscode',
 ]);
 
+// Third-party skills pinned in skills-lock.json are kept exactly as their source ships them (links to sibling
+// skills that were not taken in included), so their folders are not checked.
+function lockedSkillDirs() {
+  const lockFile = join(ROOT, 'skills-lock.json');
+  if (!existsSync(lockFile)) return new Set();
+  const skills = JSON.parse(readFileSync(lockFile, 'utf8')).skills ?? {};
+  return new Set(Object.keys(skills).map((id) => resolve(ROOT, '.agents', 'skills', id)));
+}
+const LOCKED_SKILL_DIRS = lockedSkillDirs();
+
 const problems = [];
 const report = (file, line, message) => problems.push({ file, line, message });
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!EXCLUDED_DIRS.has(entry.name)) walk(join(dir, entry.name), out);
+      const full = join(dir, entry.name);
+      if (!EXCLUDED_DIRS.has(entry.name) && !LOCKED_SKILL_DIRS.has(resolve(full))) walk(full, out);
     } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
       out.push(join(dir, entry.name));
     }
