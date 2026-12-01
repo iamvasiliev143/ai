@@ -16,9 +16,9 @@ Migrations between major versions are described in the changelog and handled by 
 
 | Component | Requirement | Verified |
 | --- | --- | --- |
-| Node.js | The `engines` range in the framework's `package.json` | Tooling and tests run on the version in `engines` |
+| Node.js | 22 or newer (`engines` in the framework's `package.json`) | Framework tests and gates run in CI on Node 22, 24 and 26; Node 20 is not supported (end of life, and its test runner lacks path patterns) |
 | Git | Any recent version | Used for diffs in `npm run org -- review` |
-| Operating systems | Windows, macOS, Linux | Developed and tested on Windows; skill links use junctions on Windows and symlinks elsewhere |
+| Operating systems | Windows, macOS, Linux | CI runs on Linux (all supported Node versions) and Windows; macOS is not covered by CI yet. Skill links use junctions on Windows and symlinks elsewhere |
 
 ## Agent runtimes
 

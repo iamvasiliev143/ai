@@ -21,7 +21,7 @@
     "ai-os": "bin/ai-os.mjs"
   },
   "engines": {
-    "node": ">=26"
+    "node": ">=22"
   },
   "files": [
     ".agents/",

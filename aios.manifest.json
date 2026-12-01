@@ -67,7 +67,10 @@
     "CONTRIBUTING.md",
     "LICENSE",
     "aios.manifest.json",
-    "bin/**"
+    "bin/**",
+    "SECURITY.md",
+    ".github/ISSUE_TEMPLATE/**",
+    ".github/workflows/framework-ci.yml"
   ],
   "gitignore": [
     "# Secrets",

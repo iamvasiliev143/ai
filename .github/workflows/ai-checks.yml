@@ -1,8 +1,11 @@
 name: ai-checks
 
-# Automatic runs are disabled: manual runs only (Actions → ai-checks → Run workflow).
-# To run on every PR and push to main, add the pull_request and push triggers.
+# Pre-merge quality gates of AI Engineering OS (policies/quality-gates.json) on every pull request and push to main.
+# Make this job a required status check in the branch protection of main.
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,8 +25,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 26
+          node-version: lts/*
       - name: Generate agents and skill links
         run: npm run setup:ai
-      - name: Pre-merge quality gates (policies/quality-gates.json)
+      - name: Pre-merge quality gates
         run: npm run check
