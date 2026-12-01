@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the installer, tooling, runtime or generated files does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and what you expected instead.
+      placeholder: "npx iamvasiliev143/ai-os update → …"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, ideally in an empty folder or a small synthetic project. No secrets or real personal data.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AI OS version
+      description: Output of `npx iamvasiliev143/ai-os --version` or the version in `.aios/lock.json`.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js version, agent runtime(s) and profile.
+      placeholder: "Windows 11, Node 24, Claude Code, profile core"
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Relevant command output (redact anything sensitive).
+      render: text

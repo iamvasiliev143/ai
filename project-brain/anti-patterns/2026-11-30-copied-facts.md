@@ -24,5 +24,5 @@ Keep the fact in its canonical document and link to it. Shared agent rules live 
 
 ## Sources
 
-- [CONTRIBUTING: documentation](../../CONTRIBUTING.md#documentation)
+- [Documentation standard](../../standards/documentation.md)
 - [Agent preamble](../../.agents/agent-preamble.md)
