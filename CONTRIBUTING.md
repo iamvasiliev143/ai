@@ -1,13 +1,13 @@
-# Contributing to AI Engineering OS
+# Contributing to Vectora Kit
 
-Thank you for improving the framework. This file is about contributing to **this repository** (the framework source). How a project that installed AI OS works with its agents is described in the installed docs: [docs/agents.md](docs/agents.md) and [docs/installation.md](docs/installation.md).
+Thank you for improving the framework. This file is about contributing to **this repository** (the framework source). How a project that installed Vectora Kit works with its agents is described in the installed docs: [docs/agents.md](docs/agents.md) and [docs/installation.md](docs/installation.md).
 
 ## Setup
 
 Requires Node.js 22 or newer; there are no dependencies to install.
 
 ```bash
-git clone https://github.com/iamvasiliev143/ai-os.git && cd ai-os
+git clone https://github.com/vectora-os/kit.git && cd kit
 npm run setup:ai     # generate agents and link skills (profile from .aios.yml)
 npm test             # framework tests: installer, runtime, council, brain, gates, schemas
 npm run check        # all pre-merge gates, the same as CI

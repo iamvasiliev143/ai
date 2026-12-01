@@ -1,6 +1,6 @@
 # <Project name> — instructions for agents
 
-<!-- Template. Fill in the project part above the AI OS block: name, description, repository map, project invariants. The block between the aios markers is managed by AI Engineering OS (`ai-os update` refreshes it); keep your edits outside it. -->
+<!-- Template. Fill in the project part above the Vectora Kit block: name, description, repository map, project invariants. The block between the aios markers is managed by Vectora Kit (`vectora-kit update` refreshes it); keep your edits outside it. -->
 
 <One or two sentences: what the product is, who it is for, where the product boundary lies.> Status — in [docs/README.md](docs/README.md). Project configuration — [.aios.yml](.aios.yml).
 
@@ -14,8 +14,8 @@ Violating any invariant is a blocker. Framework invariants — [below](#invarian
 
 - <Data or security invariant> ([ADR NNNN](docs/adr/README.md)).
 
-<!-- aios:start — managed by AI Engineering OS; edit outside this block -->
-## AI Engineering OS
+<!-- aios:start — managed by Vectora Kit; edit outside this block -->
+## Vectora Kit
 
 This repository runs an AI engineering organization: agents with skills, workflows, councils, Project Brain, a runtime and quality gates. Humans own product vision and final approval; everything else is delegated to agents within their autonomy level. Overview — [docs/concepts.md](docs/concepts.md); installation and commands — [docs/installation.md](docs/installation.md).
 

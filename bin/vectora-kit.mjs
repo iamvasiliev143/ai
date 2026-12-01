@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// AI Engineering OS installer.
-//   ai-os init   [dir] [--profile p] [--name n] [--type t] [--runtimes claude,codex,…] [--dry-run] [--no-setup]
-//   ai-os update [dir] [--dry-run] [--no-setup]
-//   ai-os status [dir]
-//   ai-os --version
+// Vectora Kit installer.
+//   vectora-kit init   [dir] [--profile p] [--name n] [--type t] [--runtimes claude,codex,…] [--dry-run] [--no-setup]
+//   vectora-kit update [dir] [--dry-run] [--no-setup]
+//   vectora-kit status [dir]
+//   vectora-kit --version
 // What is installed and how: aios.manifest.json (managed / seed / blocks). State: <dir>/.aios/lock.json.
-// Run without installing: npx iamvasiliev143/ai-os init
+// Run without installing: npx vectora-os/kit init
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -86,7 +86,7 @@ function mergeMarkdownBlock(target, sourceFile, newFileTemplate) {
 }
 
 export function gitignoreBlock(manifest) {
-  return ['# aios:start — managed by AI Engineering OS; edit outside this block', ...manifest.gitignore, '# aios:end'].join('\n');
+  return ['# aios:start — managed by Vectora Kit; edit outside this block', ...manifest.gitignore, '# aios:end'].join('\n');
 }
 
 function mergeHashBlock(target, block) {
@@ -106,7 +106,7 @@ function mergeScripts(target, lock, log) {
     if (FRAMEWORK_ONLY_SCRIPTS.has(name)) continue;
     const prev = lock?.scripts?.[name];
     const key = name in pkg.scripts && pkg.scripts[name] !== cmd && pkg.scripts[name] !== prev ? `aios:${name}` : name;
-    if (key !== name) log.push(`package.json: "${name}" already exists — AI OS script added as "${key}"`);
+    if (key !== name) log.push(`package.json: "${name}" already exists — Vectora Kit script added as "${key}"`);
     pkg.scripts[key] = cmd;
     owned[key] = cmd;
   }
@@ -152,14 +152,14 @@ function plan(dir, { lock, options, mode }) {
     else if (base && sh === base) log.push(`kept local changes: ${p}`);
     else {
       ops.push({ kind: 'write', path: `${p}.aios-new`, data: src, note: 'conflict' });
-      log.push(`conflict: ${p} differs from AI OS ${VERSION} — yours is kept, the framework version is in ${p}.aios-new`);
+      log.push(`conflict: ${p} differs from Vectora Kit ${VERSION} — yours is kept, the framework version is in ${p}.aios-new`);
     }
   }
   for (const [p, base] of Object.entries(lock?.files ?? {})) {
     if (p in newLock.files || isLockedSkillPath(p, lockedSkills)) continue;
     const cur = read(join(dir, p));
     if (cur && hash(cur) === base) ops.push({ kind: 'delete', path: p, note: 'removed upstream' });
-    else if (cur) log.push(`kept: ${p} was removed from AI OS but you changed it`);
+    else if (cur) log.push(`kept: ${p} was removed from Vectora Kit but you changed it`);
   }
   for (const p of files.seed) {
     if (p === '.aios.yml') continue;
@@ -182,7 +182,7 @@ function plan(dir, { lock, options, mode }) {
       quality: { strict: false },
       runtimes,
     };
-    ops.push({ kind: 'write', path: '.aios.yml', data: Buffer.from(`# AI Engineering OS — project configuration (docs/installation.md).\n# Detected by ai-os init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
+    ops.push({ kind: 'write', path: '.aios.yml', data: Buffer.from(`# Vectora Kit — project configuration (docs/installation.md).\n# Detected by vectora-kit init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
     log.push(`detected: type ${cfg.project.type}, profile ${cfg.agents.profile}, stack ${JSON.stringify(stack)}`);
   }
 
@@ -225,8 +225,8 @@ function setup(dir) {
 }
 
 export function init(dir, options = {}) {
-  if (resolve(dir) === SOURCE) throw new Error('this is the AI OS source repository; run init in a project directory');
-  if (existsSync(join(dir, '.aios', 'lock.json'))) throw new Error('AI OS is already installed here — use `ai-os update`');
+  if (resolve(dir) === SOURCE) throw new Error('this is the Vectora Kit source repository; run init in a project directory');
+  if (existsSync(join(dir, '.aios', 'lock.json'))) throw new Error('Vectora Kit is already installed here — use `vectora-kit update`');
   mkdirSync(dir, { recursive: true });
   const p = plan(dir, { lock: null, options, mode: 'init' });
   if (!options.dryRun) apply(dir, p.ops);
@@ -235,7 +235,7 @@ export function init(dir, options = {}) {
 
 export function update(dir, options = {}) {
   const lockFile = join(dir, '.aios', 'lock.json');
-  if (!existsSync(lockFile)) throw new Error('AI OS is not installed here — use `ai-os init`');
+  if (!existsSync(lockFile)) throw new Error('Vectora Kit is not installed here — use `vectora-kit init`');
   const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
   const p = plan(dir, { lock, options, mode: 'update' });
   p.from = lock.version;
@@ -275,9 +275,9 @@ function main(argv) {
       const options = { profile: opt('--profile'), name: opt('--name'), type: opt('--type'), runtimes: opt('--runtimes')?.split(','), dryRun };
       const r = cmd === 'init' ? init(dir, options) : update(dir, options);
       for (const l of r.log) console.log(`  ${l}`);
-      console.log(`ai-os ${cmd}${dryRun ? ' (dry run)' : ''} — ${cmd === 'update' ? `${r.from} → ` : ''}${VERSION}: ${summary(r.ops) || 'nothing to change'}`);
+      console.log(`vectora-kit ${cmd}${dryRun ? ' (dry run)' : ''} — ${cmd === 'update' ? `${r.from} → ` : ''}${VERSION}: ${summary(r.ops) || 'nothing to change'}`);
       if (!dryRun && !argv.includes('--no-setup')) {
-        console.log(`ai-os — generating agents and linking skills (${scriptHint(detectPackageManager(dir), 'setup:ai')})`);
+        console.log(`vectora-kit — generating agents and linking skills (${scriptHint(detectPackageManager(dir), 'setup:ai')})`);
         if (!setup(dir)) return 1;
       }
       if (cmd === 'init' && !dryRun) console.log(`\nNext: review .aios.yml, fill in the project part of AGENTS.md and project-brain/context/, then run \`${scriptHint(detectPackageManager(dir), 'check')}\`. Guide: docs/installation.md`);
@@ -285,17 +285,17 @@ function main(argv) {
     }
     if (cmd === 'status') {
       const s = status(dir);
-      if (!s.installed) return console.log('AI OS is not installed here.'), 1;
-      console.log(`AI OS ${s.version} installed${s.available !== s.version ? ` (this installer: ${s.available} — run ai-os update)` : ''}`);
+      if (!s.installed) return console.log('Vectora Kit is not installed here.'), 1;
+      console.log(`Vectora Kit ${s.version} installed${s.available !== s.version ? ` (this installer: ${s.available} — run vectora-kit update)` : ''}`);
       console.log(`modified framework files: ${s.modified.length}${s.modified.length ? `\n  ${s.modified.join('\n  ')}` : ''}`);
       if (s.missing.length) console.log(`removed by you: ${s.missing.length}`);
       if (s.conflicts.length) console.log(`pending merges (*.aios-new): ${s.conflicts.length}\n  ${s.conflicts.join('\n  ')}`);
       return 0;
     }
-    console.error('Usage: ai-os <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--dry-run] [--no-setup]');
+    console.error('Usage: vectora-kit <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--dry-run] [--no-setup]');
     return 1;
   } catch (e) {
-    console.error(`ai-os: ${e.message}`);
+    console.error(`vectora-kit: ${e.message}`);
     return 1;
   }
 }

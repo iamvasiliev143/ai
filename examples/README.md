@@ -1,6 +1,6 @@
 # Examples
 
-What installing AI Engineering OS into a real project looks like. The integration examples are generated from actual `ai-os init` runs into synthetic projects of each shape; nothing in them is written by hand.
+What installing Vectora Kit into a real project looks like. The integration examples are generated from actual `vectora-kit init` runs into synthetic projects of each shape; nothing in them is written by hand.
 
 ## Integration examples
 

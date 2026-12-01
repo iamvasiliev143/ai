@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { isLockedSkillPath, skillFolderHash } from '../lib/skills-lock.mjs';
 import { agent, config, makeRepo, metrics, skill } from './helpers.mjs';
-import { init, update } from '../../bin/ai-os.mjs';
+import { init, update } from '../../bin/vectora-kit.mjs';
 
 const write = (dir, path, text) => {
   mkdirSync(join(dir, path, '..'), { recursive: true });
