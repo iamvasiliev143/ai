@@ -1,6 +1,6 @@
 {
   "name": "vectora-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vectora Kit for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
   "private": true,
   "keywords": [
@@ -54,7 +54,7 @@
   "scripts": {
     "setup:ai": "node scripts/setup.mjs",
     "check": "node scripts/gates.mjs --stage pre-merge",
-    "check:docs": "npm run check:links && npm run agents:check && npm run catalog:check",
+    "check:docs": "node .agents/skills/documentation/scripts/check-links.mjs && node scripts/sync-agents.mjs --check && node scripts/catalog.mjs --check",
     "check:links": "node .agents/skills/documentation/scripts/check-links.mjs",
     "check:framework": "node scripts/validate-framework.mjs",
     "gates": "node scripts/gates.mjs",
