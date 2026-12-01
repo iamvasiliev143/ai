@@ -7,7 +7,7 @@ body:
     attributes:
       label: What happened
       description: The command you ran and what you expected instead.
-      placeholder: "npx iamvasiliev143/ai-os update → …"
+      placeholder: "npx vectora-os/kit update → …"
     validations:
       required: true
   - type: textarea
@@ -20,8 +20,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: AI OS version
-      description: Output of `npx iamvasiliev143/ai-os --version` or the version in `.aios/lock.json`.
+      label: Vectora Kit version
+      description: Output of `npx vectora-os/kit --version` or the version in `.aios/lock.json`.
     validations:
       required: true
   - type: input

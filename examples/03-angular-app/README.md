@@ -1,6 +1,6 @@
 # Example: Angular application
 
-An Angular storefront talking to a GraphQL backend. This page is generated from a real `ai-os init` into a synthetic project of that shape (framework 1.0.0).
+An Angular storefront talking to a GraphQL backend. This page is generated from a real `vectora-kit init` into a synthetic project of that shape (framework 1.0.0).
 
 ## Before
 
@@ -11,7 +11,7 @@ package.json
 ## Install
 
 ```bash
-npx iamvasiliev143/ai-os init --runtimes claude,cursor
+npx vectora-os/kit init --runtimes claude,cursor
 ```
 
 Installer notes:
@@ -25,8 +25,8 @@ Top-level entries added or changed: `.agents`, `.aios`, `.aios.yml`, `.claude`, 
 Generated [`.aios.yml`](aios.yml) (stored here as `aios.yml`):
 
 ```yaml
-# AI Engineering OS — project configuration (docs/installation.md).
-# Detected by ai-os init; edit freely — this file belongs to the project.
+# Vectora Kit — project configuration (docs/installation.md).
+# Detected by vectora-kit init; edit freely — this file belongs to the project.
 version: 1
 project:
   name: storefront
