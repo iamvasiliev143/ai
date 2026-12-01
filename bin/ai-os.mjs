@@ -15,6 +15,7 @@ import { toYaml } from '../scripts/lib/yaml.mjs';
 import { RUNTIMES } from '../scripts/lib/runtimes.mjs';
 import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
 import { ciWorkflow } from '../scripts/lib/ci-workflow.mjs';
+import { isLockedSkillPath, loadSkillsLock } from '../scripts/lib/skills-lock.mjs';
 import { cliArgs, isMain } from '../scripts/lib/entry.mjs';
 
 export const SOURCE = resolve(import.meta.dirname, '..');
@@ -132,7 +133,9 @@ function plan(dir, { lock, options, mode }) {
   const log = [];
   const newLock = { version: VERSION, updatedAt: new Date().toISOString(), installedAt: lock?.installedAt ?? new Date().toISOString(), files: {}, scripts: {} };
 
+  const lockedSkills = new Set(Object.keys(loadSkillsLock(dir)));
   for (const p of files.managed) {
+    if (isLockedSkillPath(p, lockedSkills)) continue; // a third-party skill in skills-lock.json replaces it
     const src = readFileSync(join(SOURCE, p));
     const sh = hash(src);
     const cur = read(join(dir, p));
@@ -153,7 +156,7 @@ function plan(dir, { lock, options, mode }) {
     }
   }
   for (const [p, base] of Object.entries(lock?.files ?? {})) {
-    if (p in newLock.files) continue;
+    if (p in newLock.files || isLockedSkillPath(p, lockedSkills)) continue;
     const cur = read(join(dir, p));
     if (cur && hash(cur) === base) ops.push({ kind: 'delete', path: p, note: 'removed upstream' });
     else if (cur) log.push(`kept: ${p} was removed from AI OS but you changed it`);

@@ -8,6 +8,7 @@
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents } from './lib/org.mjs';
+import { loadSkillsLock } from './lib/skills-lock.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, '.agents', 'skills');
@@ -51,6 +52,7 @@ const active = activeAgentIds(agents, config, profile, { extra: projectExtraAgen
 const wanted = new Set([
   ...agents.filter((a) => active.has(a.id)).flatMap((a) => (Array.isArray(a.meta.skills) ? a.meta.skills : [])),
   ...(config.alwaysLinkSkills ?? []),
+  ...Object.keys(loadSkillsLock(root)), // third-party skills were chosen for the project on purpose
 ]);
 
 mkdirSync(target, { recursive: true });

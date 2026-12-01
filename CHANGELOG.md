@@ -4,6 +4,10 @@ All notable changes to AI Engineering OS. Format: [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Added
+
+- Third-party skills pinned in `skills-lock.json` work end to end (`scripts/lib/skills-lock.mjs`): validated in their own format plus a folder-hash check (same algorithm as the `skills` CLI), always linked into `.claude/skills`, listed in the catalog, and left alone by `ai-os update` even when they replace a same-named framework skill. Before, the documented as-is intake failed `agents:check` and the skill was never linked.
+
 ### Fixed
 
 - The installer and the `brain`, `council`, `gates` and `new` scripts exited silently, doing nothing, when started through a symlink or a short Windows path — which is how `pnpm dlx` starts a bin. The entry check now compares real paths (`scripts/lib/entry.mjs`).

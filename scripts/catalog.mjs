@@ -13,7 +13,9 @@ const checkOnly = process.argv.includes('--check');
 
 const config = loadConfig(root);
 const agents = loadAgents(root).filter((a) => a.parsed);
-const skills = loadSkills(root).filter((s) => s.parsed);
+const allSkills = loadSkills(root).filter((s) => s.parsed);
+const skills = allSkills.filter((s) => !s.external);
+const external = allSkills.filter((s) => s.external);
 const deptTitles = config.departmentTitles ?? {};
 const catTitles = config.categoryTitles ?? {};
 const humanize = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -88,6 +90,14 @@ function skillsCatalog() {
       const d = String(s.meta.description ?? '');
       const short = d.length > 180 ? `${d.slice(0, 177).replace(/\s+\S*$/, '')}…` : d;
       out.push(`| ${skillLink(s.id)} | ${cell(short)} | ${(usedBy.get(s.id) ?? []).map((x) => `\`${x}\``).join(', ')} |`);
+    }
+  }
+  if (external.length) {
+    out.push('', '## Third-party skills', '', 'Taken in as is and pinned in `skills-lock.json`; always linked.', '', '| Skill | What it covers | Source |', '| --- | --- | --- |');
+    for (const s of external) {
+      const d = String(s.meta.description ?? '').replace(/\s+/g, ' ').trim();
+      const short = d.length > 180 ? `${d.slice(0, 177).replace(/\s+\S*$/, '')}…` : d;
+      out.push(`| ${skillLink(s.id)} | ${cell(short)} | ${cell(s.external.source ?? '')} |`);
     }
   }
   return `${out.join('\n')}\n`;

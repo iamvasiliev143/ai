@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseYaml } from './yaml.mjs';
+import { loadSkillsLock } from './skills-lock.mjs';
 
 // Agent, skill and metric ids are substituted into YAML, TOML and paths — kebab-case only.
 export const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -138,15 +139,17 @@ export function loadAgents(root) {
 export function loadSkills(root) {
   const dir = join(root, '.agents', 'skills');
   if (!existsSync(dir)) return [];
+  const lock = loadSkillsLock(root);
   return readdirSync(dir, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
     .sort()
     .map((id) => {
       const path = join(dir, id, 'SKILL.md');
-      if (!existsSync(path)) return { id, path, missing: true, meta: {}, body: '' };
+      const external = lock[id] ?? null; // third-party skill from skills-lock.json, kept in its own format
+      if (!existsSync(path)) return { id, path, missing: true, external, meta: {}, body: '' };
       const parsed = parseFrontmatter(readFileSync(path, 'utf8'));
-      return { id, path, parsed, meta: parsed?.meta ?? {}, body: parsed?.body ?? '' };
+      return { id, path, parsed, external, meta: parsed?.meta ?? {}, body: parsed?.body ?? '' };
     });
 }
 
