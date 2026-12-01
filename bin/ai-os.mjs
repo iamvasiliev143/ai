@@ -10,10 +10,11 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { classify, frameworkFiles, loadManifest } from '../scripts/lib/manifest.mjs';
 import { toYaml } from '../scripts/lib/yaml.mjs';
 import { RUNTIMES } from '../scripts/lib/runtimes.mjs';
+import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
+import { cliArgs, isMain } from '../scripts/lib/entry.mjs';
 
 export const SOURCE = resolve(import.meta.dirname, '..');
 export const VERSION = JSON.parse(readFileSync(join(SOURCE, 'package.json'), 'utf8')).version;
@@ -270,10 +271,10 @@ function main(argv) {
       for (const l of r.log) console.log(`  ${l}`);
       console.log(`ai-os ${cmd}${dryRun ? ' (dry run)' : ''} — ${cmd === 'update' ? `${r.from} → ` : ''}${VERSION}: ${summary(r.ops) || 'nothing to change'}`);
       if (!dryRun && !argv.includes('--no-setup')) {
-        console.log('ai-os — generating agents and linking skills (npm run setup:ai)');
+        console.log(`ai-os — generating agents and linking skills (${scriptHint(detectPackageManager(dir), 'setup:ai')})`);
         if (!setup(dir)) return 1;
       }
-      if (cmd === 'init' && !dryRun) console.log('\nNext: review .aios.yml, fill in the project part of AGENTS.md and project-brain/context/, then run `npm run check`. Guide: docs/installation.md');
+      if (cmd === 'init' && !dryRun) console.log(`\nNext: review .aios.yml, fill in the project part of AGENTS.md and project-brain/context/, then run \`${scriptHint(detectPackageManager(dir), 'check')}\`. Guide: docs/installation.md`);
       return 0;
     }
     if (cmd === 'status') {
@@ -293,8 +294,8 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  process.exitCode = main(cliArgs());
 }
 
 export { classify };

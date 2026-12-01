@@ -1,6 +1,6 @@
 # Quality gates
 
-Every change passes the same gates locally and in CI. The single source is [quality-gates.json](quality-gates.json); `npm run gates -- --stage <stage>` runs it ([script](../scripts/gates.mjs)) and `npm run check` is the `pre-merge` stage.
+Every change passes the same gates locally and in CI. The single source is [quality-gates.json](quality-gates.json); `npm run gates -- --stage <stage>` runs it ([script](../scripts/gates.mjs)) and `npm run check` is the `pre-merge` stage. Command gates run through the project's package manager (npm, pnpm, Yarn or Bun).
 
 ## Stages
 

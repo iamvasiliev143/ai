@@ -6,8 +6,8 @@
 //   npm run new -- rfc "<title>"
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { NAME, loadConfig } from './lib/org.mjs';
+import { cliArgs, isMain } from './lib/entry.mjs';
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const today = () => new Date().toISOString().slice(0, 10);
@@ -212,6 +212,6 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  process.exitCode = main(cliArgs());
 }

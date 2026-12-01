@@ -2,6 +2,14 @@
 
 All notable changes to AI Engineering OS. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
 
+## Unreleased
+
+### Fixed
+
+- The installer and the `brain`, `council`, `gates` and `new` scripts exited silently, doing nothing, when started through a symlink or a short Windows path — which is how `pnpm dlx` starts a bin. The entry check now compares real paths (`scripts/lib/entry.mjs`).
+- pnpm, Yarn and Bun projects: quality gates ran project scripts with `npm run`, which fails where `devEngines.packageManager` forbids npm (`EBADDEVENGINES`). Gates and installer hints now use the project's package manager (`scripts/lib/package-manager.mjs`); installation docs show `pnpm dlx`, `yarn dlx` and `bunx`.
+- pnpm, Yarn and Bun forward `--` to the script, so `pnpm run brain -- check` (and the `brain` gate) failed with a usage error. Gates pass arguments in the form the package manager expects, and every AI OS command ignores a leading `--`.
+
 ## [1.0.0] — 2026-11-30
 
 First versioned release: the framework becomes installable into any repository.

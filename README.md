@@ -12,7 +12,7 @@ cd my-project
 npx iamvasiliev143/ai-os init
 ```
 
-npx runs the installer straight from this GitHub repository; nothing is installed globally.
+npx runs the installer straight from this GitHub repository; nothing is installed globally. In pnpm, Yarn or Bun projects use `pnpm dlx github:iamvasiliev143/ai-os init` (or `yarn dlx` / `bunx`) — see [installation](docs/installation.md#pnpm-yarn-and-bun-projects).
 
 ## Use cases
 

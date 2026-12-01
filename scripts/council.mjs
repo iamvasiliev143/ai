@@ -8,8 +8,8 @@
 // Exit code: 0 — tally produced (any outcome); 1 — invalid input.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from './lib/org.mjs';
+import { cliArgs, isMain } from './lib/entry.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const VOTES = new Set(['approve', 'conditional', 'reject', 'abstain']);
@@ -170,6 +170,6 @@ function main(argv) {
   return 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  process.exitCode = main(cliArgs());
 }

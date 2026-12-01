@@ -1,14 +1,15 @@
 // Quality gate runner. The single source of gates is policies/quality-gates.json (explained in policies/quality-gates.md).
-// Command gates run `npm run <command>`; manual gates are listed with the evidence they require; gates with
+// Command gates run `<package manager> run <command>` (scripts/lib/package-manager.mjs); manual gates are listed with the evidence they require; gates with
 // command=null are reported as NOT CONFIGURED (they fail only with --strict).
 // Usage: npm run gates -- [--stage pre-merge|pre-release] [--strict] [--list] [--json]
 // `npm run check` = the pre-merge stage.
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { loadProjectConfig } from './lib/org.mjs';
+import { detectPackageManager, runScriptCommand } from './lib/package-manager.mjs';
+import { cliArgs, isMain } from './lib/entry.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -37,8 +38,9 @@ export function runGates(gates, { strict = false, run = defaultRun } = {}) {
 }
 
 function defaultRun(command) {
-  console.log(`\n▶ npm run ${command}`);
-  const r = spawnSync(`npm run --silent ${command}`, { cwd: root, stdio: 'inherit', shell: true });
+  const pm = detectPackageManager(root);
+  console.log(`\n▶ ${pm} run ${command}`);
+  const r = spawnSync(runScriptCommand(pm, command), { cwd: root, stdio: 'inherit', shell: true });
   return r.status === 0;
 }
 
@@ -68,6 +70,6 @@ function main(argv) {
   return ok ? 0 : 1;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  process.exitCode = main(cliArgs());
 }

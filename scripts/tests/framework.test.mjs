@@ -1,11 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { tally } from '../council.mjs';
 import { search, tokenize } from '../brain.mjs';
 import { runGates, selectGates } from '../gates.mjs';
 import { activeAgentIds, parseFrontmatter } from '../lib/org.mjs';
+import { cliArgs } from '../lib/entry.mjs';
+import { detectPackageManager, runScriptCommand, scriptHint } from '../lib/package-manager.mjs';
 import { agent, config, makeRepo, metrics, skill } from './helpers.mjs';
 
 // ---------- org model ----------
@@ -136,6 +139,44 @@ test('gates: not configured fails only in strict mode; optional failures do not 
   assert.equal(strict.ok, false);
   assert.deepEqual(strict.blocking.map((b) => b.id), ['b']);
   assert.equal(runGates([{ ...gates[0], command: 'bad' }], { run }).ok, false);
+});
+
+// ---------- package manager ----------
+
+test('package manager: packageManager field, then devEngines, then lockfile, then npm', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'aios-pm-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const pkg = (json) => writeFileSync(join(dir, 'package.json'), JSON.stringify(json));
+  assert.equal(detectPackageManager(dir), 'npm');
+  writeFileSync(join(dir, 'yarn.lock'), '');
+  assert.equal(detectPackageManager(dir), 'yarn');
+  pkg({ devEngines: { packageManager: { name: 'bun', onFail: 'error' } } });
+  assert.equal(detectPackageManager(dir), 'bun');
+  pkg({ devEngines: { packageManager: [{ name: 'unknown' }, { name: 'pnpm' }] } });
+  assert.equal(detectPackageManager(dir), 'pnpm');
+  pkg({ packageManager: 'pnpm@12.25.1', devEngines: { packageManager: { name: 'bun' } } });
+  assert.equal(detectPackageManager(dir), 'pnpm');
+  writeFileSync(join(dir, 'package.json'), '{ not json');
+  assert.equal(detectPackageManager(dir), 'yarn');
+});
+
+test('package manager: script commands and hints', () => {
+  assert.equal(runScriptCommand('npm', 'lint'), 'npm run --silent lint');
+  assert.equal(runScriptCommand('pnpm', 'lint'), 'pnpm run --silent lint');
+  assert.equal(runScriptCommand('yarn', 'lint'), 'yarn run lint');
+  assert.equal(runScriptCommand('npm', 'brain -- check'), 'npm run --silent brain -- check');
+  assert.equal(runScriptCommand('pnpm', 'brain -- check'), 'pnpm run --silent brain check');
+  assert.equal(runScriptCommand('yarn', 'gates -- --stage pre-release'), 'yarn run gates --stage pre-release');
+  assert.equal(runScriptCommand('bun', 'brain --'), 'bun run --silent brain');
+  assert.equal(scriptHint('npm', 'org', 'start "x"'), 'npm run org -- start "x"');
+  assert.equal(scriptHint('pnpm', 'org', 'start "x"'), 'pnpm run org start "x"');
+  assert.equal(scriptHint('bun', 'check'), 'bun run check');
+});
+
+test('cli arguments: a leading -- forwarded by pnpm, Yarn or Bun is dropped', () => {
+  assert.deepEqual(cliArgs(['--', 'check']), ['check']);
+  assert.deepEqual(cliArgs(['check', '--', 'x']), ['check', '--', 'x']);
+  assert.deepEqual(cliArgs(['--stage', 'pre-merge']), ['--stage', 'pre-merge']);
 });
 
 // ---------- catalog and scaffolding ----------

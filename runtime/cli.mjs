@@ -18,9 +18,10 @@ import { approve, complete, dispatch, fail, loadRun, nextSteps, runStatus, start
 import { selectReviewers } from './reviewer.mjs';
 import { checkHandoff, parseQualitySuite, scoreAnswer, scoreFiles } from './evaluator.mjs';
 import { readFileSync } from 'node:fs';
+import { cliArgs } from '../scripts/lib/entry.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const argv = process.argv.slice(2);
+const argv = cliArgs();
 const flags = new Set(['--profile', '--budget', '--workflow', '--handoff', '--reason', '--base', '--files', '--card', '--dir']);
 const opt = (k) => {
   const i = argv.indexOf(k);

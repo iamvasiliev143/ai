@@ -10,8 +10,8 @@
 //   npm run brain -- stats
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from './lib/org.mjs';
+import { cliArgs, isMain } from './lib/entry.mjs';
 
 export function brainRoot(root) {
   return join(root, 'project-brain');
@@ -266,6 +266,6 @@ function main(argv) {
   return 1;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  process.exitCode = main(cliArgs());
 }

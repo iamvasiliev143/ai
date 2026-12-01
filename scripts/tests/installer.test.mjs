@@ -2,7 +2,7 @@
 // three-way update behaviour, stack detection and runtime adapters.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -26,6 +26,16 @@ test('yaml: nested maps, lists, inline lists, scalars, comments', () => {
   const y = parseYaml('a:\n  b: 1 # c\n  list:\n    - x\n    - "y # z"\n  inline: [p, q]\nflag: true\nnone: ~\n');
   assert.deepEqual(y, { a: { b: 1, list: ['x', 'y # z'], inline: ['p', 'q'] }, flag: true, none: null });
   assert.throws(() => parseYaml('a:\n  - x\n  b: 1\n'), /map entry inside a list/);
+});
+
+test('the installer runs when started through a link, as pnpm dlx and npx do', (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'aios-link-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const linked = join(base, 'bin');
+  symlinkSync(join(import.meta.dirname, '..', '..', 'bin'), linked, 'junction');
+  const r = spawnSync(process.execPath, [join(linked, 'ai-os.mjs'), '--version'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout.trim(), VERSION);
 });
 
 test('stack detection and project guess', (t) => {
