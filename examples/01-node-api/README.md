@@ -1,6 +1,6 @@
 # Example: Node.js API
 
-A small Express + PostgreSQL REST API maintained by one developer. This page is generated from a real `ai-os init` into a synthetic project of that shape (framework 1.0.0).
+A small Express + PostgreSQL REST API maintained by one developer. This page is generated from a real `vectora-kit init` into a synthetic project of that shape (framework 1.0.0).
 
 ## Before
 
@@ -12,7 +12,7 @@ src/index.js
 ## Install
 
 ```bash
-npx iamvasiliev143/ai-os init --profile solo-dev
+npx vectora-os/kit init --profile solo-dev
 ```
 
 Installer notes:
@@ -26,8 +26,8 @@ Top-level entries added or changed: `.agents`, `.aios`, `.aios.yml`, `.claude`, 
 Generated [`.aios.yml`](aios.yml) (stored here as `aios.yml`):
 
 ```yaml
-# AI Engineering OS — project configuration (docs/installation.md).
-# Detected by ai-os init; edit freely — this file belongs to the project.
+# Vectora Kit — project configuration (docs/installation.md).
+# Detected by vectora-kit init; edit freely — this file belongs to the project.
 version: 1
 project:
   name: orders-api

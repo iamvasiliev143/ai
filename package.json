@@ -1,7 +1,7 @@
 {
-  "name": "ai-os",
+  "name": "vectora-kit",
   "version": "1.0.0",
-  "description": "AI Engineering Operating System for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
+  "description": "Vectora Kit for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
   "private": true,
   "keywords": [
     "ai-agents",
@@ -18,7 +18,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ai-os": "bin/ai-os.mjs"
+    "vectora-kit": "bin/vectora-kit.mjs"
   },
   "engines": {
     "node": ">=22"

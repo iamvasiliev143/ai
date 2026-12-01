@@ -1,6 +1,6 @@
 # Example: NestJS microservice
 
-An existing NestJS billing service with PostgreSQL, Kafka and Docker, owned by a team that already has its own scripts and AGENTS.md. This page is generated from a real `ai-os init` into a synthetic project of that shape (framework 1.0.0).
+An existing NestJS billing service with PostgreSQL, Kafka and Docker, owned by a team that already has its own scripts and AGENTS.md. This page is generated from a real `vectora-kit init` into a synthetic project of that shape (framework 1.0.0).
 
 ## Before
 
@@ -13,13 +13,13 @@ Dockerfile
 ## Install
 
 ```bash
-npx iamvasiliev143/ai-os init 
+npx vectora-os/kit init 
 ```
 
 Installer notes:
 
 - detected: type service, profile core, stack {"backend":["nestjs"],"database":["postgres"],"messaging":["kafka"],"infrastructure":["docker"]}
-- package.json: "check" already exists — AI OS script added as "aios:check"
+- package.json: "check" already exists — Vectora Kit script added as "aios:check"
 
 ## After
 
@@ -28,8 +28,8 @@ Top-level entries added or changed: `.agents`, `.aios`, `.aios.yml`, `.claude`, 
 Generated [`.aios.yml`](aios.yml) (stored here as `aios.yml`):
 
 ```yaml
-# AI Engineering OS — project configuration (docs/installation.md).
-# Detected by ai-os init; edit freely — this file belongs to the project.
+# Vectora Kit — project configuration (docs/installation.md).
+# Detected by vectora-kit init; edit freely — this file belongs to the project.
 version: 1
 project:
   name: billing-service

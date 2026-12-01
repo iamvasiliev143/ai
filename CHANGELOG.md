@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes to AI Engineering OS. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
+All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
 
 ## Unreleased
+
+### Changed
+
+- Renamed to **Vectora Kit** and moved to the [vectora-os](https://github.com/vectora-os) organization: `npx vectora-os/kit init` (old `iamvasiliev143/ai` and `iamvasiliev143/ai-os` URLs redirect), the command is `vectora-kit`, the package is `vectora-kit`. Project files keep their names (`.aios.yml`, `.aios/lock.json`, `aios.manifest.json`, `aios:start` blocks, `*.aios-new`), so existing installs update with no migration; agent files generated under the old name are recognized and replaced by `agents:sync`.
 
 ### Added
 
