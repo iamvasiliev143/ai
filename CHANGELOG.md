@@ -4,6 +4,8 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ## Unreleased
 
+## [1.1.0] — 2026-12-01
+
 ### Changed
 
 - Renamed to **Vectora Kit** and moved to the [vectora-os](https://github.com/vectora-os) organization: `npx vectora-os/kit init` (old `iamvasiliev143/ai` and `iamvasiliev143/ai-os` URLs redirect), the command is `vectora-kit`, the package is `vectora-kit`. Project files keep their names (`.aios.yml`, `.aios/lock.json`, `aios.manifest.json`, `aios:start` blocks, `*.aios-new`), so existing installs update with no migration; agent files generated under the old name are recognized and replaced by `agents:sync`.
@@ -14,6 +16,7 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ### Fixed
 
+- `check:docs` called `npm run`, so it failed with `EBADDEVENGINES` in pnpm, Yarn and Bun projects whose `devEngines` forbid npm. It now runs the three checks with `node` directly.
 - The installer and the `brain`, `council`, `gates` and `new` scripts exited silently, doing nothing, when started through a symlink or a short Windows path — which is how `pnpm dlx` starts a bin. The entry check now compares real paths (`scripts/lib/entry.mjs`).
 - pnpm, Yarn and Bun projects: quality gates ran project scripts with `npm run`, which fails where `devEngines.packageManager` forbids npm (`EBADDEVENGINES`). Gates and installer hints now use the project's package manager (`scripts/lib/package-manager.mjs`); installation docs show `pnpm dlx`, `yarn dlx` and `bunx`.
 - pnpm, Yarn and Bun forward `--` to the script, so `pnpm run brain -- check` (and the `brain` gate) failed with a usage error. Gates pass arguments in the form the package manager expects, and every AI OS command ignores a leading `--`.
