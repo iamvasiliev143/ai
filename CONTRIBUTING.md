@@ -30,7 +30,7 @@ npm run check        # all pre-merge gates, the same as CI
 
 ## Working with AI agents on this repository
 
-This repository runs on itself: the same rules apply to agents contributing here. Agents do not merge, release or publish; reviews run in a separate session; changes to permissions, secrets or invariants need an independent security review ([autonomy levels](policies/autonomy-levels.md), [approval matrix](policies/approval-matrix.md)).
+This repository runs on itself: the same rules apply to agents contributing here. Agents do not merge or publish, and release only on the owner's explicit instruction ([release on instruction](policies/autonomy-levels.md#release-on-instruction)); reviews run in a separate session; changes to permissions, secrets or invariants need an independent security review ([autonomy levels](policies/autonomy-levels.md), [approval matrix](policies/approval-matrix.md)).
 
 ## Reporting security issues
 
