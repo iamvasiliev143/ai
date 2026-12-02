@@ -133,9 +133,10 @@ export function migrateRetiredAgents(file, log = []) {
   const retired = JSON.parse(norm(readFileSync(join(SOURCE, '.agents', 'org.config.json')))).retiredAgents ?? {};
   const successor = (id) => {
     let cur = id;
-    for (let i = 0; retired[cur] && i < 10; i++) cur = retired[cur];
+    for (let i = 0; Object.hasOwn(retired, cur) && typeof retired[cur] === 'string' && i < 10; i++) cur = retired[cur];
     return cur;
   };
+  const eol = String(text).includes('\r\n') ? '\r\n' : '\n'; // keep the project's line endings
   const lines = norm(text).split('\n');
   let inAgents = false;
   let inExtra = false;
@@ -149,9 +150,9 @@ export function migrateRetiredAgents(file, log = []) {
   };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (/^\S/.test(line)) inAgents = /^agents:\s*(#.*)?$/.test(line);
+    if (/^[^\s#]/.test(line)) inAgents = /^agents:\s*(#.*)?$/.test(line); // a comment at column 0 does not end a block
     if (!inAgents) continue;
-    const extra = line.match(/^(\s+extra:\s*)(\[.*\])?(\s*#.*)?$/);
+    const extra = line.match(/^(\s+extra:\s*)(\[[^\]#]*\])?(\s*#.*)?$/);
     if (extra) {
       inExtra = !extra[2];
       if (extra[2]) lines[i] = `${extra[1]}[${extra[2].slice(1, -1).split(',').map((s) => s.trim()).filter(Boolean).map((s) => s.replace(/^(['"]?)([a-z0-9-]+)\1$/, (m, q, id) => `${q}${rename(id)}${q}`)).join(', ')}]${extra[3] ?? ''}`;
@@ -163,7 +164,7 @@ export function migrateRetiredAgents(file, log = []) {
       else if (line.trim() && !/^\s+#/.test(line)) inExtra = false;
     }
   }
-  return changed ? lines.join('\n') : null;
+  return changed ? lines.join(eol) : null;
 }
 
 // ---------- install / update ----------

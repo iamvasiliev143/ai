@@ -203,7 +203,7 @@ export function successorOf(config, id) {
   const retired = config.retiredAgents ?? {};
   const seen = new Set();
   let current = id;
-  while (retired[current] && !seen.has(current)) {
+  while (Object.hasOwn(retired, current) && typeof retired[current] === 'string' && !seen.has(current)) {
     seen.add(current);
     current = retired[current];
   }
