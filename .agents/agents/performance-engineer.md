@@ -1,6 +1,6 @@
 ---
 name: performance-engineer
-description: Performance — before and after measurements on the same load profile, p95/p99 budgets from approved documents, CPU and memory profiling, query optimization, caching, load, stress and soak tests, capacity planning, measurement report. Covers performance review when `performance-reviewer` is inactive. Call it when a change touches a hot path, a regression is suspected or a speed claim needs proof (performance, profiling, load test, latency, p95, memory leak, capacity).
+description: Performance — before and after measurements on the same load profile, p95/p99 budgets from approved documents, CPU and memory profiling, query optimization, caching, load, stress and soak tests, capacity planning, measurement report. Call it when a change touches a hot path, a regression is suspected or a speed claim needs proof (performance, profiling, load test, latency, p95, memory leak, capacity).
 department: engineering
 tier: core
 roles:

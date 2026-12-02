@@ -118,6 +118,19 @@ test('reviewer: path rules pick specialists; fallbacks are merged per session', 
   assert.deepEqual(r[2].covers, ['api-engineer']);
 });
 
+test('reviewer: schema rule matches migrations and schemas, not documents about migration', () => {
+  const pick = (f) => selectReviewers(root, [f], { profile: 'full' }).map((x) => x.agent);
+  for (const f of ['db/migrations/001_init.sql', 'prisma/schema.prisma', 'db/migrate/20261202_add.rb']) assert.ok(pick(f).includes('database-engineer'), f);
+  for (const f of ['workflows/migration.md', 'docs/migration-guide.md']) assert.ok(!pick(f).includes('database-engineer'), f);
+});
+
+test('reviewer: a performance review never falls back to the author of the optimization', () => {
+  const r = selectReviewers(root, ['src/x.ts'], { profile: 'core' });
+  const perf = resolveProfile(root, 'core').assigneeOf('performance-reviewer');
+  assert.equal(perf.assignee, 'code-reviewer');
+  assert.ok(r.some((x) => x.assignee === 'code-reviewer'));
+});
+
 test('evaluator: handoff fields and criteria coverage', () => {
   const ok = '**Result:** done\n**Changed files:** a\n**Evidence of checks:** npm run check\n**Limitations:** none\n**Open questions:** none\n**Next owner:** x';
   assert.equal(checkHandoff(ok).ok, true);

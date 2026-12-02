@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Independent code review in a fresh context, read-only — conformance to the task and acceptance criteria, invariants, ADRs and module boundaries, standards, tests, correctness and failure scenarios, PR hygiene, repository health audits; severity with file:line and a verdict. Covers release validation when `release-validator` is inactive. Call it before merging any PR or diff (code review, PR review, architecture review, repository audit).
+description: Independent code review in a fresh context, read-only — conformance to the task and acceptance criteria, invariants, ADRs and module boundaries, standards, tests, correctness and failure scenarios, PR hygiene, repository health audits; severity with file:line and a verdict. Covers release validation and performance review when `release-validator` or `performance-reviewer` is inactive. Call it before merging any PR or diff (code review, PR review, architecture review, repository audit).
 department: review
 tier: core
 readonly: true
@@ -23,6 +23,7 @@ skills:
   - distributed-systems
   - repository-audit
   - technical-debt-management
+  - performance
   - project-brain
 ---
 

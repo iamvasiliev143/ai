@@ -17,6 +17,7 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ### Fixed
 
+- Independent review routing: the schema rule no longer sends documents such as `workflows/migration.md` to `database-engineer`, and in profiles without `performance-reviewer` the performance review falls back to `code-reviewer` instead of `performance-engineer`, the author of the optimization.
 - The Project Brain and router tokenizer split words at combining marks (`й`, `ё`, accented Latin letters); it now drops the marks, so such words stay whole.
 
 ## [1.1.0] — 2026-12-01
