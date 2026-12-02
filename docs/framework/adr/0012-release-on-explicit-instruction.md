@@ -1,6 +1,6 @@
 # 0012. Release on the owner's explicit instruction
 
-Status: proposed
+Status: accepted
 Date: 2026-12-02
 Deciders: repository owner; council: not convened (the owner's request after release 2.0.0)
 Refines: —

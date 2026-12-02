@@ -15,4 +15,4 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0009](0009-minimal-agent-roster.md) | Minimal agent roster: one agent per zone of responsibility, team assembly by concerns | accepted |
 | [0010](0010-repository-governance.md) | Repository governance of the framework source: branch rules, code owners, Renovate | accepted |
 | [0011](0011-github-mcp-for-the-framework-repository.md) | GitHub MCP for the framework repository, not for projects | accepted |
-| [0012](0012-release-on-explicit-instruction.md) | Release on the owner's explicit instruction | proposed |
+| [0012](0012-release-on-explicit-instruction.md) | Release on the owner's explicit instruction | accepted |
