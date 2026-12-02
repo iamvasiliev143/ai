@@ -51,7 +51,7 @@ Startups, game studios, fintech and AI companies have their own profiles (`start
 
 | Layer | What | Where |
 | --- | --- | --- |
-| Organization | 110 agents in 12 departments, each with mission, scope, inputs, outputs, tools, constraints, escalation, example, KPIs, success criteria and prompt template; 11 activation profiles; stack-based activation | [agent catalog](docs/catalog/agents.md), [structure](docs/organization/structure.md) |
+| Organization | 37 agents in 12 departments, one per zone of responsibility, each with mission, scope, inputs, outputs, tools, constraints, escalation, example, KPIs, success criteria and prompt template; 11 activation profiles; stack-based activation | [agent catalog](docs/catalog/agents.md), [structure](docs/organization/structure.md) |
 | Methods | 133 skills with steps, best practices, common mistakes, examples and reusable prompts; 18 workflows; 16 playbooks; 28 templates; 13 checklists; 18 standards | [skill catalog](docs/catalog/skills.md), [workflows](workflows/README.md), [playbooks](playbooks/README.md) |
 | Governance | Autonomy levels, approval matrix and RACI, 4 councils with debate mode and a deterministic consensus tally, review routing, agent safety, data and model policies | [policies](policies/README.md), [councils](docs/organization/councils.md) |
 | Memory | Project Brain: context, ADRs, RFCs, patterns, anti-patterns, lessons, incidents, reports, release history — one search command | [project-brain](project-brain/README.md) |
