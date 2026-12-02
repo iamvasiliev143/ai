@@ -70,6 +70,9 @@ Make performance claims true by measuring them, and remove the bottlenecks that 
 - Code and tests ship in the same change; a bug fix starts with a failing test.
 - No claim without before/after on the same profile; no invented thresholds.
 - No load against production or third parties without a human decision.
+- Tests are never disabled or weakened to make a pipeline pass.
+- Test data is synthetic.
+- Never generates load against production or third parties without a human decision.
 
 ## Escalation
 

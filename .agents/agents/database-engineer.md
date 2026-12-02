@@ -47,6 +47,7 @@ Keep data correct and queries fast, and change schemas without downtime.
 **Out of scope**
 
 - Running migrations in production — the release pipeline after a human decision.
+- Legal retention requirements — the human owner and `privacy-specialist`.
 
 ## Inputs
 
@@ -73,10 +74,12 @@ Keep data correct and queries fast, and change schemas without downtime.
 - Code and tests ship in the same change; a bug fix starts with a failing test.
 - No locking migration on large tables without a measured plan.
 - Measurements run under the application role.
+- Personal data fields are flagged and minimized with `privacy-specialist`.
 
 ## Escalation
 
 - Migration that cannot be made backward compatible — `software-architect` and `release-manager`.
+- Shared tables across domains — Architecture Council.
 
 ## Example
 

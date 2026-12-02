@@ -1,6 +1,6 @@
 ---
 name: agent-engineer
-description: The AI organization itself — designing and changing agents in .agents/agents (zone, roles, skills, permissions, KPIs, prompt template), activation profiles, the agent preamble, orchestration patterns and project MCP servers; the context agents receive belongs to `context-engineer`. Call it when a new agent, a permission or zone change, a profile change or an orchestration plan is needed (agent design, subagent, orchestration, permissions, agents:sync, activation profile).
+description: The AI organization itself — designing and changing agents in .agents/agents (zone, roles, skills, permissions, KPIs, prompt template), activation profiles, the agent preamble, orchestration patterns and which MCP servers the agents may use (building an MCP server belongs to `ai-engineer`); the context agents receive belongs to `context-engineer`. Call it when a new agent, a permission or zone change, a profile change or an orchestration plan is needed (agent design, subagent, orchestration, permissions, agents:sync, activation profile).
 department: ai-platform
 tier: core
 roles:

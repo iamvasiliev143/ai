@@ -49,6 +49,8 @@ Make the repository understandable to a newcomer without outside help.
 **Out of scope**
 
 - Content decisions — the document owner.
+- Contract changes — `api-engineer`.
+- Architecture decisions — `software-architect`.
 
 ## Inputs
 
@@ -73,6 +75,10 @@ Make the repository understandable to a newcomer without outside help.
 ## Escalation
 
 - Contradicting documents — the owners of both, with links.
+- Spec and behaviour disagree — `api-engineer` as a bug.
+- Code diverging from documented architecture — `code-reviewer`.
+- Ownerless critical docs — `delivery-manager`.
+- A step that cannot be made to work — the feature owner.
 
 ## Example
 

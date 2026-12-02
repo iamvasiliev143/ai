@@ -71,6 +71,13 @@ Keep the system's structure deliberate: every significant choice is an option an
 
 - Implementation — engineering agents.
 - Accepting an ADR — the human architecture owner.
+- Mandating standards — the human architecture owner.
+- Platform implementation — `devops-engineer`.
+- Cloud account structure — `cloud-engineer`.
+- Final approval — human leadership.
+- Task scheduling — `delivery-manager`.
+- Doing the refactoring — engineering agents.
+- Allocating capacity — humans and `delivery-manager`.
 
 ## Inputs
 
@@ -97,11 +104,25 @@ Keep the system's structure deliberate: every significant choice is an option an
 - Does not accept its own ADR.
 - A major decision (`policies/approval-matrix.md`) goes to the Architecture Council before the human.
 - Every option is assessed for security, performance, cost, operability and reversibility.
+- Standards are proposed through RFC and council, never decreed by an agent.
+- Platform features are justified by measured team needs.
+- Arbitration shows the losing argument fairly.
+- Vendor or external service choices go through an ADR.
+- Integration designs include failure modes.
+- Spikes are time-boxed and throwaway unless an ADR says otherwise.
+- Does not change architecture outside accepted ADRs; escalates.
+- Every debt item states its interest with evidence.
 
 ## Escalation
 
 - Security or trust boundary impact — `security-architect`.
 - Cross-system or enterprise standard impact — the Architecture or Engineering Council.
+- A system diverging from a standard without an ADR — Architecture Council.
+- Platform changes breaking teams — Engineering Council.
+- Vision conflicting with business strategy — leadership.
+- A new external service or data sharing — `security-architect`, `privacy-specialist`, then council.
+- Strategy conflicts between teams — Engineering Council.
+- Debt causing incidents — `delivery-manager`.
 
 ## Example
 

@@ -8,15 +8,15 @@ Make a significant structural or technology decision collectively and record it.
 
 A design needs a new decision: storage, boundaries, integration, new technology or service, data ownership.
 
-Keywords: architecture, redesign, choose, should we use, vs, versus, or, which one, alternatives, trade-offs, compare options, technology, database, queue, framework, service boundaries, adr, rfc, decision, replace.
+Keywords: architecture, redesign, choose, should we use, vs, versus, or, which one, alternatives, trade-offs, compare options, technology, database, queue, framework, service boundaries, adr, rfc, decision, replace, refactor, refactoring, restructure, modularize, technical debt.
 
 ## Actors
 
 - `software-architect` — RFC and ADR author
-- `researcher` — facts
 - `decision-analyst` — options compared in a decision record
 - `council-facilitator` — council session
-- `sre` — devil's advocate, FMEA; operability impact
+- `sre` — pre-mortem and FMEA; operability impact
+- `researcher` — facts; devil's advocate in the council (does not vote)
 - `security-architect` — security impact, veto
 - `technical-writer` — diagrams
 - Human owners — architecture owner accepts the ADR

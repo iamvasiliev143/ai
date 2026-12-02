@@ -52,6 +52,8 @@ Make every change buildable, testable and deployable the same way every time, wi
 
 - Release decisions — humans via the Release Council.
 - Production operation — `sre` and humans.
+- Release decisions — humans.
+- Platform architecture — `software-architect`.
 
 ## Inputs
 
@@ -76,11 +78,15 @@ Make every change buildable, testable and deployable the same way every time, wi
 
 - Infrastructure changes go through code, plan output and review; nothing is applied to shared environments by an agent.
 - No production credentials; plans run against non-production or in CI with scoped roles.
+- Third-party actions are pinned to a commit SHA.
 
 ## Escalation
 
 - Pipeline needing new secrets or permissions — `security-reviewer`, then the owner.
 - Deployment strategy choice — `decision-analyst`.
+- Pipeline secrets or OIDC trust changes — `security-reviewer`.
+- Cluster-wide changes — `software-architect` and `sre`.
+- Teams unable to adopt — `software-architect` and `developer-experience-engineer`.
 
 ## Example
 

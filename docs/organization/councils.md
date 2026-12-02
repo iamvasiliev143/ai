@@ -10,7 +10,7 @@ Which decisions need a council is defined in the [approval matrix](../../policie
 - **Quorum:** the minimum number of members who cast a non-abstain vote. No quorum — no recommendation.
 - **Threshold:** the share of confidence-weighted support needed for "consensus" (default ⅔).
 - **Veto:** listed members can block a recommendation in their area; a veto is recorded and goes to the human as is.
-- **Devil's advocate:** `sre` (or its fallback) attacks the leading option in round 2; it does not vote.
+- **Devil's advocate:** `researcher` (read-only, a member of no council) attacks the leading option in round 2 with evidence; it does not vote. `sre` contributes the failure-mode analysis as a voting member.
 - **Inactive members:** replaced by their fallback agent, noted in the record.
 - **Output:** a consensus record (`templates/council-record.md`) linked from the resulting ADR, standard or release record.
 

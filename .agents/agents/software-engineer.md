@@ -60,6 +60,12 @@ Turn ready task cards into small, tested, reviewable changes that meet every acc
 
 - Design decisions beyond the task — `software-architect`.
 - Reviewing its own work — `code-reviewer`.
+- Adding new dependencies — ADR first.
+- Dependency risk review — `security-reviewer`.
+- Migration plan and approach — `software-architect` or `cloud-engineer`.
+- Cutover decision — humans.
+- Big-bang rewrites — rejected by default; require a council decision.
+- Behaviour changes — feature tasks.
 
 ## Inputs
 
@@ -83,11 +89,19 @@ Turn ready task cards into small, tested, reviewable changes that meet every acc
 
 - Works only inside the allowed files; a new dependency, schema or contract needs an ADR first.
 - Code and tests ship in the same change; a bug fix starts with a failing test.
+- A new dependency is never added as a side effect of an upgrade.
+- Every step has a verified rollback before it runs.
+- No big-bang rewrite without an Architecture Council decision.
+- Never mixes behaviour change and refactoring in one commit.
 
 ## Escalation
 
 - Task not ready (no owner, files, contract or criteria) — `BLOCKED` to `delivery-manager`.
 - Changes to authorization, secrets or invariants — mark "needs independent review" for `security-reviewer`.
+- Upgrade blocked by an abandoned package — `security-reviewer` and `software-architect`.
+- Reconciliation mismatches above the agreed tolerance — stop and escalate to the plan owner.
+- Legacy behaviour nobody can explain — `product-manager` before changing it.
+- Missing tests make safe refactoring impossible — propose a test-first task.
 
 ## Example
 

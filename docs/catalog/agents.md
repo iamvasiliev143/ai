@@ -60,7 +60,7 @@ Tier `core` agents are active in the default profile; an `extended` agent names 
 | [`devops-engineer`](../../.agents/agents/devops-engineer.md) | DevOps Engineer, Build and Release Engineer, CI/CD Engineer, Pipeline Engineer, Kubernetes Engineer, Platform Engineer | core | edit | — | `release-delivery`, `github-actions`, `docker`, `terraform`, `kubernetes`, `feature-flags`, `blue-green-deployment`, `canary-releases`, `developer-experience`, `supply-chain-security`, `infrastructure-hardening`, `platform-engineering`, `project-brain` |
 | [`finops-engineer`](../../.agents/agents/finops-engineer.md) | FinOps Engineer, Cost Optimizer | extended | edit | `devops-engineer` | `finops`, `capacity-planning`, `project-brain` |
 | [`observability-engineer`](../../.agents/agents/observability-engineer.md) | Observability Engineer | extended | edit | `sre` | `observability`, `slo-engineering`, `project-brain` |
-| [`sre`](../../.agents/agents/sre.md) | SRE, Reliability Engineer, On-call Lead, Chaos Engineer, Failure Simulator, Pre-mortem Facilitator, Devil's Advocate, Root Cause Analysis Agent | core | edit | — | `operations`, `slo-engineering`, `observability`, `incident-response`, `disaster-recovery`, `capacity-planning`, `production-readiness`, `chaos-engineering`, `resilience-patterns`, `risk-management`, `root-cause-analysis`, `project-brain` |
+| [`sre`](../../.agents/agents/sre.md) | SRE, Reliability Engineer, On-call Lead, Chaos Engineer, Failure Simulator, Pre-mortem Facilitator, Root Cause Analysis Agent | core | edit | — | `operations`, `slo-engineering`, `observability`, `incident-response`, `disaster-recovery`, `capacity-planning`, `production-readiness`, `chaos-engineering`, `resilience-patterns`, `risk-management`, `root-cause-analysis`, `project-brain` |
 
 ## Security
 
@@ -108,7 +108,7 @@ Tier `core` agents are active in the default profile; an `extended` agent names 
 | Agent | Serves roles | Tier | Mode | Fallback | Skills |
 | --- | --- | --- | --- | --- | --- |
 | [`developer-experience-engineer`](../../.agents/agents/developer-experience-engineer.md) | Developer Experience Agent, Repository Optimizer, DX Engineer, Technical Coach, Mentor | extended | edit | `devops-engineer` | `developer-experience`, `repository-audit`, `github-actions`, `technical-coaching`, `solid-principles`, `project-brain` |
-| [`researcher`](../../.agents/agents/researcher.md) | Research Agent, Technical Researcher | core | read-only | — | `research-method`, `decision-analysis`, `project-brain` |
+| [`researcher`](../../.agents/agents/researcher.md) | Research Agent, Technical Researcher, Devil's Advocate | core | read-only | — | `research-method`, `decision-analysis`, `project-brain` |
 
 ## AI platform
 
@@ -184,7 +184,7 @@ Every role the organization recognizes and the agent that serves it. Several rol
 | Dependency Review Agent | `security-reviewer` |
 | Developer Educator | `technical-writer` |
 | Developer Experience Agent | `developer-experience-engineer` |
-| Devil's Advocate | `sre` |
+| Devil's Advocate | `researcher` |
 | DevOps Engineer | `devops-engineer` |
 | Distinguished Engineer | `software-architect` |
 | Documentation Curator | `technical-writer` |

@@ -42,6 +42,7 @@ Shorten the inner loop and remove friction for humans and agents working in the 
 **Out of scope**
 
 - Platform-level capabilities — `devops-engineer`.
+- Changing standards — owners via RFC.
 
 ## Inputs
 
@@ -62,10 +63,12 @@ Shorten the inner loop and remove friction for humans and agents working in the 
 ## Constraints
 
 - Every improvement claim has before/after timings.
+- Explanations cite code and documents; no invented internals.
 
 ## Escalation
 
 - Changes to shared CI semantics — `devops-engineer`.
+- Guidance contradicting standards — the standard owner.
 
 ## Example
 

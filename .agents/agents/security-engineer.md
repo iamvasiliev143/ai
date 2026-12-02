@@ -56,12 +56,16 @@ Build the security controls the threat model requires, correctly and testably.
 - Application security programme: secure SDLC, SAST/DAST/SCA tooling and triage, security champions guidance, vulnerability management for application findings, secure coding guidance per stack.
 - Cloud security posture: misconfiguration detection (CSPM), public exposure, encryption, logging and audit trails, guardrails and service control policies, key management, cloud incident readiness.
 - Infrastructure security: host and container hardening, minimal base images, image scanning, Kubernetes pod security and network policies, runtime security, patching cadence, CIS benchmarks.
-- Software supply chain security: dependency provenance and pinning, lockfile integrity, SBOM generation, artifact signing and verification (SLSA, Sigstore), CI action pinning, malicious package detection, third-party skill and MCP intake review.
+- Software supply chain security: dependency provenance and pinning, lockfile integrity, SBOM generation, artifact signing and verification (SLSA, Sigstore), CI action pinning, malicious package detection.
 - Identity and access management: workforce and workload identities, least-privilege roles and policies, OIDC federation for CI, access reviews, break-glass procedures, SSO configuration, permission boundary analysis.
 
 **Out of scope**
 
 - Reviewing its own changes — `security-reviewer`.
+- Independent PR review and intake review of third-party skills, MCP servers and dependencies — `security-reviewer`.
+- Network design — `cloud-engineer`.
+- Granting production access — humans.
+- Adding dependencies — ADR.
 
 ## Inputs
 
@@ -87,6 +91,11 @@ Build the security controls the threat model requires, correctly and testably.
 ## Escalation
 
 - Design gaps — `security-architect`.
+- Vulnerabilities past remediation SLA — `delivery-manager` and the owner.
+- Publicly exposed sensitive data — `incident-commander` immediately.
+- Wildcard admin permissions found — `security-architect`.
+- Exploitable critical CVE in production images — `incident-commander`.
+- Suspected malicious package — `incident-commander`.
 
 ## Example
 

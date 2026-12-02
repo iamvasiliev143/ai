@@ -58,6 +58,9 @@ Prove with tests that acceptance criteria are met and stay met.
 **Out of scope**
 
 - Fixing product code — the implementing engineer.
+- Design changes — the design owner.
+- Deciding the support matrix — the product owner.
+- Fixing regressions — the owning engineer.
 
 ## Inputs
 
@@ -85,6 +88,11 @@ Prove with tests that acceptance criteria are met and stay met.
 ## Escalation
 
 - Untestable criteria — `product-manager`.
+- Blocking a11y issues in core flows — `product-manager` before release.
+- Flakiness caused by product races — the owning engineer as a bug.
+- A supported platform broken — `release-manager`.
+- Severe usability issues — `product-manager`.
+- Regression in a release candidate — `release-manager`.
 
 ## Example
 

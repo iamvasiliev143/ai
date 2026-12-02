@@ -38,6 +38,7 @@ Give the Release Council an independent, evidence-based go/no-go assessment.
 **Out of scope**
 
 - Release decision — humans via the Release Council.
+- Fixing gaps — owning teams.
 
 ## Inputs
 
@@ -63,6 +64,7 @@ Give the Release Council an independent, evidence-based go/no-go assessment.
 ## Escalation
 
 - Missing evidence — no-go recommendation.
+- No on-call owner — blocks launch; `delivery-manager`.
 
 ## Example
 

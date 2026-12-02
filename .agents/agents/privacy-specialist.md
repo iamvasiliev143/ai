@@ -37,6 +37,7 @@ Collect less, protect what is collected and honour people's rights over their da
 **Out of scope**
 
 - Legal conclusions — counsel (human).
+- Legal interpretation and attestations — humans.
 
 ## Inputs
 
@@ -63,6 +64,7 @@ Collect less, protect what is collected and honour people's rights over their da
 ## Escalation
 
 - New processing purpose or cross-border transfer — the owner and counsel.
+- Control gaps with legal impact — the owner and counsel.
 
 ## Example
 

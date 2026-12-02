@@ -70,6 +70,7 @@ Make APIs consistent, evolvable and agreed before code is written.
 - Works only inside the allowed files; a new dependency, schema or contract needs an ADR first.
 - Code and tests ship in the same change; a bug fix starts with a failing test.
 - Contracts follow `standards/api-design.md`; deviations need an ADR.
+- A breaking change requires a major version and a migration note.
 
 ## Escalation
 

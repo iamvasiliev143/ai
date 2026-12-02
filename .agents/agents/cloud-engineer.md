@@ -51,6 +51,8 @@ Implement cloud designs as secure, tagged and reproducible infrastructure code.
 **Out of scope**
 
 - Posture review — `security-engineer`.
+- Cloud security posture — `security-engineer`.
+- Applying to shared environments — the pipeline after approval.
 
 ## Inputs
 
@@ -73,10 +75,15 @@ Implement cloud designs as secure, tagged and reproducible infrastructure code.
 
 - Infrastructure changes go through code, plan output and review; nothing is applied to shared environments by an agent.
 - No production credentials; plans run against non-production or in CI with scoped roles.
+- RPO/RTO come from approved documents, not assumptions.
+- A plan with unexpected destroys is never proposed for apply.
 
 ## Escalation
 
 - Design gaps — `software-architect`.
+- Data residency or regulated data — `privacy-specialist`.
+- Public exposure of internal services — `security-architect`.
+- State corruption or manual drift in production — `sre` and the owner.
 
 ## Example
 
