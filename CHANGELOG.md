@@ -4,6 +4,10 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ## Unreleased
 
+### Fixed
+
+- The Project Brain and router tokenizer split words at combining marks (`й`, `ё`, accented Latin letters); it now drops the marks, so such words stay whole.
+
 ## [1.1.0] — 2026-12-01
 
 ### Changed

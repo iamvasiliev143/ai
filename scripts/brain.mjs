@@ -108,6 +108,7 @@ export function tokenize(text) {
   return String(text)
     .toLowerCase()
     .normalize('NFKD')
+    .replace(/\p{M}/gu, '') // drop combining marks instead of splitting on them: й → и, é → e
     .split(/[^\p{L}\p{N}]+/u)
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
