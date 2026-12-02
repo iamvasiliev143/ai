@@ -12,9 +12,9 @@ Keywords: mcp, model context protocol, mcp server, tool server, connect tool.
 
 ## Actors
 
-- `mcp-engineer` — builds or assesses the server
+- `ai-engineer` — builds or assesses the server
 - `security-architect` — trust boundary
-- `supply-chain-security-engineer` — provenance of third-party servers
+- `security-engineer` — provenance of third-party servers
 - `security-reviewer` — review
 - `agent-engineer` — wires it into agents
 - Human owners — Security Council approval, ADR acceptance
@@ -47,11 +47,11 @@ flowchart LR
 
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
-| 1 | `mcp-engineer` | Tool design or server assessment | tool list, permissions | — |
+| 1 | `ai-engineer` | Tool design or server assessment | tool list, permissions | — |
 | 2 (A) | `security-architect` | Trust boundary review | threats and mitigations | — |
-| 3 (A) | `supply-chain-security-engineer` | Provenance (third-party) | assessment | — |
+| 3 (A) | `security-engineer` | Provenance (third-party) | assessment | — |
 | 4 | `council-facilitator` | Security Council | council record | Human approves ADR |
-| 5 | `mcp-engineer` | Build/configure with tests | PR | pre-merge gates: `npm run check` (policies/quality-gates.md) |
+| 5 | `ai-engineer` | Build/configure with tests | PR | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 | 6 | `security-reviewer` | Security review | PASS/FAIL | Human merge decision — merging to `main` is never done by an agent |
 | 7 | `agent-engineer` | Grant to agents | agent and config changes | — |
 

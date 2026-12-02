@@ -3,7 +3,7 @@ type: context
 title: Architecture overview
 status: active
 date: 2026-11-30
-owner: knowledge-curator
+owner: context-engineer
 tags: [architecture, c4, components]
 review_by: 2027-05-30
 ---

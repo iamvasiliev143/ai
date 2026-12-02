@@ -4,7 +4,7 @@ Debate mode with two agents and a facilitator, when a full council is not requir
 
 ```text
 Proposition: {{statement}}
-Side A ({{agent}}): argue for. Side B ({{agent}} or failure-simulator): argue against.
+Side A ({{agent}}): argue for. Side B ({{agent}} or sre): argue against.
 Round 1: each side states its case independently with evidence.
 Round 2: each side rebuts the other's strongest point.
 Round 3: each side states what would change its mind and its final confidence.

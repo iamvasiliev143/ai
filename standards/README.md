@@ -7,9 +7,9 @@ Normative rules for code, documents and operations. Standards are short; methods
 | [Naming](naming.md) | Files, code identifiers, agents, skills, branches | review, `agents:check` |
 | [Folder structure](folder-structure.md) | Repository and module layout | `check:framework`, review |
 | [Commits](commits.md) | Conventional Commits | review, semantic release |
-| [Pull requests](pull-requests.md) | PR size, description, handoff report | `pr-reviewer` |
+| [Pull requests](pull-requests.md) | PR size, description, handoff report | `code-reviewer` |
 | [Code review](code-review.md) | Review process and severity | `code-reviewer` |
-| [Architecture](architecture.md) | Principles, dependency direction, decisions | `architecture-reviewer` |
+| [Architecture](architecture.md) | Principles, dependency direction, decisions | `code-reviewer` |
 | [Testing](testing.md) | Test levels, determinism, data | gates, `qa-engineer` |
 | [Documentation](documentation.md) | Single source, structure, links | `check:docs` |
 | [Logging](logging.md) | Structured logs, levels, PII | review |
@@ -18,7 +18,7 @@ Normative rules for code, documents and operations. Standards are short; methods
 | [Observability](observability.md) | Signals as a whole, correlation | production readiness |
 | [Security](security.md) | Secure development baseline | security review |
 | [Performance](performance.md) | Budgets and measurement | performance review |
-| [Accessibility](accessibility.md) | WCAG 2.2 AA | `accessibility-tester` |
+| [Accessibility](accessibility.md) | WCAG 2.2 AA | `qa-engineer` |
 | [API design](api-design.md) | REST/GraphQL/gRPC conventions | `api-engineer` |
 | [Versioning](versioning.md) | SemVer, API versions, deprecation | release review |
 | [Semantic release](semantic-release.md) | Automated versions and changelogs | release workflow |

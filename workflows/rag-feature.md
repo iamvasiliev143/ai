@@ -13,8 +13,8 @@ Keywords: rag, retrieval, search over documents, knowledge base, embeddings, vec
 ## Actors
 
 - `product-manager` — PRD and question set
-- `search-engine-decision` — store/search options
-- `rag-engineer` — pipeline and evals
+- `decision-analyst` — store/search options
+- `ai-engineer` — pipeline and evals
 - `security-architect` — document permissions and injection
 - `ai-evaluator` — eval review
 - `code-reviewer` — review
@@ -49,10 +49,10 @@ flowchart LR
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
 | 1 | `product-manager` | PRD and question set | labelled questions | — |
-| 2 (A) | `search-engine-decision` | Retrieval store options | decision record | — |
+| 2 (A) | `decision-analyst` | Retrieval store options | decision record | — |
 | 3 (A) | `security-architect` | Permission and injection model | requirements | — |
-| 4 | `rag-engineer` | Ingestion and retrieval | PR + retrieval metrics | pre-merge gates: `npm run check` (policies/quality-gates.md) |
-| 5 | `rag-engineer` | Answer generation with citations | PR + faithfulness metrics | — |
+| 4 | `ai-engineer` | Ingestion and retrieval | PR + retrieval metrics | pre-merge gates: `npm run check` (policies/quality-gates.md) |
+| 5 | `ai-engineer` | Answer generation with citations | PR + faithfulness metrics | — |
 | 6 | `ai-evaluator` | Eval review | eval report | Meets threshold |
 | 7 | `code-reviewer` + `security-reviewer` | Reviews | reports | Human merge decision — merging to `main` is never done by an agent |
 

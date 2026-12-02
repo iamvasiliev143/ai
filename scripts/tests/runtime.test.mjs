@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { route } from '../../runtime/router.mjs';
+import { resolveProfile, route } from '../../runtime/router.mjs';
 import { parseSequence, plan } from '../../runtime/task-planner.mjs';
 import { loadContext, selectSkills } from '../../runtime/memory-loader.mjs';
 import { approve, complete, dispatch, fail, MAX_ATTEMPTS, nextSteps, startRun, loadRun } from '../../runtime/executor.mjs';
@@ -31,18 +31,25 @@ for (const [request, workflow, lead] of ROUTES) {
   });
 }
 
+test('router: a merged agent named by a project workflow resolves to its successor', () => {
+  const org = resolveProfile(root, 'full');
+  assert.deepEqual(org.assigneeOf('tech-lead'), { agent: 'tech-lead', assignee: 'software-architect', via: 'active', retiredInto: 'software-architect' });
+  assert.equal(resolveProfile(root, 'core').assigneeOf('rag-engineer').assignee, 'software-engineer');
+  assert.equal(org.assigneeOf('no-such-agent'), null);
+});
+
 test('router: inactive specialists resolve to their core fallback', () => {
-  const r = route(root, 'upgrade react to the next major version', { profile: 'core' });
-  assert.equal(r.lead.agent, 'dependency-engineer');
+  const r = route(root, 'build an MCP server for our API', { profile: 'core' });
+  assert.equal(r.lead.agent, 'ai-engineer');
   assert.equal(r.lead.assignee, 'software-engineer');
   assert.equal(r.lead.via, 'fallback');
-  assert.equal(route(root, 'upgrade react to the next major version', { profile: 'full' }).lead.assignee, 'dependency-engineer');
+  assert.equal(route(root, 'build an MCP server for our API', { profile: 'full' }).lead.assignee, 'ai-engineer');
 });
 
 test('planner: parses parallel groups into stages and marks human gates', () => {
   const p = plan(root, 'bug-fix', 'x', { profile: 'core' });
   assert.deepEqual(p.steps.map((s) => s.stage), [1, 2, 2, 3, 4, 5, 6]);
-  assert.equal(p.steps[1].assignees[0].assignee, 'qa-engineer'); // regression-specialist → fallback
+  assert.equal(p.steps[1].assignees[0].assignee, 'qa-engineer'); // regression scope
   assert.ok(p.steps.find((s) => s.n === 6).needsHuman);
   assert.deepEqual(p.unresolved, []);
   assert.throws(() => plan(root, 'nope', 'x'), /not found/);
@@ -68,10 +75,11 @@ test('memory loader: preamble order, process skills first, budget respected', ()
 });
 
 test('reviewer: path rules pick specialists; fallbacks are merged per session', () => {
-  const r = selectReviewers(root, ['src/auth/session.ts', 'package.json', 'README.md'], { profile: 'core' });
+  const r = selectReviewers(root, ['src/auth/session.ts', 'package.json', 'api/openapi.yaml', 'README.md'], { profile: 'core' });
   const names = r.map((x) => x.assignee);
-  assert.deepEqual(names, ['code-reviewer', 'security-reviewer']);
-  assert.deepEqual(r[1].covers, ['dependency-reviewer']);
+  assert.deepEqual(names, ['code-reviewer', 'security-reviewer', 'software-engineer']);
+  assert.deepEqual(r[1].reasons.length, 2); // auth path and dependencies merge into one session
+  assert.deepEqual(r[2].covers, ['api-engineer']);
 });
 
 test('evaluator: handoff fields and criteria coverage', () => {

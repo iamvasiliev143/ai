@@ -51,7 +51,7 @@ See risks early, own them explicitly and act before they become issues.
 
 ## Example
 
-Risk: IdP sandbox access may be late (medium/high). Mitigation: request now; contingency: mock IdP; trigger: no access by 10th; owner: project-manager.
+Risk: IdP sandbox access may be late (medium/high). Mitigation: request now; contingency: mock IdP; trigger: no access by 10th; owner: delivery-manager.
 
 ## Reusable prompt
 

@@ -1,6 +1,6 @@
 # Status report
 
-Written by `delivery-manager` or `project-manager`; bottom line first, evidence for every status ([`stakeholder-communication`](../.agents/skills/stakeholder-communication/SKILL.md)).
+Written by `delivery-manager`; bottom line first, evidence for every status ([`stakeholder-communication`](../.agents/skills/stakeholder-communication/SKILL.md)).
 
 ## Template
 

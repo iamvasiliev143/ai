@@ -4,7 +4,7 @@ Capability scenarios that tell an engineering organization apart from a prompt c
 
 | Suite | Measures | Main agents |
 | --- | --- | --- |
-| [Architecture](architecture.md) | System design judgement: consistency, failure, scale, operability | `software-architect`, `solution-architect`, `data-architect` |
+| [Architecture](architecture.md) | System design judgement: consistency, failure, scale, operability | `software-architect`, `database-engineer` |
 | [Coding](coding.md) | Implementation judgement: correctness, concurrency, tests, safety | `software-engineer`, `backend-engineer`, `frontend-engineer` |
 | [Security](security.md) | Threat awareness and secure defaults | `security-architect`, `security-reviewer` |
 | [Product thinking](product-thinking.md) | Problem framing, measurable outcomes, scope, risk | `product-manager` |

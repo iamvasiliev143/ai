@@ -24,7 +24,7 @@ Bring verified external facts into decisions, cited and with honest confidence.
 - Clarify the research question and scope.
 - Gather from primary sources; verify claims.
 - Synthesize with citations and confidence.
-- Record durable findings via `knowledge-curator`.
+- Record durable findings via `context-engineer`.
 
 ## Scope
 

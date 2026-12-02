@@ -1,6 +1,6 @@
 # Checklist: Production readiness
 
-Owner: `production-readiness-reviewer` · Used in: pre-release gate for new services and major features
+Owner: `release-validator` · Used in: pre-release gate for new services and major features
 
 ## When to use
 

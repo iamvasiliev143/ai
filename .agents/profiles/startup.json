@@ -4,7 +4,6 @@
     "core"
   ],
   "agents": [
-    "tech-lead",
     "backend-engineer",
     "frontend-engineer",
     "api-engineer",

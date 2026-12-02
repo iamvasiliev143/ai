@@ -13,7 +13,7 @@ Structure NestJS applications with clear modules, validated input and testable p
 
 **Use when:** building or reviewing NestJS code.
 
-**Not for:** framework choice (`backend-decision`).
+**Not for:** framework choice (`decision-analyst`).
 
 ## Inputs
 

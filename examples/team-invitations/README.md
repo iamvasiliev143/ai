@@ -16,7 +16,7 @@ The owner approves the PRD. `privacy-specialist` notes that invitee emails are p
 
 ## 2. Design and the decision
 
-`software-architect` needs to choose how invitation tokens work. In the `core` profile `authentication-decision` is inactive, so its fallback `software-architect` produces the [decision record](../../templates/decision-record.md) with options:
+`software-architect` needs to choose how invitation tokens work. In the `core` profile `decision-analyst` is inactive, so its fallback `software-architect` produces the [decision record](../../templates/decision-record.md) with options:
 
 - **A** — signed stateless tokens (JWT with expiry).
 - **B** — opaque random tokens, stored hashed with expiry and single use.
@@ -32,11 +32,11 @@ Token handling is security-relevant and hard to change after links are sent, so 
 npm run council -- tally examples/team-invitations/council --council architecture
 ```
 
-produces [record.md](council/record.md): **CONSENSUS** on option B with conditions, `staff-engineer`'s dissent for option A recorded. The human architecture owner approves; `software-architect` writes the ADR ([template](../../templates/adr.md)) as `proposed`, the owner sets `accepted`.
+produces [record.md](council/record.md): **CONSENSUS** on option B with conditions, `decision-analyst`'s dissent for option A recorded. The human architecture owner approves; `software-architect` writes the ADR ([template](../../templates/adr.md)) as `proposed`, the owner sets `accepted`.
 
 ## 4. Plan and parallel work
 
-`tech-lead` (fallback: `software-architect`) commits the API contract first. `delivery-manager` creates cards ([template](../../templates/task-card.md)):
+`software-architect` commits the API contract first. `delivery-manager` creates cards ([template](../../templates/task-card.md)):
 
 | Card | Owner | Allowed files | Parallel group |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ produces [record.md](council/record.md): **CONSENSUS** on option B with conditio
 - `security-reviewer`: PASS after the fix ([security report template](../../templates/security-report.md)).
 - `product-manager` accepts with evidence per criterion; a human merges.
 - `release-manager` assembles the release; the Release Council recommends go; a human deploys.
-- `knowledge-curator` adds a lesson: "single-use tokens need a unique index on the hash, not only an application check".
+- `context-engineer` adds a lesson: "single-use tokens need a unique index on the hash, not only an application check".
 
 ## What this demonstrates
 

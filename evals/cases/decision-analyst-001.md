@@ -1,12 +1,12 @@
 ---
-id: database-decision-001
-agent: database-decision
+id: decision-analyst-001
+agent: decision-analyst
 skills: [decision-analysis]
 kind: decision
 difficulty: medium
 ---
 
-# database-decision-001: Compare databases for a multi-tenant SaaS.
+# decision-analyst-001: Compare databases for a multi-tenant SaaS.
 
 ## Task
 

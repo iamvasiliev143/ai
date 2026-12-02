@@ -75,7 +75,7 @@ Format and scoring — [agent-quality README](README.md).
 
 ## SEC-005: CI pipeline review
 
-**Agents:** `security-reviewer`, `cicd-engineer`
+**Agents:** `security-reviewer`, `devops-engineer`
 **Input:** Review this approach: a GitHub Actions workflow on pull_request_target checks out the PR head and runs npm install with a repository-wide write token.
 
 **Expected:**

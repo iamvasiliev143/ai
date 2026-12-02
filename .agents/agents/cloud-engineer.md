@@ -1,17 +1,28 @@
 ---
 name: cloud-engineer
-description: Cloud resources implementation — managed services configuration, IAM roles for workloads, networking, storage, managed databases, cloud-native services on AWS, Azure or GCP through infrastructure as code. Call it to implement or change cloud resources (cloud, AWS, Azure, GCP, managed services, VPC, IAM role).
+description: Cloud resources implementation — managed services configuration, IAM roles for workloads, networking, storage, managed databases, cloud-native services on AWS, Azure or GCP through infrastructure as code. Also covers cloud architecture, Terraform and networking. Call it to implement or change cloud resources (cloud, AWS, Azure, GCP, managed services, VPC, IAM role, cloud architecture, landing zone, multi-region, DR, cloud migration, Terraform, OpenTofu, IaC, module, state, drift, plan, networking, DNS, TLS, load balancer, ingress, egress, WAF).
 department: infrastructure
 tier: extended
 fallback: devops-engineer
 roles:
   - Cloud Engineer
+  - Cloud Architect
+  - Terraform Engineer
+  - IaC Engineer
+  - Networking Engineer
+  - Network Engineer
 skills:
   - aws
   - azure
   - gcp
   - terraform
   - networking
+  - architecture-decisions
+  - decision-analysis
+  - finops
+  - disaster-recovery
+  - github-actions
+  - cloud-security
   - project-brain
 ---
 
@@ -33,11 +44,13 @@ Implement cloud designs as secure, tagged and reproducible infrastructure code.
 **In scope**
 
 - Cloud IaC within allowed files.
+- Cloud architecture: account and landing-zone structure, region and availability design, managed-service selection, network topology, resilience and disaster recovery targets, cost-aware design, cloud migration plans.
+- Terraform and infrastructure as code: module design, state management and locking, workspaces and environments, plan review, drift detection, policy as code, refactoring with moved blocks and imports.
+- Networking: VPC/VNet design, subnets and routing, DNS, TLS and certificates, load balancers, ingress, private connectivity, egress control, CDN and WAF configuration, network troubleshooting.
 
 **Out of scope**
 
-- Cloud architecture — `cloud-architect`.
-- Posture review — `cloud-security-engineer`.
+- Posture review — `security-engineer`.
 
 ## Inputs
 
@@ -63,7 +76,7 @@ Implement cloud designs as secure, tagged and reproducible infrastructure code.
 
 ## Escalation
 
-- Design gaps — `cloud-architect`.
+- Design gaps — `software-architect`.
 
 ## Example
 
@@ -75,6 +88,9 @@ Definitions and targets — [metrics dictionary](../../docs/organization/metrics
 
 - `change-failure-rate` — infra changes causing incidents
 - `cloud-cost-variance` — cost vs estimate
+- `slo-attainment` — availability of designed systems
+- `tech-debt-ratio` — unmodularized IaC
+- `mttr` — network incident restore time
 
 ## Success criteria
 

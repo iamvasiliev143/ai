@@ -1,6 +1,6 @@
 # Capture knowledge
 
-At handoff, for the agent or `knowledge-curator`.
+At handoff, for the agent or `context-engineer`.
 
 ```text
 From this handoff report: {{link}}.

@@ -1,6 +1,6 @@
 # Checklist: RAG review
 
-Owner: `rag-engineer` · Used in: rag-feature workflow
+Owner: `ai-engineer` · Used in: rag-feature workflow
 
 ## When to use
 

@@ -3,7 +3,7 @@ type: context
 title: Technical debt register
 status: active
 date: 2026-11-30
-owner: knowledge-curator
+owner: context-engineer
 tags: [technical debt, hotspots, maintainability]
 review_by: 2027-05-30
 ---
@@ -12,7 +12,7 @@ review_by: 2027-05-30
 
 ## Summary
 
-Known technical debt with its interest (cost of keeping it) and the plan to pay it down. Owner: `technical-debt-manager`.
+Known technical debt with its interest (cost of keeping it) and the plan to pay it down. Owner: `software-architect`.
 
 ## Details
 

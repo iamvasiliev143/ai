@@ -3,7 +3,7 @@ type: context
 title: Business context
 status: active
 date: 2026-11-30
-owner: knowledge-curator
+owner: context-engineer
 tags: [business, product, users]
 review_by: 2027-05-30
 ---

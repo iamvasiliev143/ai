@@ -23,7 +23,7 @@ Make every agent decide with the organization's memory and leave that memory ric
 ## Outputs
 
 - Relevant entries and canonical documents with paths.
-- New or updated brain entries (via `knowledge-curator`).
+- New or updated brain entries (via `context-engineer`).
 
 ## Read first
 
@@ -66,6 +66,6 @@ Apply the Project Brain skill (.agents/skills/project-brain/SKILL.md).
 Context: {{task card or question; links to PRD, ADRs, code paths}}
 Constraints: {{approved thresholds, deadlines, allowed files}}
 Query Project Brain for the topic, list the binding decisions and lessons with paths, flag conflicts, and after the work propose the entries to add.
-Return: Relevant entries and canonical documents with paths.; New or updated brain entries (via knowledge-curator)..
+Return: Relevant entries and canonical documents with paths.; New or updated brain entries (via context-engineer)..
 Cite evidence (file:line, command output, source) for every claim; list open questions separately.
 ```

@@ -13,9 +13,8 @@ Keywords: ai, llm, gpt, claude, model, prompt, chatbot, assistant, summarize, cl
 ## Actors
 
 - `product-manager` — PRD with quality expectations
-- `ai-model-decision` — model options
-- `ai-engineer` — feature implementation and evals
-- `prompt-engineer` — prompts and tool descriptions
+- `decision-analyst` — model options
+- `ai-engineer` — feature implementation and evals; prompts and tool descriptions
 - `security-architect` — AI threat model (injection, data leakage)
 - `privacy-specialist` — data sent to providers
 - `ai-evaluator` — eval methodology review
@@ -64,11 +63,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | 1 | `product-manager` | PRD with quality bar | PRD + eval examples | Human approves thresholds |
 | 2 (A) | `ai-engineer` | Eval set and baseline | eval suite | — |
-| 3 (A) | `ai-model-decision` | Model comparison | decision record | — |
+| 3 (A) | `decision-analyst` | Model comparison | decision record | — |
 | 4 (A) | `security-architect` | AI threat model | guardrail requirements | — |
 | 5 (A) | `privacy-specialist` | Provider data review | data rules | — |
 | 6 (B) | `ai-engineer` | Implement flow and guardrails | PR | pre-merge gates: `npm run check` (policies/quality-gates.md) |
-| 7 (B) | `prompt-engineer` | Prompts and tools | versioned prompts | — |
+| 7 (B) | `ai-engineer` | Prompts and tools | versioned prompts | — |
 | 8 | `ai-evaluator` | Review eval method and results | eval report | Meets threshold |
 | 9 | `code-reviewer` + `security-reviewer` | Independent reviews | reports | Human merge decision — merging to `main` is never done by an agent |
 

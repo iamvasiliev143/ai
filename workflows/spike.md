@@ -12,10 +12,9 @@ Keywords: spike, prototype, experiment, feasibility, proof of concept, unknown, 
 
 ## Actors
 
-- `tech-lead` — frames and owns the spike
+- `software-architect` — frames and owns the spike; turns results into a decision
 - `software-engineer` — builds the experiment
 - `researcher` — external facts
-- `software-architect` — turns results into a decision
 - Human owners — approve time box
 
 ## Inputs
@@ -42,10 +41,10 @@ flowchart LR
 
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
-| 1 | `tech-lead` | Frame question and exit criteria | spike card | Time box approved |
+| 1 | `software-architect` | Frame question and exit criteria | spike card | Time box approved |
 | 2 (A) | `researcher` | Gather prior art | research notes | — |
 | 3 (A) | `software-engineer` | Build throwaway prototype | branch + measurements | — |
-| 4 | `tech-lead` | Spike report | findings vs exit criteria | — |
+| 4 | `software-architect` | Spike report | findings vs exit criteria | — |
 | 5 | `software-architect` | Decision or RFC | decision record / RFC | Owner decision |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.

@@ -24,6 +24,7 @@ import {
   loadSkills,
   profileName,
   projectExtraAgents,
+  successorOf,
   section,
 } from './lib/org.mjs';
 import { generateRuntimes } from './lib/runtimes.mjs';
@@ -140,6 +141,10 @@ for (const [name, p] of Object.entries(config.profiles ?? {})) {
   for (const id of [...(p.agents ?? []), ...(p.exclude ?? [])]) if (!agentIds.has(id)) errors.push(`profile ${name}: agent "${id}" does not exist`);
   for (const d of p.departments ?? []) if (config.departments && !config.departments.includes(d)) errors.push(`profile ${name}: department "${d}" does not exist`);
 }
+for (const [old, next] of Object.entries(config.retiredAgents ?? {})) {
+  if (agentIds.has(old)) errors.push(`org.config retiredAgents: "${old}" still exists as an agent`);
+  if (!agentIds.has(successorOf(config, old))) errors.push(`org.config retiredAgents.${old}: successor "${next}" does not exist`);
+}
 for (const [tech, ids] of Object.entries(config.stackAgents ?? {})) {
   for (const id of ids) if (!agentIds.has(id)) errors.push(`org.config stackAgents.${tech}: agent "${id}" does not exist`);
 }
@@ -149,6 +154,9 @@ let active;
 let extra = [];
 try {
   profile = profileName(config);
+  for (const id of config.project?.agents?.extra ?? []) {
+    if (config.retiredAgents?.[id]) console.warn(`agents: .aios.yml agents.extra: "${id}" was merged into "${successorOf(config, id)}" (docs/framework/adr/0009-minimal-agent-roster.md); rename it`);
+  }
   extra = projectExtraAgents(config);
   for (const id of extra) if (!agentIds.has(id)) errors.push(`.aios.yml agents.extra: agent "${id}" does not exist`);
   active = activeAgentIds(agents, config, profile, { extra });

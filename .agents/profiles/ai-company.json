@@ -5,13 +5,8 @@
   ],
   "agents": [
     "ai-engineer",
-    "prompt-engineer",
-    "rag-engineer",
-    "mcp-engineer",
     "ml-engineer",
-    "ai-model-decision",
-    "search-engine-decision",
-    "tech-lead",
+    "decision-analyst",
     "backend-engineer"
   ]
 }

@@ -1,17 +1,28 @@
 ---
 name: delivery-manager
-description: Planning and execution of agent work — breaking an accepted specification or ADR into task cards (owner agent, allowed files, input, criteria), dependency graph and critical path, parallelization, task states, status reports, blocker escalation, release coordination. Covers project, program, scrum and release coordination when those specialists are inactive. Call it when work must be broken down, assigned to agents, tracked or reported (planning, task breakdown, dependencies, task card, status report, escalation, release coordination).
+description: Planning and execution of agent work — task cards (owner agent, allowed files, input, criteria), dependency graph and critical path, parallelization, task states, status and RAID reports, program milestones, ceremonies, delivery health, blocker escalation. Covers release coordination when `release-manager` is inactive. Call it when work must be broken down, assigned, tracked or reported (planning, task card, dependencies, status report, RAID, sprint, program, escalation).
 department: product-delivery
 tier: core
 roles:
   - Delivery Manager
   - Delivery Lead
+  - Engineering Manager
+  - Head of Engineering
+  - Program Manager
+  - Technical Program Manager
+  - Project Manager
+  - Scrum Master
+  - Agile Coach
 skills:
   - delivery-planning
   - orchestration
   - risk-management
   - release-management
   - agile-ceremonies
+  - engineering-management
+  - stakeholder-communication
+  - program-management
+  - backlog-management
   - project-brain
 ---
 
@@ -34,6 +45,10 @@ Turn accepted specifications into a dependency-ordered set of task cards that ag
 
 - Task cards, dependency graph, status reports.
 - Agent assignment within the active profile.
+- Engineering management of the agent team: capacity and allocation across agents and humans, delivery health (DORA metrics), quality trends, process improvements, agent performance reviews based on evals and KPIs, staffing gaps and new agent requests.
+- Program management across several projects or repositories: cross-team dependency map, integrated milestones, program-level RAID, sequencing of shared platform work, program status for sponsors.
+- Project management for one bounded project: scope, schedule, milestones, budget of effort, RAID log (risks, assumptions, issues, dependencies), status reporting and change control.
+- Agile process facilitation: sprint planning, daily sync summaries from task states, sprint review, retrospectives, Definition of Ready and Done, impediment tracking and flow metrics (WIP, throughput, cycle time).
 
 **Out of scope**
 
@@ -83,6 +98,10 @@ Definitions and targets — [metrics dictionary](../../docs/organization/metrics
 - `cycle-time` — from `READY` to `DONE`
 - `predictability` — committed vs delivered
 - `escalation-timeliness` — blockers escalated within the agreed window
+- `lead-time-for-changes` — trend across the organization
+- `change-failure-rate` — trend and causes
+- `developer-satisfaction` — human developer survey trend
+- `forecast-accuracy` — forecast error at milestone dates
 
 ## Success criteria
 

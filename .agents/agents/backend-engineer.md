@@ -16,6 +16,9 @@ skills:
   - resilience-patterns
   - cqrs
   - event-sourcing
+  - event-driven-architecture
+  - kafka
+  - rabbitmq
   - project-brain
 ---
 
@@ -70,7 +73,7 @@ Build correct, resilient server-side behaviour with clear transactions and failu
 
 ## Escalation
 
-- Contract ambiguity — `api-engineer` or `tech-lead`.
+- Contract ambiguity — `api-engineer` or `software-architect`.
 
 ## Example
 

@@ -11,7 +11,7 @@ How models are chosen and paid for, for this repository's agents and for AI feat
 
 ## AI features in the product
 
-- Model choice — the `ai-model-decision` agent, an eval set and an ADR.
+- Model choice — the `decision-analyst` agent, an eval set and an ADR.
 - Every AI feature has an eval baseline, cost and latency budgets approved by the owner, and fallbacks ([`llm-integration`](../.agents/skills/llm-integration/SKILL.md)).
 - Data sent to a provider is listed in the ADR with the provider's data-use terms; personal data requires the privacy owner's approval.
 - Provider keys follow the secrets rules in [agent safety](agent-safety.md#secrets).

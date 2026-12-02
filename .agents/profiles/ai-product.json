@@ -5,10 +5,7 @@
   ],
   "agents": [
     "ai-engineer",
-    "prompt-engineer",
-    "rag-engineer",
-    "mcp-engineer",
     "ml-engineer",
-    "ai-model-decision"
+    "decision-analyst"
   ]
 }

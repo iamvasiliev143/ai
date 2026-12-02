@@ -8,7 +8,7 @@ Where the framework goes after this foundation. Every step that adds infrastruct
 | --- | --- | --- | --- |
 | 1 | AI coding assistant | One agent, ad-hoc prompts | superseded |
 | 2 | AI development team | Roles, skills, task workflow, independent review | the original template |
-| 3 | AI software company | Departments, 110 agents, decision board, councils, Project Brain, gates, evals, KPIs | **this repository** |
+| 3 | AI software company | Departments, 37 agents (one per zone of responsibility), decision analyst, councils, Project Brain, gates, evals, KPIs | **this repository** |
 | 4 | Autonomous engineering organization | Long-running autonomous work across projects, self-improvement under governance | roadmap below |
 
 ## Next capabilities
@@ -24,7 +24,7 @@ Where the framework goes after this foundation. Every step that adds infrastruct
 | Collaborative AI teams | Councils, debate, parallel groups in workflows | Concurrent sessions with shared task board and lock-free allowed-file partitioning |
 | Agent marketplace | Skill intake via quarantine and `skills-lock.json`; agent and skill schemas | Signed agent/skill packages, provenance and eval evidence required for intake |
 | Enterprise governance | Policies, approval matrix, councils, audit trail in git | Policy-as-code enforcement in CI; per-org policy packs; compliance evidence export |
-| Multi-project coordination | `program-manager`, `portfolio-manager`, profiles per project | Organization registry of projects, shared roadmaps and dependency graph across repositories |
+| Multi-project coordination | `delivery-manager`, `product-manager`, profiles per project | Organization registry of projects, shared roadmaps and dependency graph across repositories |
 | Model routing per role | `model-usage` policy, cost KPIs | Generator support for per-agent model and effort fields, chosen by eval evidence |
 
 ## Principles for evolution

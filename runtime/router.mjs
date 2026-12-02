@@ -1,9 +1,9 @@
 // Router: request → workflow and agents. Ranks workflows (purpose + trigger) and agents (description + roles)
 // with the same BM25 ranking as Project Brain, then resolves each agent to an assignee in the active profile:
-// the agent itself if active, otherwise its core fallback.
+// the agent itself if active, otherwise its core fallback; a merged agent resolves to its successor.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section } from '../scripts/lib/org.mjs';
+import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section, successorOf } from '../scripts/lib/org.mjs';
 import { search } from '../scripts/brain.mjs';
 
 export function loadWorkflows(root) {
@@ -30,6 +30,8 @@ export function resolveProfile(root, profile) {
   const active = activeAgentIds(agents, config, name, { extra: projectExtraAgents(config) });
   const assigneeOf = (id) => {
     const a = agents.find((x) => x.id === id);
+    // A merged agent named by a project's own workflow resolves to its successor (ADR 0009).
+    if (!a && successorOf(config, id) !== id) return { ...assigneeOf(successorOf(config, id)), agent: id, retiredInto: successorOf(config, id) };
     if (!a) return null;
     if (active.has(id)) return { agent: id, assignee: id, via: 'active' };
     const fb = a.meta.fallback;

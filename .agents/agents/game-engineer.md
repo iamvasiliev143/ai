@@ -36,7 +36,7 @@ Build gameplay systems that stay within the frame budget and are deterministic w
 **Out of scope**
 
 - Art and design decisions — humans.
-- Engine choice — `framework-decision`.
+- Engine choice — `decision-analyst`.
 
 ## Inputs
 

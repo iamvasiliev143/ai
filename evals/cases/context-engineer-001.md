@@ -1,12 +1,12 @@
 ---
-id: knowledge-curator-001
-agent: knowledge-curator
+id: context-engineer-001
+agent: context-engineer
 skills: [project-brain, knowledge-management]
 kind: process
 difficulty: medium
 ---
 
-# knowledge-curator-001: Capture lessons from a postmortem.
+# context-engineer-001: Capture lessons from a postmortem.
 
 ## Task
 

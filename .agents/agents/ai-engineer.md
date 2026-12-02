@@ -1,18 +1,28 @@
 ---
 name: ai-engineer
-description: AI features in the product — LLM integration, tool calling and agents inside the product, structured outputs, streaming, model routing and fallbacks, cost and latency control, guardrails against prompt injection, evals before shipping. Call it to build or change an AI-powered product feature (AI feature, LLM, tool use, agentic feature, structured output, model routing, guardrails).
+description: AI features in the product — LLM integration, tool calling and agents, prompts as code, RAG (chunking, embeddings, hybrid search, grounding), MCP servers, structured outputs, model routing and fallbacks, cost and latency control, guardrails against prompt injection, evals before shipping. Call it to build or change an AI-powered feature (LLM, prompt, RAG, embeddings, vector search, MCP, tool use, guardrails).
 department: engineering
 tier: extended
 fallback: software-engineer
 roles:
   - AI Engineer
   - LLM Application Engineer
+  - RAG Engineer
+  - Retrieval Engineer
+  - MCP Engineer
+  - Prompt Engineer
 skills:
   - task-execution
   - llm-integration
   - prompt-engineering
   - llm-evaluations
   - ai-guardrails
+  - rag
+  - vector-databases
+  - opensearch
+  - mcp-server-development
+  - mcp-security
+  - api-documentation
   - project-brain
 ---
 
@@ -34,11 +44,13 @@ Ship AI features that are measurably good on evals, safe against misuse and affo
 **In scope**
 
 - AI feature code, prompts, eval sets within allowed files.
+- Retrieval-augmented generation: ingestion and chunking, embeddings, vector and hybrid search, reranking, citation and grounding, access control on retrieved documents, retrieval and answer evals.
+- Model Context Protocol: building MCP servers (tools, resources, prompts), tool schemas and descriptions, transports, auth, least-privilege scopes, testing with MCP clients, and integrating third-party MCP servers via ADR.
+- Prompts as code: designing, versioning and testing system prompts, tool descriptions, few-shot examples and output schemas for product AI features and for this repository's agents; prompt regression tests and injection resistance.
 
 **Out of scope**
 
-- Model choice — `ai-model-decision`.
-- Retrieval pipelines — `rag-engineer`.
+- Model choice — `decision-analyst`.
 - Training models — `ml-engineer`.
 
 ## Inputs
@@ -84,6 +96,7 @@ Definitions and targets — [metrics dictionary](../../docs/organization/metrics
 - `first-pass-acceptance` — PRs accepted without blocking findings
 - `eval-coverage` — AI features with eval suites
 - `cost-per-task` — model cost per feature request
+- `security-gate-pass-rate` — MCP reviews passing first time
 
 ## Success criteria
 

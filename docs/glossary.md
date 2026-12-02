@@ -20,7 +20,7 @@ Project terms. A new term is added here first and only then used in documents, c
 | Consensus record | The council's output: tally, recommendation, conditions, vetoes, dissent and an empty human decision line. | [Template](../templates/council-record.md) |
 | Council | A chartered group of agents that recommends on a class of major decisions after blind positions, critique and a tally. | [Councils](organization/councils.md) |
 | Debate mode | Structured rounds between agents with opposing positions to expose the crux of a disagreement. | [Debate and consensus](organization/debate-and-consensus.md) |
-| Decision agent | A read-only agent that compares alternatives on a standard matrix and recommends with a confidence score; never writes code. | [Decision board](catalog/agents.md#decision-board) |
+| Decision agent | `decision-analyst`: the read-only agent that compares alternatives on a standard matrix and recommends with a confidence score; never writes code. | [Decision board](catalog/agents.md#decision-board) |
 | Decision record | A structured comparison of options with weights, scores, recommendation, confidence and reversal conditions. | [Template](../templates/decision-record.md) |
 | Department | A group of agents with a shared mission and a core lead. | [Structure](organization/structure.md#departments) |
 | Eval case | A reference task with input, expected result and rubric that proves an agent or skill works. | [Evals](../evals/README.md) |

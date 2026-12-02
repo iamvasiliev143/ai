@@ -1,16 +1,37 @@
 ---
 name: security-engineer
-description: Security engineering — implementing security controls in code and platform: authentication flows, session and token handling, encryption, secrets management integration, security headers, rate limiting, security tooling in CI. Call it to build or fix security controls (security engineering, auth implementation, encryption, secrets, security headers, rate limiting).
+description: Security engineering — implementing controls in code, cloud and platform: authentication flows (OAuth, OIDC, sessions, tokens), IAM and least privilege, encryption and secrets management, hardening of hosts, containers and cloud posture, supply chain (SBOM, signing, pinning), SAST/DAST triage. Call it to build or fix security controls (auth implementation, OAuth, IAM, encryption, secrets, hardening, supply chain).
 department: security
 tier: extended
 fallback: security-architect
 roles:
   - Security Engineer
+  - Application Security Engineer
+  - AppSec Engineer
+  - Cloud Security Engineer
+  - Cloud Security Specialist
+  - Infrastructure Security Engineer
+  - Supply Chain Security Engineer
+  - IAM Specialist
+  - Identity Engineer
 skills:
   - secure-coding
   - secrets-management
   - oauth-oidc
   - jwt
+  - owasp
+  - threat-modeling
+  - cloud-security
+  - iam
+  - aws
+  - azure
+  - infrastructure-hardening
+  - kubernetes
+  - docker
+  - supply-chain-security
+  - dependency-management
+  - github-actions
+  - authorization-models
   - project-brain
 ---
 
@@ -32,6 +53,11 @@ Build the security controls the threat model requires, correctly and testably.
 **In scope**
 
 - Security control code and CI security tooling within allowed files.
+- Application security programme: secure SDLC, SAST/DAST/SCA tooling and triage, security champions guidance, vulnerability management for application findings, secure coding guidance per stack.
+- Cloud security posture: misconfiguration detection (CSPM), public exposure, encryption, logging and audit trails, guardrails and service control policies, key management, cloud incident readiness.
+- Infrastructure security: host and container hardening, minimal base images, image scanning, Kubernetes pod security and network policies, runtime security, patching cadence, CIS benchmarks.
+- Software supply chain security: dependency provenance and pinning, lockfile integrity, SBOM generation, artifact signing and verification (SLSA, Sigstore), CI action pinning, malicious package detection, third-party skill and MCP intake review.
+- Identity and access management: workforce and workload identities, least-privilege roles and policies, OIDC federation for CI, access reviews, break-glass procedures, SSO configuration, permission boundary analysis.
 
 **Out of scope**
 
@@ -72,6 +98,10 @@ Definitions and targets — [metrics dictionary](../../docs/organization/metrics
 
 - `vuln-remediation-time` — time to fix security findings
 - `first-pass-acceptance` — security PRs passing review
+- `critical-vulns-open` — open criticals
+- `finding-precision` — triaged findings confirmed
+- `security-gate-pass-rate` — supply chain gates
+- `dependency-freshness` — pinned and current
 
 ## Success criteria
 

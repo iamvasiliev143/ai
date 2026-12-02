@@ -1,6 +1,6 @@
 ---
 council: architecture
-member: staff-engineer
+member: decision-analyst
 round: 3
 option: A
 vote: reject

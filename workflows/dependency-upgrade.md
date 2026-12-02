@@ -12,9 +12,9 @@ Keywords: upgrade, update dependencies, bump, outdated, vulnerable package, npm 
 
 ## Actors
 
-- `dependency-engineer` — plans and performs upgrades
-- `dependency-reviewer` — risk review
-- `supply-chain-security-engineer` — provenance for new packages
+- `software-engineer` — plans and performs upgrades
+- `security-reviewer` — risk review
+- `security-engineer` — provenance for new packages
 - `qa-engineer` — regression
 - Human owners — merge
 
@@ -42,9 +42,9 @@ flowchart LR
 
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
-| 1 | `dependency-engineer` | Inventory and risk-rank | upgrade plan | — |
-| 2 | `dependency-engineer` | Upgrade batch with codemods | PR with changelog summary | pre-merge gates: `npm run check` (policies/quality-gates.md) |
-| 3 (A) | `dependency-reviewer` | Dependency review | verdict per package | — |
+| 1 | `software-engineer` | Inventory and risk-rank | upgrade plan | — |
+| 2 | `software-engineer` | Upgrade batch with codemods | PR with changelog summary | pre-merge gates: `npm run check` (policies/quality-gates.md) |
+| 3 (A) | `security-reviewer` | Dependency review | verdict per package | — |
 | 4 (A) | `qa-engineer` | Regression run | test evidence | — |
 | 5 | `code-reviewer` | Code review of adaptations | review report | Human merge decision — merging to `main` is never done by an agent |
 
