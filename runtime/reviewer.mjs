@@ -26,7 +26,9 @@ export function selectReviewers(root, files, { profile } = {}) {
   const byAssignee = new Map();
   for (const [reviewer, reasons] of picked) {
     let a = org.assigneeOf(reviewer) ?? { agent: reviewer, assignee: null, via: 'unknown' };
-    if (a.via === 'fallback' && !readonly(a.assignee) && org.active.has('code-reviewer')) a = { agent: a.agent, assignee: 'code-reviewer', via: 'fallback' };
+    // ...and a reviewer with no agent in the profile is covered by it too, so no review is left without a session.
+    const uncovered = !a.assignee || (a.via === 'fallback' && !readonly(a.assignee));
+    if (uncovered && org.active.has('code-reviewer')) a = { agent: a.agent, assignee: 'code-reviewer', via: 'fallback' };
     const k = a.assignee ?? reviewer;
     const prev = byAssignee.get(k);
     if (prev) {

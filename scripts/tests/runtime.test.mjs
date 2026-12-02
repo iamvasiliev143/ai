@@ -92,6 +92,8 @@ const NOT_CONCERNS = [
   ['Run a chaos experiment: kill one availability zone', 'decision'],
   ['add one more field to the export', 'decision'],
   ['!!!', 'performance'],
+  ['сделай отчет доступным для админов', 'testing'],
+  ['Страница заказа долго грузится', 'documentation'],
 ];
 
 for (const [request, concern] of NOT_CONCERNS) {
@@ -106,6 +108,7 @@ test('router: reliability, testing and supply-chain zones join the team', () => 
   assert.ok(has('Сделай страницу доступной для скринридеров', 'testing'));
   assert.ok(has('Add SBOM generation and sign container images in CI', 'supply-chain'));
   assert.ok(has('Сделай поиск по документам с эмбеддингами', 'ai'));
+  assert.ok(has('Страница заказа долго грузится', 'performance'));
 });
 
 test('router: with no matching workflow the team comes from the concerns; inactive agents are unresolved, not members', () => {
@@ -211,6 +214,10 @@ test('reviewer: no review falls back to an editing agent; governance changes get
     assert.ok(selectReviewers(root, [f], { profile: 'core' }).some((x) => x.assignee === 'security-reviewer'), f);
   }
   assert.ok(selectReviewers(root, ['db/migrations/001.sql'], { profile: 'full' }).some((x) => x.assignee === 'database-engineer'), 'active specialists still review');
+  // solo-dev has no ai-evaluator: the agent-behaviour review is covered by code-reviewer, never left unassigned
+  const solo = selectReviewers(root, ['.agents/agents/sre.md'], { profile: 'solo-dev' });
+  assert.ok(solo.every((x) => x.assignee));
+  assert.ok(solo.find((x) => x.assignee === 'code-reviewer').covers.includes('ai-evaluator'));
 });
 
 test('evaluator: handoff fields and criteria coverage', () => {
