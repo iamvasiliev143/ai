@@ -1,6 +1,6 @@
 # 0009. Minimal agent roster: one agent per zone of responsibility, team assembly by concerns
 
-Status: proposed
+Status: accepted
 Date: 2026-12-02
 Deciders: repository owner; council: not convened (framework change requested by the owner — to be reviewed by the Engineering Council before acceptance)
 Refines: [0002](0002-activation-profiles.md), [0007](0007-runtime-layer.md)

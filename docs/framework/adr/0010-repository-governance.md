@@ -1,6 +1,6 @@
 # 0010. Repository governance of the framework source: branch rules, code owners, Renovate
 
-Status: proposed
+Status: accepted
 Date: 2026-12-02
 Deciders: repository owner; council: not convened (the same rules already run in the organization's product repository `core`)
 
