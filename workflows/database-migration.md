@@ -12,8 +12,7 @@ Keywords: schema, column, table, index, database migration, backfill, rename fie
 
 ## Actors
 
-- `database-engineer` — migration design and scripts
-- `data-architect` — model review
+- `database-engineer` — migration design and scripts; model review
 - `backend-engineer` — code switch behind flags
 - `qa-engineer` — verification
 - `release-manager` — sequencing across releases
@@ -48,7 +47,7 @@ flowchart LR
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
 | 1 | `database-engineer` | Expand/contract plan | migration plan | — |
-| 2 (A) | `data-architect` | Model review | review notes | — |
+| 2 (A) | `database-engineer` | Model review | review notes | — |
 | 3 (A) | `release-manager` | Sequence across releases | release plan | — |
 | 4 | `database-engineer` | Expand migration + backfill | PR | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 | 5 | `backend-engineer` | Switch reads/writes behind flag | PR | — |

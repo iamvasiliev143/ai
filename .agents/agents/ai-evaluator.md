@@ -66,7 +66,7 @@ Prove with evidence that agents and skills work, stay working after changes and 
 ## Escalation
 
 - A regression on a core agent — `agent-engineer` and the owner before activation.
-- Cost growth without quality gain — `engineering-manager`.
+- Cost growth without quality gain — `delivery-manager`.
 
 ## Example
 

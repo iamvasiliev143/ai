@@ -13,10 +13,9 @@ Keywords: outage, down, incident, sev1, errors in production, unavailable, degra
 ## Actors
 
 - `incident-commander` — coordination, timeline, updates
-- `sre` — diagnosis and mitigation proposals
+- `sre` — diagnosis and mitigation proposals; RCA after recovery
 - `observability-engineer` — telemetry queries
-- `root-cause-analyst` — RCA after recovery
-- `knowledge-curator` — records the incident
+- `context-engineer` — records the incident
 - Human owners — on-call executes production actions
 
 ## Inputs
@@ -56,8 +55,8 @@ flowchart LR
 | 4 (A) | `incident-commander` | Status updates on cadence | updates | — |
 | 5 | human on call | Execute mitigation | action log | SLIs recovering |
 | 6 | `incident-commander` | Confirm recovery, close | incident record | — |
-| 7 | `root-cause-analyst` | RCA and postmortem | `templates/postmortem.md` | — |
-| 8 | `knowledge-curator` | Brain entry, anti-patterns | incident entry | — |
+| 7 | `sre` | RCA and postmortem | `templates/postmortem.md` | — |
+| 8 | `context-engineer` | Brain entry, anti-patterns | incident entry | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
 

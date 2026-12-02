@@ -1,11 +1,11 @@
 # Architecture review
 
-Report of `architecture-reviewer` on a design or a codebase against accepted ADRs and standards; checklist — [architecture review](../checklists/architecture-review.md).
+Report of `code-reviewer` on a design or a codebase against accepted ADRs and standards; checklist — [architecture review](../checklists/architecture-review.md).
 
 ```markdown
 # Architecture review: <subject>
 
-Reviewer: architecture-reviewer · Date: YYYY-MM-DD · Scope: <design doc / paths / commit>
+Reviewer: code-reviewer · Date: YYYY-MM-DD · Scope: <design doc / paths / commit>
 
 ## Verdict
 Conforms | Conforms with findings | Does not conform

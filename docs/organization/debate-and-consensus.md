@@ -12,7 +12,7 @@ Single agents are confident and consistent with themselves, not necessarily righ
 | --- | --- | --- |
 | Facilitator | `council-facilitator` | Writes the brief, runs rounds, anonymizes, tallies, writes the record. Never votes. |
 | Members | Council charter | Write positions, critiques and final votes in separate sessions. |
-| Devil's advocate | `failure-simulator` | Builds the strongest case against the leading option. Does not vote. |
+| Devil's advocate | `researcher` | Builds the strongest case against the leading option from evidence. Read-only, a member of no council; does not vote. |
 | Decision owner | Human | Approves, amends or rejects the recommendation. |
 
 ## Rounds
@@ -42,7 +42,7 @@ sequenceDiagram
 4. **Round 3 — rebuttal and final vote.** Members may change their vote or confidence and must say what changed their mind.
 5. **Tally and record.** `npm run council -- tally <dir> --council <name>` applies quorum, threshold and vetoes; the facilitator writes the record.
 
-**Debate mode without a council.** Two agents with opposing positions (for example `backend-decision` and `frontend-decision`, or proposer vs `failure-simulator`) run rounds 1–3 with two members; the facilitator presents both final cases side by side. No tally threshold applies; the output is a structured comparison for the decision owner.
+**Debate mode without a council.** Two agents with opposing positions (for example the proposer vs `researcher` as challenger, or `software-architect` vs `security-architect`) run rounds 1–3 with two members; the facilitator presents both final cases side by side. No tally threshold applies; the output is a structured comparison for the decision owner.
 
 ## Position file format
 

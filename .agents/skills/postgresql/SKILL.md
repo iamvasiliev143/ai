@@ -13,7 +13,7 @@ Use PostgreSQL's guarantees and features correctly for integrity and speed.
 
 **Use when:** Postgres schema, queries, operations.
 
-**Not for:** database choice (`database-decision`).
+**Not for:** database choice (`decision-analyst`).
 
 ## Inputs
 

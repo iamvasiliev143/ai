@@ -3,7 +3,7 @@ type: anti-pattern
 title: The same fact copied into several documents
 status: active
 date: 2026-11-30
-owner: documentation-curator
+owner: technical-writer
 tags: [documentation, single source, knowledge]
 review_by: 2027-05-30
 ---

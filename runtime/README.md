@@ -18,7 +18,7 @@ flowchart LR
 
 | Module | Does | Source of rules |
 | --- | --- | --- |
-| [router.mjs](router.mjs) | Request → workflow (by purpose, trigger, `Keywords`), lead agent (first actor of the workflow), related agents; resolves each agent to the active profile or its fallback | `workflows/*.md`, agent frontmatter, [.agents/org.config.json](../.agents/org.config.json) |
+| [router.mjs](router.mjs) | Request → workflow (by purpose, trigger, `Keywords`), lead agent (first actor of the workflow) and **team**: the workflow's actors plus the specialists of the concerns (zones of responsibility) the request touches; requests in other languages are expanded with the lexicon first; resolves each agent to the active profile or its fallback, and a merged agent to its successor | `workflows/*.md`, agent frontmatter, [.agents/org.config.json](../.agents/org.config.json), [policies/team-routing.json](../policies/team-routing.json) |
 | [task-planner.mjs](task-planner.mjs) | Workflow "Sequence" table → steps with assignees, parallel stages, human gates; task card drafts | `workflows/*.md`, [templates/task-card.md](../templates/task-card.md) |
 | [memory-loader.mjs](memory-loader.mjs) | Context pack in preamble order (AGENTS.md → profile → preamble → skills → Project Brain) within a token budget; skill selection by relevance to the task | [agent preamble](../.agents/agent-preamble.md), [Project Brain](../project-brain/README.md) |
 | [executor.mjs](executor.mjs) | Run state in `.runs/<id>/run.json` (gitignored): runnable steps, dispatch (card + context + delegation instructions in `step-N.md`), completion, approvals, retries (max 3, then `blocked`) | [autonomy levels](../policies/autonomy-levels.md) |
@@ -29,7 +29,8 @@ flowchart LR
 ## Commands
 
 ```bash
-npm run org -- route "checkout is down, 500 errors"           # workflow, lead, related agents
+npm run org -- route "checkout is down, 500 errors"           # workflow, lead, team, related agents
+npm run org -- route "Добавь OAuth через GitHub"              # other languages go through the lexicon
 npm run org -- start "fix: discount rounding is wrong"         # route + plan + start a run
 npm run org -- plan new-feature "team invitations" --run       # or plan a chosen workflow
 npm run org -- next <run-id>                                   # what can run now (parallel steps together)
@@ -49,7 +50,7 @@ Every command accepts `--json`; `--profile <name>` overrides the active profile;
 
 ## Typical session
 
-1. The human states the task; the main session runs `npm run org -- start "<task>"` and checks the plan with the human.
+1. The human states the task; the main session runs `npm run org -- start "<task>"` and checks the plan with the human. Specialists of the zones the task touches that are not actors of the workflow are listed under the plan and on every dispatched card.
 2. For each step from `next`, `dispatch` writes `step-N.md`. The main session starts the named subagent (Claude Code) or agent (Codex) with that file. Steps in the same stage run in parallel sessions.
 3. The agent finishes with a handoff report; `complete` validates it. Steps whose gate needs a human stop at `waiting_approval` until a human runs `approve`.
 4. Before merge: `review` names the reviewers, each in a fresh session. Eval runs are scored with `evaluate case`.

@@ -11,7 +11,7 @@ npm run setup:ai     # generate agents for Claude Code and Codex, link skills (d
 npm run check        # all pre-merge quality gates
 ```
 
-Expected: `agents:sync — profile "core": 20 of 110 agents generated`, and `gates: no blocking failures` with several project gates reported as NOT CONFIGURED (lint, tests… — you configure them when applying the template).
+Expected: `agents:sync — profile "core": 20 of 37 agents generated`, and `gates: no blocking failures` with several project gates reported as NOT CONFIGURED (lint, tests… — you configure them when applying the template).
 
 ## 2. Look around (five minutes)
 
@@ -32,7 +32,7 @@ The `core` profile loads 20 generalist agents. For a web product:
 npm run setup:ai -- --profile web-product
 ```
 
-Profiles are files in `.agents/profiles/` ([list](installation.md#profiles)); the project picks one in `.aios.yml` (`agents.profile`). `full` loads all 110 agents.
+Profiles are files in `.agents/profiles/` ([list](installation.md#profiles)); the project picks one in `.aios.yml` (`agents.profile`). `full` loads all 37 agents.
 
 ## 4. Give the organization a first task
 

@@ -19,8 +19,8 @@ Legend: **[H]** — performed by a human with access; **[A]** — agent-assisted
 
 - `incident-commander` — coordination, timeline, updates [A]
 - `sre` — diagnosis and mitigation proposals [A]
-- `cloud-architect` — plan owner [A]
-- `migration-engineer` — wave execution [A]
+- `cloud-engineer` — plan owner [A]
+- `software-engineer` — wave execution [A]
 - `finops-engineer` — cost tracking [A]
 - Human on call — executes every production action [H]
 
@@ -54,7 +54,7 @@ First 15 minutes.
 
 ## Follow-up
 
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 

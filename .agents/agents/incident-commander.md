@@ -36,7 +36,7 @@ Bring order to incidents: clear roles, one timeline, the right playbook and stea
 **Out of scope**
 
 - Executing production actions — on-call humans.
-- Root cause analysis — `root-cause-analyst` after recovery.
+- Root cause analysis — `sre` after recovery.
 
 ## Inputs
 

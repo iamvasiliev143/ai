@@ -1,6 +1,6 @@
 # Checklist: Migration review
 
-Owner: `database-engineer`, `migration-engineer` · Used in: migration and database-migration workflows
+Owner: `database-engineer`, `software-engineer` · Used in: migration and database-migration workflows
 
 ## When to use
 

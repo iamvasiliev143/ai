@@ -110,4 +110,4 @@ How to measure: most metrics come from the tracker (GitHub Issues/Projects or No
 
 ## Organization scorecard
 
-A periodic report (owner: `engineering-manager`) shows, per department: quality (`first-pass-acceptance`), latency (`cycle-time`), accuracy (`finding-precision`), cost (`cost-per-task`), risk (`change-failure-rate`), coverage (`eval-coverage`), maintainability (`tech-debt-ratio`), security (`critical-vulns-open`), reliability (`slo-attainment`) and business impact (`value-delivered`). Trends matter more than single values.
+A periodic report (owner: `delivery-manager`) shows, per department: quality (`first-pass-acceptance`), latency (`cycle-time`), accuracy (`finding-precision`), cost (`cost-per-task`), risk (`change-failure-rate`), coverage (`eval-coverage`), maintainability (`tech-debt-ratio`), security (`critical-vulns-open`), reliability (`slo-attainment`) and business impact (`value-delivered`). Trends matter more than single values.

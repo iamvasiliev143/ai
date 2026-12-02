@@ -12,8 +12,7 @@ Keywords: slow, performance, latency, speed up, optimize, p95, throughput, cpu, 
 
 ## Actors
 
-- `performance-engineer` — measure, profile, optimize
-- `performance-tester` — load tests
+- `performance-engineer` — measure, profile, optimize; load tests
 - `database-engineer` — query and schema work
 - `performance-reviewer` — independent review
 - Human owners — approve budgets
@@ -48,7 +47,7 @@ flowchart LR
 | 2 | `performance-engineer` | Profile and locate cost | flame graph / plan / trace | — |
 | 3 (A) | `database-engineer` | Query fixes if DB-bound | plans before/after | — |
 | 4 (A) | `performance-engineer` | Code-level optimization | PR | — |
-| 5 | `performance-tester` | After measurement / load test | `templates/performance-report.md` | Within budget |
+| 5 | `performance-engineer` | After measurement / load test | `templates/performance-report.md` | Within budget |
 | 6 | `performance-reviewer` | Independent review | review | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.

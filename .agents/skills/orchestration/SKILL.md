@@ -71,7 +71,7 @@ The steps below are implemented by the [runtime](../../../runtime/README.md): `n
 
 ## Example
 
-Request: "add SSO for enterprise customers". Workflow `new-feature`: `product-manager` (PRD) → `authentication-decision` + `security-architect` in parallel → Architecture Council (major decision) → `delivery-manager` (cards) → `backend-engineer`, `frontend-engineer`, `qa-engineer` in parallel → `code-reviewer`, `security-reviewer` in fresh sessions → `release-manager`. In the `core` profile, `authentication-decision` falls back to `software-architect`.
+Request: "add SSO for enterprise customers". Workflow `new-feature`: `product-manager` (PRD) → `decision-analyst` + `security-architect` in parallel → Architecture Council (major decision) → `delivery-manager` (cards) → `backend-engineer`, `frontend-engineer`, `qa-engineer` in parallel → `code-reviewer`, `security-reviewer` in fresh sessions → `release-manager`. In the `core` profile, `decision-analyst` falls back to `software-architect`.
 
 ## Reusable prompt
 

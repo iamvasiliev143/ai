@@ -1,6 +1,6 @@
 # Security report
 
-Output of `security-reviewer`, `owasp-specialist` or security assessments. Never include secret values; use fingerprints.
+Output of `security-reviewer` or security assessments. Never include secret values; use fingerprints.
 
 ```markdown
 # Security report: <PR / component>

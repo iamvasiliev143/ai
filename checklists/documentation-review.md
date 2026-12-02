@@ -1,6 +1,6 @@
 # Checklist: Documentation review
 
-Owner: `documentation-curator` · Used in: docs changes, after features
+Owner: `technical-writer` · Used in: docs changes, after features
 
 ## When to use
 

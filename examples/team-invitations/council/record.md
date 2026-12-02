@@ -9,10 +9,10 @@ Recommendation: Recommend the leading option, with the listed conditions.
 | Member | Option | Vote | Confidence | Rationale |
 | --- | --- | --- | ---: | --- |
 | `backend-engineer` | B | approve | 0.75 | B is straightforward to implement and test with the existing database and transaction model. |
+| `decision-analyst` | A | reject | 0.6 | A avoids a database read on the hot path and fits a future multi-region setup without replication of invitation state. |
 | `security-architect` | B | conditional | 0.85 | Opaque tokens leak nothing and can be revoked; hashing protects against database leaks. |
 | `software-architect` | B | approve | 0.8 | B is revocable and single-use with no new infrastructure; A needs a denylist to revoke, which recreates state. |
 | `sre` | B | approve | 0.7 | B adds one table, no key management or rotation runbooks; A would need signing key rotation procedures. |
-| `staff-engineer` | A | reject | 0.6 | A avoids a database read on the hot path and fits a future multi-region setup without replication of invitation state. |
 
 ## Option weights
 
@@ -29,7 +29,7 @@ Recommendation: Recommend the leading option, with the listed conditions.
 
 ## Dissent
 
-- `staff-engineer` (reject, option A): A avoids a database read on the hot path and fits a future multi-region setup without replication of invitation state.
+- `decision-analyst` (reject, option A): A avoids a database read on the hot path and fits a future multi-region setup without replication of invitation state.
 
 ## Human decision
 

@@ -1,6 +1,6 @@
 # Checklist: Architecture review
 
-Owner: `architecture-reviewer` · Used in: architecture-change workflow, design reviews
+Owner: `code-reviewer` · Used in: architecture-change workflow, design reviews
 
 ## When to use
 

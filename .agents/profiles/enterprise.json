@@ -11,8 +11,6 @@
     "product-delivery"
   ],
   "agents": [
-    "compliance-engineer",
-    "release-validator",
-    "production-readiness-reviewer"
+    "release-validator"
   ]
 }

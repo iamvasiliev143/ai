@@ -43,7 +43,7 @@ OAuth happens on the first request; the human chooses the workspace scope.
 
 ## Building a server
 
-Use [`mcp-server-development`](../.agents/skills/mcp-server-development/SKILL.md) (`mcp-engineer`). A natural candidate is an MCP server over Project Brain (`npm run brain -- query --json`) — see the [roadmap](../docs/roadmap.md).
+Use [`mcp-server-development`](../.agents/skills/mcp-server-development/SKILL.md) (`ai-engineer`). A natural candidate is an MCP server over Project Brain (`npm run brain -- query --json`) — see the [roadmap](../docs/roadmap.md).
 
 ## Register
 

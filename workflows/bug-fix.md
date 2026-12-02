@@ -8,16 +8,15 @@ Fix a defect so that it stays fixed: reproduce, prove with a failing test, fix, 
 
 A bug report, a failing check, or a finding from exploratory testing or monitoring.
 
-Keywords: bug, fix, broken, wrong, error, defect, incorrect, crash, fails, regression, issue.
+Keywords: bug, fix, broken, wrong, error, defect, incorrect, crash, crashes, fails, regression, issue, accessibility, accessible, wcag, a11y.
 
 ## Actors
 
-- `qa-engineer` — reproduction and failing test
+- `qa-engineer` — reproduction and failing test; regression scope and bisect
 - `delivery-manager` — priority and card
 - `software-engineer` — fix
-- `regression-specialist` — regression scope and bisect
 - `code-reviewer` — review
-- `knowledge-curator` — lesson if systemic
+- `context-engineer` — lesson if systemic
 - Human owners — priority call, merge
 
 ## Inputs
@@ -49,12 +48,12 @@ flowchart LR
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
 | 1 | `qa-engineer` | Reproduce | reproduction steps + failing test | Reproduced or "cannot reproduce" with evidence |
-| 2 (A) | `regression-specialist` | Bisect if regression | culprit commit | — |
+| 2 (A) | `qa-engineer` | Bisect if regression | culprit commit | — |
 | 3 (A) | `delivery-manager` | Prioritize and card | task card | — |
 | 4 | `software-engineer` | Fix with the failing test | PR + handoff report | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 | 5 | `code-reviewer` | Review | review report | Ready to merge |
 | 6 | `qa-engineer` | Regression run | test evidence | Human merge decision — merging to `main` is never done by an agent |
-| 7 | `knowledge-curator` | Record lesson if systemic | brain entry | — |
+| 7 | `context-engineer` | Record lesson if systemic | brain entry | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
 
@@ -76,7 +75,7 @@ Bisecting and prioritizing run in parallel after reproduction (group A).
 ## Escalation
 
 - Cannot reproduce after 3 attempts → reporter with questions.
-- Fix needs a design change → `tech-lead` / `software-architect`.
+- Fix needs a design change → `software-architect`.
 - Severity high in production → [hotfix](hotfix.md).
 
 ## Outputs and artifacts

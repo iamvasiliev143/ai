@@ -14,5 +14,5 @@ Every change merged into `main`.
 
 ## Checks
 
-- [ ] `pr-reviewer` triage: ready.
+- [ ] `code-reviewer` triage: ready.
 - [ ] Required reviews completed; gates green.

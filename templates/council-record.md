@@ -6,7 +6,7 @@ Written by `council-facilitator` per the [debate and consensus protocol](../docs
 # Council record: <council> — <question>
 
 Date: YYYY-MM-DD · Facilitator: council-facilitator · Session folder: project-brain/design-notes/<folder>/
-Members: <agents; fallbacks noted> · Devil's advocate: failure-simulator · Path: full | lightweight
+Members: <agents; fallbacks noted> · Devil's advocate: researcher · Path: full | lightweight
 
 ## Brief
 Question, options, criteria with weights, constraints (link to brief.md).

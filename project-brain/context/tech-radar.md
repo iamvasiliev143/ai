@@ -3,7 +3,7 @@ type: context
 title: Technology radar
 status: active
 date: 2026-11-30
-owner: knowledge-curator
+owner: context-engineer
 tags: [tech radar, standards, technology]
 review_by: 2027-05-30
 ---

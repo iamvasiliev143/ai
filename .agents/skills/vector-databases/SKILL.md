@@ -13,7 +13,7 @@ Store and query embeddings with the right recall, latency and filtering.
 
 **Use when:** semantic search and RAG storage.
 
-**Not for:** choosing a search product (`search-engine-decision`).
+**Not for:** choosing a search product (`decision-analyst`).
 
 ## Inputs
 
