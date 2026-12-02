@@ -7,7 +7,7 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 ### Changed (breaking)
 
 - **Agent roster: 110 → 37 agents**, one per zone of responsibility; technologies are skills ([ADR 0009](docs/framework/adr/0009-minimal-agent-roster.md)). The core profile still has 20 agents. Merged agents passed their roles, skills, trigger keywords, scope and KPIs to their successors; for example, the 20 `*-decision` agents became one read-only `decision-analyst`, and the security specialists became `security-engineer` and `security-reviewer`. `knowledge-curator` is now `context-engineer` in the AI platform department: it owns Project Brain, the project part of `AGENTS.md`, context packs and their token budgets.
-- Migration: `retiredAgents` in `.agents/org.config.json` maps every removed agent to its successor. Old ids in `.aios.yml` `agents.extra` and in a project's own workflows still resolve, with a warning from `agents:sync`; `check:framework` names the successor for a removed workflow actor. Rename them to the successors.
+- Migration: `retiredAgents` in `.agents/org.config.json` maps every removed agent to its successor. `vectora-kit update` renames removed agents in `.aios.yml` `agents.extra` and lists each rename. Old ids in a project's own workflows still resolve to the successor; `check:framework` names the successor for each such actor, so rename them by hand.
 - Councils have fewer, non-overlapping members (`policies/councils.json`); dependency changes are reviewed by `security-reviewer`, CI pipelines by `devops-engineer`.
 
 ### Added

@@ -203,6 +203,25 @@ test('update: unchanged files refresh, changed files are kept, conflicts get .ai
   assert.ok(s.conflicts.includes('standards/logging.md.aios-new'));
 });
 
+test('update renames merged agents in .aios.yml agents.extra and leaves the rest of the file alone', (t) => {
+  const dir = tmp(t, 'retired');
+  init(dir, { profile: 'core' });
+  const yml = join(dir, '.aios.yml');
+  const before = readFileSync(yml, 'utf8').replace(/^\s*extra:.*$/m, '  extra:\n    - tech-lead # leads the API work\n    - frontend-engineer\n    - "rag-engineer"');
+  writeFileSync(yml, `${before}\n# owner note: keep tech-lead in mind\n`);
+  const r = update(dir);
+  const after = readFileSync(yml, 'utf8');
+  assert.deepEqual(parseYaml(after).agents.extra, ['software-architect', 'frontend-engineer', 'ai-engineer']);
+  assert.match(after, /- software-architect # leads the API work/);
+  assert.match(after, /# owner note: keep tech-lead in mind/, 'comments outside agents.extra are untouched');
+  assert.ok(r.log.some((l) => l.includes('"tech-lead" → "software-architect"')));
+  assert.equal(update(dir).ops.some((o) => o.path === '.aios.yml'), false, 'a second update changes nothing');
+
+  writeFileSync(yml, readFileSync(yml, 'utf8').replace(/  extra:\n(    - .*\n)+/, '  extra: [knowledge-curator, sre]\n'));
+  update(dir);
+  assert.deepEqual(parseYaml(readFileSync(yml, 'utf8')).agents.extra, ['context-engineer', 'sre']);
+});
+
 test('update keeps project-owned seed files and the project part of AGENTS.md', (t) => {
   const dir = tmp(t, 'proj');
   init(dir, {});
