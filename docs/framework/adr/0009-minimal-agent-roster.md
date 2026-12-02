@@ -72,7 +72,7 @@ Kept as they are: `frontend-engineer`, `backend-engineer`, `mobile-engineer`, `g
 ## Consequences
 
 - Agent descriptions loaded into every session (measured as characters / 4 over the `description` fields, same method before and after): `full` profile 10,560 → 3,980 tokens (−62%); `core` profile 2,250 → 2,221 tokens. Successor descriptions were rewritten by hand so that the default profile does not grow.
-- Fewer agents to choose from, maintain and evaluate: eval coverage moves from 21/110 to 21/37. Councils have fewer, non-overlapping members ([councils.json](../../../policies/councils.json)).
+- Fewer agents to choose from, maintain and evaluate: eval coverage moves from 21/110 to 21/37, and to 24/37 with cases for the broadest successors (`security-engineer`, `ai-engineer`, `cloud-engineer`) and for zones absorbed by core agents (accessibility in `qa-engineer`, root cause analysis in `sre`, a second decision area in `decision-analyst`). Councils have fewer, non-overlapping members ([councils.json](../../../policies/councils.json)).
 - Successor agents are broader: their descriptions and skill lists are longer. If an absorbed zone proves to need its own agent (measured by evals or review findings, not by intuition), it comes back through an ADR with that evidence.
 - Breaking change for installed projects that name removed agents (`.aios.yml agents.extra`, their own workflows or playbooks): a major version per [compatibility](../../compatibility.md). Mitigation: `retiredAgents` maps each removed id to its successor — `agents.extra` and the runtime resolve old ids with a warning, and `check:framework` names the successor for a removed actor.
 - Accepted ADRs 0001–0008 are not rewritten; agent names in them are historical.

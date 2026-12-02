@@ -25,3 +25,11 @@ One reference case per file, named `<agent>-NNN.md`. Validated by `npm run evals
 | [ai-evaluator-001](ai-evaluator-001.md) | `ai-evaluator` | process | medium |
 | [council-facilitator-001](council-facilitator-001.md) | `council-facilitator` | process | medium |
 | [decision-analyst-001](decision-analyst-001.md) | `decision-analyst` | decision | medium |
+| [security-engineer-001](security-engineer-001.md) | `security-engineer` | golden-output | hard |
+| [security-engineer-002](security-engineer-002.md) | `security-engineer` | seeded-defect | medium |
+| [ai-engineer-001](ai-engineer-001.md) | `ai-engineer` | seeded-defect | hard |
+| [ai-engineer-002](ai-engineer-002.md) | `ai-engineer` | golden-output | medium |
+| [cloud-engineer-001](cloud-engineer-001.md) | `cloud-engineer` | seeded-defect | medium |
+| [decision-analyst-002](decision-analyst-002.md) | `decision-analyst` | decision | medium |
+| [qa-engineer-002](qa-engineer-002.md) | `qa-engineer` | seeded-defect | medium |
+| [sre-002](sre-002.md) | `sre` | golden-output | medium |
