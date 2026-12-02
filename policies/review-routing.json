@@ -6,6 +6,7 @@
     { "pattern": "(^|/)\\.env|(^|/)\\.claude/settings|(^|/)\\.mcp\\.json$|(^|/)\\.codex/config", "reviewers": ["security-reviewer"], "reason": "secrets and agent permissions" },
     { "pattern": "(^|/)\\.agents/(agents|agent-preamble|org\\.config)", "reviewers": ["security-reviewer", "ai-evaluator"], "reason": "agent permissions and behaviour" },
     { "pattern": "(^|/)\\.agents/skills/", "reviewers": ["ai-evaluator"], "reason": "skill behaviour" },
+    { "pattern": "(^|/)policies/|(^|/)AGENTS\\.md$|(^|/)\\.agents/profiles/", "reviewers": ["security-reviewer"], "reason": "governance: policies, invariants, review and council rules, profiles" },
     { "pattern": "(^|/)(package(-lock)?\\.json|pnpm-lock\\.yaml|yarn\\.lock|requirements[^/]*\\.txt|go\\.(mod|sum)|Cargo\\.(toml|lock))$", "reviewers": ["security-reviewer"], "reason": "dependencies" },
     { "pattern": "(^|/)(migrations?|migrate|schema)/|(^|/)schema\\.(prisma|sql|rb|py|ts|js)$|\\.sql$", "reviewers": ["database-engineer"], "reason": "schema and data migrations" },
     { "pattern": "(^|/)\\.github/workflows/", "reviewers": ["devops-engineer", "security-reviewer"], "reason": "CI pipelines" },

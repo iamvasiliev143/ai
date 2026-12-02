@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { resolveProfile, route } from '../../runtime/router.mjs';
+import { outsideSpecialists, resolveProfile, route, termMatcher } from '../../runtime/router.mjs';
 import { parseSequence, plan } from '../../runtime/task-planner.mjs';
 import { loadContext, selectSkills } from '../../runtime/memory-loader.mjs';
 import { approve, complete, dispatch, fail, MAX_ATTEMPTS, nextSteps, startRun, loadRun } from '../../runtime/executor.mjs';
@@ -63,8 +63,79 @@ test('router: the team is the workflow plus specialists of the zones the request
     assert.ok(!team.includes('devops-engineer'), request);
     assert.ok(team.indexOf('product-manager') < team.indexOf('security-engineer'), 'workflow actors come first');
   }
-  const core = route(root, 'add OAuth login via GitHub', { profile: 'core' }).team.find((m) => m.agent === 'security-engineer');
-  assert.deepEqual([core.assignee, core.via], ['security-architect', 'fallback']);
+  // In core, security-engineer falls back to security-architect, already a workflow actor: one session covers both.
+  const core = route(root, 'add OAuth login via GitHub', { profile: 'core' }).team.find((m) => m.assignee === 'security-architect');
+  assert.ok(core.covers.includes('security-engineer'));
+});
+
+test('router: terms match whole words and phrases, keep stop words and punctuation, never match empty', () => {
+  const m = (term, text) => termMatcher(term)(text.toLowerCase());
+  assert.equal(m('sign in', 'add sign in with github'), true);
+  assert.equal(m('sign in', 'sign container images'), false);
+  assert.equal(m('access', 'make the page accessible'), false);
+  assert.equal(m('n+1', 'fix the n+1 queries'), true);
+  assert.equal(m('n+1', '!!!'), false);
+  assert.equal(m('+++', 'anything +++'), false);
+  assert.equal(m('ci', 'ci pipeline'), true);
+  assert.equal(m('ci', 'circuit breaker'), false);
+});
+
+// Requests that must NOT pull a zone in: the false positives found in review.
+const NOT_CONCERNS = [
+  ['исправь формат даты в отчете', 'frontend'],
+  ['сделай запрос к API быстрее', 'data'],
+  ['обнови версию react', 'release'],
+  ['Почти все запросы к API медленные', 'privacy'],
+  ['Сделай страницу доступной для скринридеров', 'security'],
+  ['Проверь входные данные формы', 'security'],
+  ['Add SBOM generation and sign container images in CI', 'security'],
+  ['Run a chaos experiment: kill one availability zone', 'decision'],
+  ['add one more field to the export', 'decision'],
+  ['!!!', 'performance'],
+];
+
+for (const [request, concern] of NOT_CONCERNS) {
+  test(`router: "${request}" does not touch ${concern}`, () => {
+    assert.ok(!route(root, request, { profile: 'full' }).concerns.some((c) => c.id === concern));
+  });
+}
+
+test('router: reliability, testing and supply-chain zones join the team', () => {
+  const has = (q, id) => route(root, q, { profile: 'full' }).concerns.some((c) => c.id === id);
+  assert.ok(has('Define SLOs and an error budget for payments', 'reliability'));
+  assert.ok(has('Сделай страницу доступной для скринридеров', 'testing'));
+  assert.ok(has('Add SBOM generation and sign container images in CI', 'supply-chain'));
+  assert.ok(has('Сделай поиск по документам с эмбеддингами', 'ai'));
+});
+
+test('router: with no matching workflow the team comes from the concerns; inactive agents are unresolved, not members', () => {
+  const r = route(root, 'Document the public REST API in OpenAPI', { profile: 'full' });
+  assert.equal(r.workflow, null);
+  assert.ok(r.team.some((m) => m.agent === 'api-engineer'));
+  const solo = route(root, 'fix the login session bug', { profile: 'solo-dev' });
+  assert.ok(solo.team.every((m) => m.assignee));
+  assert.ok(solo.unresolved.some((u) => u.agent === 'security-engineer'));
+  const core = route(root, 'fix the login session bug', { profile: 'core' }).team;
+  assert.equal(new Set(core.map((m) => m.assignee)).size, core.length, 'one entry per assignee');
+  assert.deepEqual(core.find((m) => m.assignee === 'security-architect').covers, ['security-engineer']);
+});
+
+test('start/dispatch: specialists outside the plan, split into editors and read-only reviewers', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'runs-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const r = route(root, 'add OAuth login via GitHub with an SBOM in CI', { profile: 'core' });
+  const p = plan(root, r.workflow, r.request, { profile: 'core' });
+  p.specialists = outsideSpecialists(r.team, p.steps);
+  const planned = new Set(p.steps.flatMap((s) => s.assignees.map((a) => a.assignee)));
+  assert.ok(p.specialists.every((m) => m.assignee && !planned.has(m.assignee)), 'no nulls, nobody already in the plan');
+  startRun(root, p, { dir, id: 'sp' });
+  const card = dispatch(root, 'sp', 1, { dir }).text;
+  assert.ok(!card.includes('`null`'));
+  if (p.specialists.some((m) => m.readonly)) assert.match(card, /Independent reviewers to come/);
+  for (const m of p.specialists.filter((x) => x.readonly)) {
+    const editorsBlock = card.split('Independent reviewers to come')[0];
+    assert.ok(!editorsBlock.includes(`\`${m.assignee}\``), `${m.assignee} is read-only and must not be offered a step`);
+  }
 });
 
 test('router: a merged agent named by a project workflow resolves to its successor', () => {
@@ -113,9 +184,9 @@ test('memory loader: preamble order, process skills first, budget respected', ()
 test('reviewer: path rules pick specialists; fallbacks are merged per session', () => {
   const r = selectReviewers(root, ['src/auth/session.ts', 'package.json', 'api/openapi.yaml', 'README.md'], { profile: 'core' });
   const names = r.map((x) => x.assignee);
-  assert.deepEqual(names, ['code-reviewer', 'security-reviewer', 'software-engineer']);
+  assert.deepEqual(names, ['code-reviewer', 'security-reviewer']);
   assert.deepEqual(r[1].reasons.length, 2); // auth path and dependencies merge into one session
-  assert.deepEqual(r[2].covers, ['api-engineer']);
+  assert.deepEqual(r[0].covers, ['api-engineer']); // api-engineer would fall back to software-engineer, an author
 });
 
 test('reviewer: schema rule matches migrations and schemas, not documents about migration', () => {
@@ -129,6 +200,17 @@ test('reviewer: a performance review never falls back to the author of the optim
   const perf = resolveProfile(root, 'core').assigneeOf('performance-reviewer');
   assert.equal(perf.assignee, 'code-reviewer');
   assert.ok(r.some((x) => x.assignee === 'code-reviewer'));
+});
+
+test('reviewer: no review falls back to an editing agent; governance changes get a security review', () => {
+  for (const f of ['db/migrations/001.sql', 'api/openapi.yaml']) {
+    const r = selectReviewers(root, [f], { profile: 'core' });
+    assert.ok(r.every((x) => x.assignee !== 'software-engineer'), f);
+  }
+  for (const f of ['policies/review-routing.json', 'AGENTS.md', '.agents/profiles/core.json', 'policies/team-routing.json']) {
+    assert.ok(selectReviewers(root, [f], { profile: 'core' }).some((x) => x.assignee === 'security-reviewer'), f);
+  }
+  assert.ok(selectReviewers(root, ['db/migrations/001.sql'], { profile: 'full' }).some((x) => x.assignee === 'database-engineer'), 'active specialists still review');
 });
 
 test('evaluator: handoff fields and criteria coverage', () => {

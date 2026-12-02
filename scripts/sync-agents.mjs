@@ -145,6 +145,23 @@ for (const [old, next] of Object.entries(config.retiredAgents ?? {})) {
   if (agentIds.has(old)) errors.push(`org.config retiredAgents: "${old}" still exists as an agent`);
   if (!agentIds.has(successorOf(config, old))) errors.push(`org.config retiredAgents.${old}: successor "${next}" does not exist`);
 }
+// Team routing (policies/team-routing.json): concerns name existing agents and terms that can match a request.
+const teamRoutingFile = join(root, 'policies', 'team-routing.json');
+if (existsSync(teamRoutingFile)) {
+  const tr = JSON.parse(readFileSync(teamRoutingFile, 'utf8'));
+  const ids = new Set();
+  for (const c of tr.concerns ?? []) {
+    if (ids.has(c.id)) errors.push(`team-routing: concern "${c.id}" is defined twice`);
+    ids.add(c.id);
+    for (const a of c.agents ?? []) if (!agentIds.has(a)) errors.push(`team-routing: concern "${c.id}" names agent "${a}", which does not exist`);
+    for (const t of c.terms ?? []) {
+      if (typeof t !== 'string' || !/[\p{L}\p{N}]/u.test(t) || t !== t.toLowerCase().trim()) errors.push(`team-routing: concern "${c.id}" term ${JSON.stringify(t)} must be lower case and contain a letter or digit`);
+    }
+  }
+  for (const [stem, terms] of Object.entries(tr.lexicon ?? {})) {
+    if (stem.replace(/\$$/, '').length < 2 || typeof terms !== 'string' || !terms.trim()) errors.push(`team-routing: lexicon entry ${JSON.stringify(stem)} needs a stem of 2+ characters and English terms`);
+  }
+}
 for (const [tech, ids] of Object.entries(config.stackAgents ?? {})) {
   for (const id of ids) if (!agentIds.has(id)) errors.push(`org.config stackAgents.${tech}: agent "${id}" does not exist`);
 }

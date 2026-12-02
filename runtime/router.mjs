@@ -64,12 +64,24 @@ export function expandRequest(request, lexicon) {
   return added.length ? `${request} ${[...new Set(added)].join(' ')}` : request;
 }
 
-// Concerns whose terms occur in the (expanded) request, as whole words or phrases.
+// Lower case, diacritics removed, whitespace collapsed — the form both requests and terms are compared in.
+const normalize = (s) => String(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// A term matches as a whole word or phrase of the request: not inside a longer word ("access" ≠ "accessible"),
+// stop words kept ("sign in" ≠ "sign"), punctuation kept ("n+1"). Terms with no letter or digit never match.
+export function termMatcher(term) {
+  const t = normalize(term);
+  if (!/[\p{L}\p{N}]/u.test(t)) return () => false;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(t)}(?![\\p{L}\\p{N}])`, 'u');
+  return (text) => re.test(text);
+}
+
+// Concerns whose terms occur in the (expanded) request.
 export function detectConcerns(text, concerns) {
-  const words = ` ${tokenize(text).join(' ')} `;
-  const lower = ` ${String(text).toLowerCase()} `;
+  const norm = normalize(text);
   return concerns
-    .map((c) => ({ ...c, matched: c.terms.filter((t) => words.includes(` ${tokenize(t).join(' ')} `) || (/[^a-z0-9 ]/.test(t) && lower.includes(t))) }))
+    .map((c) => ({ ...c, matched: c.terms.filter((t) => termMatcher(t)(norm)) }))
     .filter((c) => c.matched.length);
 }
 
@@ -81,6 +93,12 @@ function sequenceActors(text) {
     for (const m of actor.matchAll(/`([a-z0-9-]+)`/g)) if (!out.includes(m[1])) out.push(m[1]);
   }
   return out;
+}
+
+// Concern specialists whose assignee is not already an assignee of the plan: they travel with the run.
+export function outsideSpecialists(team, steps) {
+  const planned = new Set(steps.flatMap((s) => s.assignees.map((a) => a.assignee).filter(Boolean)));
+  return team.filter((m) => m.source === 'concern' && !planned.has(m.assignee));
 }
 
 export function route(root, request, { profile, limit = 5 } = {}) {
@@ -105,15 +123,27 @@ export function route(root, request, { profile, limit = 5 } = {}) {
   const firstActor = section(wfText, 'Sequence').match(/^\|\s*1\b[^|]*\|\s*`([a-z0-9-]+)`/m)?.[1] ?? null;
   // The team: the workflow's actors in sequence order, then specialists of the concerns the request touches.
   // Zones of responsibility (concerns), not wording similarity, decide who joins.
+  // One entry per assignee (a fallback that lands on an agent already in the team is merged into it, listed in
+  // `covers`); agents with no assignee in the profile are reported as `unresolved`, never as team members.
   const concerns = detectConcerns(query, rules.concerns);
   const team = [];
-  const join_ = (agent, why) => {
-    if (team.some((m) => m.agent === agent)) return;
+  const unresolved = [];
+  const readonly = (id) => org.agents.find((x) => x.id === id)?.meta.readonly === true;
+  const join_ = (agent, source, why) => {
     const a = org.assigneeOf(agent);
-    if (a) team.push({ ...a, why });
+    if (!a?.assignee) {
+      if (!unresolved.some((u) => u.agent === agent)) unresolved.push({ agent, why });
+      return;
+    }
+    const prev = team.find((m) => m.assignee === a.assignee);
+    if (prev) {
+      if (prev.agent !== agent && !prev.covers.includes(agent)) prev.covers.push(agent);
+      return;
+    }
+    team.push({ ...a, source, why, readonly: readonly(a.assignee), covers: a.agent === a.assignee ? [] : [a.agent] });
   };
-  for (const a of sequenceActors(wfText)) join_(a, `workflow ${workflow}`);
-  for (const c of concerns) for (const a of c.agents) join_(a, `${c.id}: ${c.reason} (${c.matched.join(', ')})`);
+  for (const a of sequenceActors(wfText)) join_(a, 'workflow', `workflow ${workflow}`);
+  for (const c of concerns) for (const a of c.agents) join_(a, 'concern', `${c.id}: ${c.reason} (${c.matched.join(', ')})`);
   return {
     request,
     expanded: query === request ? null : query,
@@ -123,6 +153,7 @@ export function route(root, request, { profile, limit = 5 } = {}) {
     lead: firstActor ? org.assigneeOf(firstActor) : null,
     concerns: concerns.map((c) => ({ id: c.id, matched: c.matched })),
     team,
+    unresolved,
     agents,
   };
 }

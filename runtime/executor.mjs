@@ -57,8 +57,16 @@ export function dispatch(root, id, n, { dir } = {}) {
   const completeCmd = scriptHint(pm, 'org', `complete ${id} ${n} --handoff <file>`);
   const card = renderTaskCard(run, step, pm);
   const parts = [card];
-  if (run.specialists?.length) {
-    parts.push(`\n## Specialists for this request\n\nThe request touches zones outside this workflow's actors. Consult them, or hand them a step, when this step touches their zone:\n\n${run.specialists.map((m) => `- \`${m.assignee}\`${m.via === 'fallback' ? ` (for \`${m.agent}\`)` : ''} — ${m.why}`).join('\n')}\n`);
+  const specialists = (run.specialists ?? []).filter((m) => m.assignee);
+  if (specialists.length) {
+    const line = (m) => `- \`${m.assignee}\`${m.covers?.length ? ` (also for ${m.covers.map((c) => `\`${c}\``).join(', ')})` : ''} — ${m.why}`;
+    const editing = specialists.filter((m) => !m.readonly);
+    const reviewers = specialists.filter((m) => m.readonly);
+    const blocks = ['\n## Specialists for this request\n\nThe request touches zones outside this workflow\'s actors.'];
+    if (editing.length) blocks.push(`Consult them, or hand them a step, when this step touches their zone:\n\n${editing.map(line).join('\n')}`);
+    // Read-only agents review; they never take an authoring step (author ≠ reviewer).
+    if (reviewers.length) blocks.push(`Independent reviewers to come — leave their zone reviewable, do not hand them authoring work:\n\n${reviewers.map(line).join('\n')}`);
+    parts.push(`${blocks.join('\n\n')}\n`);
   }
   if (step.human) {
     parts.push(`\n## Human action required\n\n${step.actorText}: ${step.action}. Record the outcome with \`${completeCmd}\` or \`approve\`.\n`);

@@ -8,7 +8,7 @@ Fix a defect so that it stays fixed: reproduce, prove with a failing test, fix, 
 
 A bug report, a failing check, or a finding from exploratory testing or monitoring.
 
-Keywords: bug, fix, broken, wrong, error, defect, incorrect, crash, fails, regression, issue.
+Keywords: bug, fix, broken, wrong, error, defect, incorrect, crash, crashes, fails, regression, issue, accessibility, accessible, wcag, a11y.
 
 ## Actors
 
