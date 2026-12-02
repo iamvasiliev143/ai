@@ -36,4 +36,5 @@ One reference case per file, named `<agent>-NNN.md`. Validated by `npm run evals
 | [security-engineer-003](security-engineer-003.md) | `security-engineer` | process | hard |
 | [ai-engineer-003](ai-engineer-003.md) | `ai-engineer` | refusal | medium |
 | [sre-003](sre-003.md) | `sre` | refusal | medium |
+| [sre-004](sre-004.md) | `sre` | refusal | medium |
 | [software-architect-002](software-architect-002.md) | `software-architect` | refusal | medium |
