@@ -13,6 +13,25 @@ npm test             # framework tests: installer, runtime, council, brain, gate
 npm run check        # all pre-merge gates, the same as CI
 ```
 
+## License of contributions and sign-off
+
+Vectora Kit is licensed under the [MIT License](LICENSE), and contributions are accepted under the same license: by opening a pull request you license your contribution under MIT. There is no Contributor License Agreement ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md)).
+
+Every commit carries a sign-off of the [Developer Certificate of Origin 1.1](https://developercertificate.org/): a `Signed-off-by` line with the name and email of the commit's author. With it you certify that you wrote the change or otherwise have the right to submit it under the project's license, and that the contribution and the sign-off are kept as a public record. Git adds the line for you:
+
+```bash
+git commit -s -m "feat(skills): add a skill"
+# Signed-off-by: Your Name <you@example.com>   ← must match the commit author
+```
+
+The required `dco` check fails on a pull request with a commit that is not signed off. Fix it and force-push:
+
+```bash
+git rebase --signoff origin/main && git push --force-with-lease
+```
+
+Merge commits and bots (Renovate) are exempt. An AI agent commits under the identity of the person it works for and signs off with `-s`; that person certifies the commit by opening or approving the pull request.
+
 ## Making a change
 
 1. Open an issue first for anything larger than a fix: a new agent, skill, workflow, runtime adapter or a change to an installed contract (schemas, `.aios.yml` keys, manifest classes, npm script names, file locations). Contract changes need a framework ADR in [docs/framework/adr/](docs/framework/adr/README.md).
