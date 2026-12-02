@@ -1,4 +1,12 @@
 {
-  "$comment": "No MCP servers by default (ADR 0006). To connect one, follow integrations/mcp.md.",
-  "mcpServers": {}
+  "$comment": "MCP servers of the framework repository itself (ADR 0011); keep in sync with .codex/config.toml. Projects get an empty file from the installer (ADR 0006). GITHUB_PAT: a fine-grained token in your environment, never in a file.",
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}"
+      }
+    }
+  }
 }

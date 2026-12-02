@@ -1,2 +1,6 @@
-# MCP servers for Codex. None by default (ADR 0006); to connect one, follow integrations/mcp.md
-# and keep this file in sync with .mcp.json.
+# MCP servers of the framework repository itself (ADR 0011); keep in sync with .mcp.json.
+# Projects get an empty file from the installer (ADR 0006).
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT"

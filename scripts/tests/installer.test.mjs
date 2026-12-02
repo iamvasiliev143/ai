@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { detectStack, guessProject, hash, init, status, update, VERSION } from '../../bin/vectora-kit.mjs';
+import { detectStack, guessProject, hash, init, PROJECT_SEEDS, status, update, VERSION } from '../../bin/vectora-kit.mjs';
 import { parseYaml } from '../lib/yaml.mjs';
 import { ciWorkflow } from '../lib/ci-workflow.mjs';
 import { projectContext } from '../lib/runtimes.mjs';
@@ -113,6 +113,16 @@ test('stack detection and project guess', (t) => {
   const stack = detectStack(dir);
   assert.deepEqual(stack, { frontend: ['angular'], backend: ['nestjs'], database: ['postgres'], infrastructure: ['docker'] });
   assert.deepEqual(guessProject(stack), { type: 'web-app', profile: 'web-product' });
+});
+
+test('projects get no MCP servers, whatever the framework repository itself connects (ADR 0006, ADR 0011)', (t) => {
+  const dir = tmp(t, 'mcp-seeds');
+  init(dir, { profile: 'core' });
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, '.mcp.json'), 'utf8')).mcpServers, {});
+  assert.equal(readFileSync(join(dir, '.codex', 'config.toml'), 'utf8'), PROJECT_SEEDS['.codex/config.toml']);
+  assert.doesNotMatch(readFileSync(join(dir, '.codex', 'config.toml'), 'utf8'), /mcp_servers/);
+  const settings = JSON.parse(readFileSync(join(dir, '.claude', 'settings.json'), 'utf8'));
+  assert.equal(settings.enabledMcpjsonServers, undefined, 'only deny rules are merged into projects');
 });
 
 test('init into an empty directory: everything installed and all framework checks pass inside it', (t) => {

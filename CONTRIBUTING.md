@@ -4,7 +4,7 @@ Thank you for improving the framework. This file is about contributing to **this
 
 ## Setup
 
-Requires Node.js 22 or newer; there are no dependencies to install.
+Requires Node.js 22 or newer; there are no dependencies to install. Agents reach GitHub through the GitHub MCP server declared in `.mcp.json` ([ADR 0011](docs/framework/adr/0011-github-mcp-for-the-framework-repository.md)): set `GITHUB_PAT` in your environment to a fine-grained token for this repository (contents, pull requests, checks, issues). Never put it in a file.
 
 ```bash
 git clone https://github.com/vectora-os/kit.git && cd kit
