@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>vectora-os/.github:renovate-config"],
+  "packageRules": [
+    {
+      "description": "engines.node is the supported range of the framework (docs/compatibility.md), not a dependency to bump",
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "description": "The ai-checks workflow is a template installed into every project: action updates there change projects too, so they are never merged automatically",
+      "matchFileNames": [".github/workflows/ai-checks.yml"],
+      "automerge": false,
+      "labels": ["dependencies", "installed-template"]
+    }
+  ]
+}

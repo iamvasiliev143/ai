@@ -70,7 +70,10 @@
     "bin/**",
     "SECURITY.md",
     ".github/ISSUE_TEMPLATE/**",
-    ".github/workflows/framework-ci.yml"
+    ".github/workflows/framework-ci.yml",
+    ".github/rulesets/**",
+    ".github/CODEOWNERS",
+    "renovate.json"
   ],
   "gitignore": [
     "# Secrets",
