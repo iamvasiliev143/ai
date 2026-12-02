@@ -12,3 +12,4 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0006](0006-no-default-mcp-servers.md) | No MCP servers by default | proposed |
 | [0007](0007-runtime-layer.md) | Runtime layer: deterministic orchestration, LLM execution in agent runtimes | proposed |
 | [0008](0008-installer-and-project-config.md) | Installable framework: manifest, lock-based updates and project configuration | proposed |
+| [0010](0010-repository-governance.md) | Repository governance of the framework source: branch rules, code owners, Renovate | proposed |

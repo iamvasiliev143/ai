@@ -16,7 +16,7 @@ npm run check        # all pre-merge gates, the same as CI
 ## Making a change
 
 1. Open an issue first for anything larger than a fix: a new agent, skill, workflow, runtime adapter or a change to an installed contract (schemas, `.aios.yml` keys, manifest classes, npm script names, file locations). Contract changes need a framework ADR in [docs/framework/adr/](docs/framework/adr/README.md).
-2. Work in a branch and open a pull request; `main` is protected. Commits follow the [commit standard](standards/commits.md) (Conventional Commits); PRs follow the [pull request standard](standards/pull-requests.md), with the handoff report from the [PR template](.github/pull_request_template.md).
+2. Work in a branch named `<type>/<short-topic>` ([naming standard](standards/naming.md)) and open a pull request: `main` accepts changes only through a PR with green CI, and changes to agents, policies, the installer or CI need the code owner's review ([rulesets](.github/rulesets/main-pr-and-checks.json), [CODEOWNERS](.github/CODEOWNERS), [ADR 0010](docs/framework/adr/0010-repository-governance.md)). Dependencies are updated by Renovate ([renovate.json](renovate.json)). Commits follow the [commit standard](standards/commits.md) (Conventional Commits); PRs follow the [pull request standard](standards/pull-requests.md), with the handoff report from the [PR template](.github/pull_request_template.md).
 3. Code and tests go in the same change. `npm run check` must pass on your machine; CI runs it on Node 22, 24 and 26, Linux and Windows.
 4. Update the [changelog](CHANGELOG.md) under an "Unreleased" heading.
 
