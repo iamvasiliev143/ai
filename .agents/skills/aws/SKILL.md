@@ -13,7 +13,7 @@ Use AWS securely, reliably and cost-effectively through code.
 
 **Use when:** designing or changing AWS resources.
 
-**Not for:** cloud provider choice (`cloud-decision`).
+**Not for:** cloud provider choice (`decision-analyst`).
 
 ## Inputs
 

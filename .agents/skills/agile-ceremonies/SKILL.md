@@ -50,7 +50,7 @@ Keep a steady, visible flow of work with short feedback loops and continuous imp
 
 ## Example
 
-Sync summary: 3 items aging in review > 2 days; WIP limit of 4 proposed; `pr-reviewer` activation suggested.
+Sync summary: 3 items aging in review > 2 days; WIP limit of 4 proposed; `code-reviewer` activation suggested.
 
 ## Reusable prompt
 

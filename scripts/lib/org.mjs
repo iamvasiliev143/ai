@@ -197,12 +197,25 @@ export function profileName(config, argv = process.argv, env = process.env) {
   return env.AI_ORG_PROFILE || config.project?.agents?.profile || config.profile;
 }
 
+// The agent that now owns the zone of a removed agent (org.config "retiredAgents", ADR 0009); other ids are returned
+// unchanged. Lets projects that still name a merged agent keep working while they migrate.
+export function successorOf(config, id) {
+  const retired = config.retiredAgents ?? {};
+  const seen = new Set();
+  let current = id;
+  while (Object.hasOwn(retired, current) && typeof retired[current] === 'string' && !seen.has(current)) {
+    seen.add(current);
+    current = retired[current];
+  }
+  return current;
+}
+
 // Agents the project config adds on top of the profile: agents.extra, plus agents mapped from the
 // declared stack via org.config "stackAgents" unless agents.auto_stack is false.
 export function projectExtraAgents(config) {
   const p = config.project;
   if (!p) return [];
-  const extra = Array.isArray(p.agents?.extra) ? [...p.agents.extra] : [];
+  const extra = Array.isArray(p.agents?.extra) ? p.agents.extra.map((id) => successorOf(config, id)) : [];
   if (p.agents?.auto_stack !== false && p.stack && config.stackAgents) {
     const techs = Object.values(p.stack).flatMap((v) => (Array.isArray(v) ? v : [v])).map((t) => String(t).toLowerCase());
     for (const t of techs) extra.push(...(config.stackAgents[t] ?? []));

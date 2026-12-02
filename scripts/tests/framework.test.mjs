@@ -77,6 +77,8 @@ test('council CLI reproduces the committed example record', (t) => {
 
 test('brain: tokenizer drops stop words and punctuation', () => {
   assert.deepEqual(tokenize('How do we retry the Webhooks?'), ['retry', 'webhooks']);
+  // Combining marks are dropped, not treated as word breaks: "войти" stays one word.
+  assert.deepEqual(tokenize('Войти через ёлку, café'), ['воити', 'через', 'елку', 'cafe']);
 });
 
 test('brain: search ranks title matches first and demotes superseded entries', () => {

@@ -41,7 +41,7 @@ Make major decisions from several independent expert views, with structured disa
    Done when the brief is neutral — an outsider cannot tell the facilitator's preference.
 2. **Round 1 — blind positions.** Each member, in a separate session, writes a position file: preferred option, vote, confidence 0–1, rationale, conditions, risks. Members do not see each other's positions.
    Done when every member has a position file or an explicit abstention.
-3. **Round 2 — critique.** Members receive all positions anonymized and write the strongest critique of positions they disagree with; the devil's advocate (`failure-simulator`) attacks the leading option.
+3. **Round 2 — critique.** Members receive all positions anonymized and write the strongest critique of positions they disagree with; the devil's advocate (`researcher`, who does not vote) attacks the leading option.
    Done when every option has at least one critique.
 4. **Round 3 — rebuttal and final vote.** Members may change vote and confidence, stating what changed their mind.
    Done when final position files are saved.

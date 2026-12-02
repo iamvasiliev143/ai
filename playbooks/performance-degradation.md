@@ -53,7 +53,7 @@ First 15 minutes.
 
 ## Follow-up
 
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 

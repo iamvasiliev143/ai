@@ -2,21 +2,21 @@
   "$comment": "Council charters enforced by scripts/council.mjs. Human-readable explanation: docs/organization/councils.md. Changing a charter is an Engineering Council decision approved by a human.",
   "councils": {
     "architecture": {
-      "members": ["software-architect", "solution-architect", "staff-engineer", "security-architect", "sre", "decision-agent", "domain-engineer"],
+      "members": ["software-architect", "security-architect", "sre", "decision-analyst", "domain-engineer"],
       "quorum": 4,
       "threshold": 0.67,
       "veto": ["security-architect"],
       "approver": "Architecture owner"
     },
     "engineering": {
-      "members": ["principal-engineer", "staff-engineer", "tech-lead", "engineering-manager", "qa-engineer", "developer-experience-engineer", "agent-engineer"],
+      "members": ["software-architect", "delivery-manager", "qa-engineer", "developer-experience-engineer", "agent-engineer"],
       "quorum": 4,
       "threshold": 0.6,
       "veto": [],
       "approver": "Head of engineering"
     },
     "security": {
-      "members": ["security-architect", "security-reviewer", "application-security-engineer", "privacy-specialist", "iam-specialist", "compliance-engineer"],
+      "members": ["security-architect", "security-reviewer", "security-engineer", "privacy-specialist"],
       "quorum": 3,
       "threshold": 0.75,
       "veto": ["security-architect", "privacy-specialist"],

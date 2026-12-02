@@ -1,6 +1,6 @@
 # Checklist: Prompt review
 
-Owner: `prompt-engineer` · Used in: prompt and agent prompt changes
+Owner: `ai-engineer` · Used in: prompt and agent prompt changes
 
 ## When to use
 

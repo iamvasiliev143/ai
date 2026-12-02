@@ -9,7 +9,7 @@
 // Exit code 1 — problems found.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { headings, loadAgents, section } from './lib/org.mjs';
+import { headings, loadAgents, loadConfig, section, successorOf } from './lib/org.mjs';
 import { classify, frameworkFiles, loadManifest } from './lib/manifest.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -88,11 +88,14 @@ for (const [d, required] of Object.entries(REQUIRED)) {
 
 // 3. Agents named in actor sections exist.
 const agentIds = new Set(loadAgents(root).map((a) => a.id));
+const orgConfig = loadConfig(root);
 for (const [d, title] of [['workflows', 'Actors'], ['playbooks', 'Roles']]) {
   for (const f of walk(join(root, d)).filter((x) => x.endsWith('.md') && !x.endsWith('README.md'))) {
     const text = section(readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), title);
     for (const m of text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+|sre)`/g)) {
-      if (!agentIds.has(m[1])) problems.push(`${rel(f)}: actor \`${m[1]}\` is not an agent`);
+      if (agentIds.has(m[1])) continue;
+      const next = successorOf(orgConfig, m[1]);
+      problems.push(next !== m[1] ? `${rel(f)}: actor \`${m[1]}\` was merged into \`${next}\` (docs/framework/adr/0009-minimal-agent-roster.md)` : `${rel(f)}: actor \`${m[1]}\` is not an agent`);
     }
   }
 }

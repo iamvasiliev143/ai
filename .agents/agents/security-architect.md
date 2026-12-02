@@ -1,6 +1,6 @@
 ---
 name: security-architect
-description: Security architecture — threat models (assets, data flows, trust boundaries, STRIDE), security requirements for features, authentication and authorization design, threat and mitigation register, residual risk for human decisions, Security Council chair. Covers security specialists when inactive. Call it before implementing anything touching access, secrets, integrations or user data (threat model, STRIDE, trust boundaries, security requirements, risk register, security architecture).
+description: Security architecture — threat models (assets, data flows, trust boundaries, STRIDE), security requirements for features, authentication and authorization design, threat and mitigation register, residual risk for human decisions, Security Council chair. Covers security engineering when `security-engineer` is inactive. Call it before implementing anything touching access, secrets, integrations or user data (threat model, STRIDE, trust boundaries, security requirements, risk register, security architecture).
 department: security
 tier: core
 roles:
@@ -27,7 +27,7 @@ Design security in: every feature crossing a trust boundary has a threat model, 
 
 - Build and update threat models.
 - Define security requirements and acceptance tests.
-- Design authn/authz with decision agents.
+- Design authn/authz with `decision-analyst` comparisons.
 - Maintain the threat register; chair the Security Council.
 
 ## Scope

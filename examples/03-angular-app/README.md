@@ -53,18 +53,18 @@ npm scripts after install: `start`, `build`, `setup:ai`, `check`, `check:docs`, 
 
 Active agents (26) — profile plus agents added for the detected stack:
 
-`accessibility-tester`, `agent-engineer`, `ai-evaluator`, `api-engineer`, `automation-engineer`, `backend-engineer`, `code-reviewer`, `council-facilitator`, `database-engineer`, `delivery-manager`, `devops-engineer`, `frontend-engineer`, `incident-commander`, `knowledge-curator`, `performance-engineer`, `privacy-specialist`, `product-manager`, `qa-engineer`, `researcher`, `security-architect`, `security-reviewer`, `skill-engineer`, `software-architect`, `software-engineer`, `sre`, `technical-writer`
+`qa-engineer`, `agent-engineer`, `ai-evaluator`, `api-engineer`, `backend-engineer`, `code-reviewer`, `council-facilitator`, `database-engineer`, `delivery-manager`, `devops-engineer`, `frontend-engineer`, `incident-commander`, `context-engineer`, `performance-engineer`, `privacy-specialist`, `product-manager`, `researcher`, `security-architect`, `security-reviewer`, `skill-engineer`, `software-architect`, `software-engineer`, `sre`, `technical-writer`
 
 ## First tasks
 
 ```text
 $ npm run org -- route "build an accessible checkout dialog"
 Workflow: mcp-integration  (candidates: mcp-integration 1.97, new-feature 1.9)
-Lead: software-engineer (for mcp-engineer)
+Lead: software-engineer (for ai-engineer)
 
 $ npm run org -- route "upgrade angular to the next major version"
 Workflow: dependency-upgrade  (candidates: dependency-upgrade 5.05, emergency-response 2.43, migration 2.11)
-Lead: software-engineer (for dependency-engineer)
+Lead: software-engineer (for software-engineer)
 ```
 
 ## Gates right after install

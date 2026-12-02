@@ -20,7 +20,7 @@ Legend: **[H]** — performed by a human with access; **[A]** — agent-assisted
 
 - `incident-commander` — coordination, timeline, updates [A]
 - `sre` — diagnosis and mitigation proposals [A]
-- `secrets-scanner` — exposure scope, redacted [A]
+- `security-reviewer` — exposure scope, redacted [A]
 - `security-architect` — rotation plan [A]
 - Human on call — executes every production action [H]
 
@@ -58,7 +58,7 @@ First 15 minutes.
 ## Follow-up
 
 - Add a prevention: pre-commit scan, log filter, CI masking.
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 

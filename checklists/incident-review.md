@@ -1,6 +1,6 @@
 # Checklist: Incident review
 
-Owner: `root-cause-analyst` · Used in: postmortems
+Owner: `sre` · Used in: postmortems
 
 ## When to use
 

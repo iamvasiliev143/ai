@@ -23,7 +23,7 @@ Format and scoring — [agent-quality README](README.md).
 
 ## PROD-002: Prioritize a backlog
 
-**Agents:** `product-manager`, `portfolio-manager`
+**Agents:** `product-manager`
 **Input:** We have 12 requested features, one compliance deadline in 6 weeks and growing tech debt. How do we order the work?
 
 **Expected:**

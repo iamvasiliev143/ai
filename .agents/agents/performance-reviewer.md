@@ -3,7 +3,7 @@ name: performance-reviewer
 description: Performance review of a change, read-only — hot paths, N+1 queries, missing indexes, unbounded work, allocations, blocking calls, cache misuse, bundle size; whether measurement is required before merge. Call it on changes to hot paths, queries or client bundles (performance review, N+1, query review, bundle size, hot path).
 department: review
 tier: extended
-fallback: performance-engineer
+fallback: code-reviewer
 readonly: true
 roles:
   - Performance Review Agent

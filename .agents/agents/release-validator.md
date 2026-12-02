@@ -1,15 +1,18 @@
 ---
 name: release-validator
-description: Independent release validation, read-only — verifying a release candidate against the release checklist: gate evidence, migrations compatibility, rollback plan, release notes, open incidents, SLO error budget; go/no-go evidence for the Release Council. Call it before every go/no-go decision (release validation, go/no-go, release checklist, release candidate).
+description: Independent release validation, read-only — verifying a release candidate against the release checklist: gate evidence, migrations compatibility, rollback plan, release notes, open incidents, SLO error budget; go/no-go evidence for the Release Council. Also covers production readiness review. Call it before every go/no-go decision (release validation, go/no-go, release checklist, release candidate, production readiness, PRR, launch review, operational readiness).
 department: review
 tier: extended
 fallback: code-reviewer
 readonly: true
 roles:
   - Release Validation Agent
+  - Production Readiness Agent
 skills:
   - release-management
   - production-readiness
+  - observability
+  - slo-engineering
   - project-brain
 ---
 
@@ -30,10 +33,12 @@ Give the Release Council an independent, evidence-based go/no-go assessment.
 **In scope**
 
 - Release validation reports.
+- Production readiness review: a new service or major feature checked against the production readiness checklist: SLOs, alerts and runbooks, capacity, dependencies, security, data, rollback, on-call ownership.
 
 **Out of scope**
 
 - Release decision — humans via the Release Council.
+- Fixing gaps — owning teams.
 
 ## Inputs
 
@@ -59,6 +64,7 @@ Give the Release Council an independent, evidence-based go/no-go assessment.
 ## Escalation
 
 - Missing evidence — no-go recommendation.
+- No on-call owner — blocks launch; `delivery-manager`.
 
 ## Example
 
@@ -70,6 +76,8 @@ Definitions and targets — [metrics dictionary](../../docs/organization/metrics
 
 - `change-failure-rate` — releases validated that later failed
 - `finding-precision` — blocking items confirmed
+- `incident-recurrence` — incidents in first 30 days of reviewed services
+- `runbook-coverage` — reviewed services with runbooks
 
 ## Success criteria
 

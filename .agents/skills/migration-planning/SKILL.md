@@ -13,7 +13,7 @@ Move from old to new in reversible steps with verification at each one.
 
 **Use when:** any migration of systems, frameworks, data or infrastructure.
 
-**Not for:** executing steps (`migration-engineer` agent).
+**Not for:** executing steps (`software-engineer` agent).
 
 ## Inputs
 

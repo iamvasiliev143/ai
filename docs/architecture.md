@@ -11,7 +11,7 @@ flowchart TB
     CNC["Councils + debate protocol<br/>docs/organization/"]
   end
   subgraph Organization["Organization — who"]
-    AG[".agents/agents/<br/>110 agents · roles · KPIs"]
+    AG[".agents/agents/<br/>37 agents · zones · KPIs"]
     PRE[".agents/agent-preamble.md<br/>shared operating rules"]
     CFG[".agents/org.config.json<br/>departments · profiles"]
   end

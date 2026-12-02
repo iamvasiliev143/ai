@@ -51,7 +51,7 @@ Keep the engineering organization effective, healthy and improving with evidence
 
 ## Example
 
-Lead time dominated by review wait; activating `pr-reviewer` for triage cut median review wait from 2.1 to 0.6 days.
+Lead time dominated by review wait; activating `code-reviewer` for triage cut median review wait from 2.1 to 0.6 days.
 
 ## Reusable prompt
 

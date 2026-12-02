@@ -13,11 +13,10 @@ Keywords: add, build, implement, create, feature, capability, support, enable, n
 ## Actors
 
 - `product-manager` — brief, PRD, stories, acceptance
-- `software-architect` — technical design, ADR
+- `software-architect` — technical design, ADR; contracts before parallel work
 - `security-architect` — threat model and security requirements
 - `privacy-specialist` — personal data map (if any)
 - `delivery-manager` — task cards and dependency graph
-- `tech-lead` — contracts before parallel work
 - `software-engineer` — implementation (or backend/frontend specialists)
 - `qa-engineer` — test plan and tests
 - `code-reviewer` — independent review
@@ -80,14 +79,14 @@ flowchart LR
 | 3 (A) | `security-architect` | Threat model update | `templates/threat-model.md` | — |
 | 4 (A) | `privacy-specialist` | Personal data map | privacy requirements | — |
 | 5 | `council-facilitator` | Architecture Council if major | council record | Human accepts ADR |
-| 6 | `tech-lead` | Agree contracts | committed API/event contracts | Contracts merged |
+| 6 | `software-architect` | Agree contracts | committed API/event contracts | Contracts merged |
 | 7 | `delivery-manager` | Task cards and graph | `templates/task-card.md` | Definition of Ready |
 | 8 (B) | `software-engineer` | Implement with tests | PRs + handoff reports | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 | 9 (B) | `qa-engineer` | Test plan and automated tests | tests, test report | — |
 | 10 | `code-reviewer` + `security-reviewer` | Independent reviews | review reports | Verdict Ready / PASS |
 | 11 | `product-manager` | Product acceptance | acceptance with evidence | Human merge decision — merging to `main` is never done by an agent |
 | 12 (C) | `technical-writer` | Documentation | docs PR | — |
-| 13 (C) | `knowledge-curator` | Lessons to Project Brain | brain entries | — |
+| 13 (C) | `context-engineer` | Lessons to Project Brain | brain entries | — |
 | 14 | `release-manager` | Ship via release workflow | release record | Release Council + human |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.

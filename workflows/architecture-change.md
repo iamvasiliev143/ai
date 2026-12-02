@@ -8,17 +8,17 @@ Make a significant structural or technology decision collectively and record it.
 
 A design needs a new decision: storage, boundaries, integration, new technology or service, data ownership.
 
-Keywords: architecture, redesign, choose, should we use, vs, versus, or, which one, alternatives, trade-offs, compare options, technology, database, queue, framework, service boundaries, adr, rfc, decision, replace.
+Keywords: architecture, redesign, choose, should we use, vs, versus, or, which one, alternatives, trade-offs, compare options, technology, database, queue, framework, service boundaries, adr, rfc, decision, replace, refactor, refactoring, restructure, modularize, technical debt.
 
 ## Actors
 
 - `software-architect` — RFC and ADR author
-- `researcher` — facts
+- `decision-analyst` — options compared in a decision record
 - `council-facilitator` — council session
-- `failure-simulator` — devil's advocate, FMEA
+- `sre` — pre-mortem and FMEA; operability impact
+- `researcher` — facts; devil's advocate in the council (does not vote)
 - `security-architect` — security impact, veto
-- `sre` — operability impact
-- `architecture-writer` — diagrams
+- `technical-writer` — diagrams
 - Human owners — architecture owner accepts the ADR
 
 ## Inputs
@@ -32,7 +32,7 @@ flowchart LR
   S1["1. RFC with options"]
   subgraph P2[parallel]
     S2["2. External facts"]
-    S3["3. Decision analysis (or *-decision agent)"]
+    S3["3. Decision analysis"]
     S4["4. Pre-mortem / FMEA"]
   end
   S5["5. Architecture Council rounds"]
@@ -58,12 +58,12 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | 1 | `software-architect` | RFC with options | `templates/rfc.md` | — |
 | 2 (A) | `researcher` | External facts | research report | — |
-| 3 (A) | `software-architect` | Decision analysis (or *-decision agent) | `templates/decision-record.md` | — |
-| 4 (A) | `failure-simulator` | Pre-mortem / FMEA | top risks | — |
+| 3 (A) | `decision-analyst` | Decision analysis | `templates/decision-record.md` | — |
+| 4 (A) | `sre` | Pre-mortem / FMEA | top risks | — |
 | 5 | `council-facilitator` | Architecture Council rounds | positions + tally | Quorum, no veto |
 | 6 | `council-facilitator` | Consensus record | `templates/council-record.md` | Human architecture owner decides |
 | 7 | `software-architect` | ADR accepted | `templates/adr.md` | — |
-| 8 (B) | `architecture-writer` | Update diagrams and overview | architecture overview | — |
+| 8 (B) | `technical-writer` | Update diagrams and overview | architecture overview | — |
 | 9 (B) | `delivery-manager` | Plan implementation | task cards | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
@@ -85,7 +85,7 @@ Research, decision analysis and pre-mortem run in parallel (group A); council me
 
 ## Escalation
 
-- No quorum or deadlock → `principal-engineer` arbitration, then human.
+- No quorum or deadlock → the human architecture owner decides.
 - Veto → human owner with the veto rationale.
 
 ## Outputs and artifacts

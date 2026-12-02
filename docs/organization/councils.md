@@ -10,7 +10,7 @@ Which decisions need a council is defined in the [approval matrix](../../policie
 - **Quorum:** the minimum number of members who cast a non-abstain vote. No quorum — no recommendation.
 - **Threshold:** the share of confidence-weighted support needed for "consensus" (default ⅔).
 - **Veto:** listed members can block a recommendation in their area; a veto is recorded and goes to the human as is.
-- **Devil's advocate:** `failure-simulator` (or its fallback) attacks the leading option in round 2; it does not vote.
+- **Devil's advocate:** `researcher` (read-only, a member of no council) attacks the leading option in round 2 with evidence; it does not vote. `sre` contributes the failure-mode analysis as a voting member.
 - **Inactive members:** replaced by their fallback agent, noted in the record.
 - **Output:** a consensus record (`templates/council-record.md`) linked from the resulting ADR, standard or release record.
 
@@ -19,7 +19,7 @@ Which decisions need a council is defined in the [approval matrix](../../policie
 | Item | Value |
 | --- | --- |
 | Decides | New ADRs classified as major: storage, service boundaries, integration styles, new infrastructure, external services, data ownership, irreversible changes |
-| Members | `software-architect` (lead), `solution-architect`, `staff-engineer`, `security-architect`, `sre`, the relevant `*-decision` agent, the affected domain engineer |
+| Members | `software-architect` (lead), `security-architect`, `sre`, `decision-analyst`, the affected domain engineer |
 | Quorum | 4 |
 | Threshold | 0.67 |
 | Veto | `security-architect` on security-critical decisions |
@@ -30,7 +30,7 @@ Which decisions need a council is defined in the [approval matrix](../../policie
 | Item | Value |
 | --- | --- |
 | Decides | Engineering standards, cross-team practices, quality gate changes, tooling adopted organization-wide, technical debt budgets, consolidation of agents or skills |
-| Members | `principal-engineer` (lead), `staff-engineer`, `tech-lead`, `engineering-manager`, `qa-engineer`, `developer-experience-engineer`, `agent-engineer` |
+| Members | `software-architect` (lead), `delivery-manager`, `qa-engineer`, `developer-experience-engineer`, `agent-engineer` |
 | Quorum | 4 |
 | Threshold | 0.6 |
 | Veto | — |
@@ -41,7 +41,7 @@ Which decisions need a council is defined in the [approval matrix](../../policie
 | Item | Value |
 | --- | --- |
 | Decides | Trust boundary changes, authentication and authorization models, new MCP servers or external skills, residual risks of medium and above, security exceptions, incident disclosure recommendations |
-| Members | `security-architect` (lead), `security-reviewer`, `application-security-engineer`, `privacy-specialist`, `iam-specialist`, `compliance-engineer` |
+| Members | `security-architect` (lead), `security-reviewer`, `security-engineer`, `privacy-specialist` |
 | Quorum | 3 |
 | Threshold | 0.75 |
 | Veto | `security-architect`, `privacy-specialist` |

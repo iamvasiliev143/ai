@@ -1,6 +1,6 @@
 # Checklist: Repository audit
 
-Owner: `repository-auditor` · Used in: periodic repository health audit
+Owner: `code-reviewer` · Used in: periodic repository health audit
 
 ## When to use
 

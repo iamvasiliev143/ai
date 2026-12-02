@@ -13,7 +13,7 @@ Keywords: research, investigate, find out, documentation, prior art, how does, w
 ## Actors
 
 - `researcher` — research and synthesis
-- `knowledge-curator` — records durable findings
+- `context-engineer` — records durable findings
 - Human owners — use the findings
 
 ## Inputs
@@ -41,7 +41,7 @@ flowchart LR
 | 2 | `researcher` | Gather primary sources | source list | — |
 | 3 | `researcher` | Verify key claims | cross-checks / experiment | — |
 | 4 | `researcher` | Synthesize with confidence | `templates/research-report.md` | — |
-| 5 | `knowledge-curator` | Record durable findings | brain entry | — |
+| 5 | `context-engineer` | Record durable findings | brain entry | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
 

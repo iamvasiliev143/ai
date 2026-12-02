@@ -15,9 +15,9 @@ Keywords: region down, disaster, multiple systems, data loss, crisis, emergency,
 - `incident-commander` — overall command
 - `sre` — reliability workstream lead
 - `security-architect` — security workstream lead
-- `cloud-architect` — region and DR decisions input
+- `cloud-engineer` — region and DR decisions input
 - Human communications lead — external communications
-- `knowledge-curator` — records
+- `context-engineer` — records
 - Human owners — executive decisions, DR activation, disclosure
 
 ## Inputs
@@ -52,10 +52,10 @@ flowchart LR
 | 1 | `incident-commander` | Declare emergency, workstreams | command structure | Executive human informed |
 | 2 (A) | `sre` | Availability workstream | mitigation plan | — |
 | 3 (A) | `security-architect` | Security workstream | containment plan | — |
-| 4 (A) | `cloud-architect` | DR options | failover proposal | — |
+| 4 (A) | `cloud-engineer` | DR options | failover proposal | — |
 | 5 | human executive | Decide DR activation | decision | Human decision |
 | 6 | `incident-commander` | Coordinated recovery and comms | timeline, updates | — |
-| 7 | `root-cause-analyst` | Joint postmortem | postmortem | — |
+| 7 | `sre` | Joint postmortem | postmortem | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
 

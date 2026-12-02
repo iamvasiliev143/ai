@@ -12,11 +12,10 @@ Keywords: migrate, migration, move, cloud, platform, framework upgrade, strangle
 
 ## Actors
 
-- `software-architect` — plan owner (or `cloud-architect` for cloud)
-- `migration-engineer` — executes steps
-- `failure-simulator` — pre-mortem
+- `software-architect` — plan owner (or `cloud-engineer` for cloud)
+- `software-engineer` — executes steps
+- `sre` — pre-mortem; operability and rollback
 - `qa-engineer` — verification
-- `sre` — operability and rollback
 - `release-manager` — cutover release
 - Human owners — cutover decision
 
@@ -49,11 +48,11 @@ flowchart LR
 | # | Actor | Action | Output | Gate |
 | --- | --- | --- | --- | --- |
 | 1 | `software-architect` | Migration plan | `templates/migration-plan.md` | — |
-| 2 (A) | `failure-simulator` | Pre-mortem | risks and mitigations | — |
+| 2 (A) | `sre` | Pre-mortem | risks and mitigations | — |
 | 3 (A) | `sre` | Rollback and monitoring plan | runbook | — |
-| 4 | `migration-engineer` | Implement step N | PR per step | pre-merge gates: `npm run check` (policies/quality-gates.md) |
+| 4 | `software-engineer` | Implement step N | PR per step | pre-merge gates: `npm run check` (policies/quality-gates.md) |
 | 5 | `qa-engineer` | Verify and reconcile | reconciliation report | Reconciliation clean |
-| 6 | `migration-engineer` | Rehearse cutover and rollback | rehearsal report | — |
+| 6 | `software-engineer` | Rehearse cutover and rollback | rehearsal report | — |
 | 7 | `release-manager` | Cutover release | release record | Release Council + human |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.

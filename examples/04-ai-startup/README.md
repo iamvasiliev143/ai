@@ -59,7 +59,7 @@ npm scripts after install: `dev`, `setup:ai`, `check`, `check:docs`, `check:link
 
 Active agents (32) — profile plus agents added for the detected stack:
 
-`agent-engineer`, `ai-engineer`, `ai-evaluator`, `ai-model-decision`, `api-engineer`, `backend-engineer`, `code-reviewer`, `council-facilitator`, `database-engineer`, `delivery-manager`, `devops-engineer`, `frontend-engineer`, `incident-commander`, `knowledge-curator`, `mcp-engineer`, `ml-engineer`, `performance-engineer`, `privacy-specialist`, `product-manager`, `prompt-engineer`, `qa-engineer`, `rag-engineer`, `researcher`, `search-engine-decision`, `security-architect`, `security-reviewer`, `skill-engineer`, `software-architect`, `software-engineer`, `sre`, `tech-lead`, `technical-writer`
+`agent-engineer`, `ai-engineer`, `ai-evaluator`, `decision-analyst`, `api-engineer`, `backend-engineer`, `code-reviewer`, `council-facilitator`, `database-engineer`, `delivery-manager`, `devops-engineer`, `frontend-engineer`, `incident-commander`, `context-engineer`, `ml-engineer`, `performance-engineer`, `privacy-specialist`, `product-manager`, `qa-engineer`, `researcher`, `security-architect`, `security-reviewer`, `skill-engineer`, `software-architect`, `software-engineer`, `sre`, `technical-writer`
 
 ## First tasks
 

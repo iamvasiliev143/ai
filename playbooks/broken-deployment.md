@@ -19,8 +19,7 @@ Legend: **[H]** — performed by a human with access; **[A]** — agent-assisted
 
 - `incident-commander` — coordination, timeline, updates [A]
 - `sre` — diagnosis and mitigation proposals [A]
-- `devops-engineer` — deployment diagnosis [A]
-- `kubernetes-engineer` — workload events [A]
+- `devops-engineer` — deployment diagnosis; workload events [A]
 - Human on call — executes every production action [H]
 
 ## Immediate actions
@@ -54,7 +53,7 @@ First 15 minutes.
 
 ## Follow-up
 
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 

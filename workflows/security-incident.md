@@ -14,11 +14,10 @@ Keywords: breach, leak, leaked, compromised, vulnerability exploited, security i
 
 - `incident-commander` — coordination
 - `security-architect` — security lead
-- `secrets-scanner` — scope of secret exposure
-- `cloud-security-engineer` — cloud forensics support
-- `privacy-specialist` — personal data impact
-- `compliance-engineer` — notification obligations input
-- `root-cause-analyst` — post-incident analysis
+- `security-reviewer` — scope of secret exposure
+- `security-engineer` — cloud forensics support
+- `privacy-specialist` — personal data impact; notification obligations input
+- `sre` — post-incident analysis
 - Human owners — containment actions, disclosure, legal
 
 ## Inputs
@@ -54,12 +53,12 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | 1 | `incident-commander` | Declare and assign roles | incident record | Human security owner informed |
 | 2 | `security-architect` | Containment plan | actions for humans | On-call human executes |
-| 3 (A) | `secrets-scanner` | Exposure scope | redacted findings | — |
+| 3 (A) | `security-reviewer` | Exposure scope | redacted findings | — |
 | 4 (A) | `privacy-specialist` | Personal data impact | impact assessment | — |
-| 5 (A) | `cloud-security-engineer` | Evidence and logs review | evidence list | — |
+| 5 (A) | `security-engineer` | Evidence and logs review | evidence list | — |
 | 6 | `security-architect` | Eradication and recovery plan | plan | Security Council (lightweight) + human |
-| 7 | `compliance-engineer` | Notification obligations input | notes for counsel | — |
-| 8 | `root-cause-analyst` | RCA and postmortem | `templates/postmortem.md` | — |
+| 7 | `privacy-specialist` | Notification obligations input | notes for counsel | — |
+| 8 | `sre` | RCA and postmortem | `templates/postmortem.md` | — |
 
 Steps with the same letter in parentheses run in parallel, in separate sessions and worktrees with disjoint allowed files.
 

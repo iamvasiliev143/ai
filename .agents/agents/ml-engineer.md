@@ -38,7 +38,7 @@ Build reproducible ML pipelines from data to monitored models in production.
 **Out of scope**
 
 - LLM API integration — `ai-engineer`.
-- Data governance — `data-architect`, `privacy-specialist`.
+- Data governance — `database-engineer`, `privacy-specialist`.
 
 ## Inputs
 
@@ -68,7 +68,7 @@ Build reproducible ML pipelines from data to monitored models in production.
 
 ## Escalation
 
-- Training data rights or bias concerns — the owner and `compliance-engineer`.
+- Training data rights or bias concerns — the owner and `privacy-specialist`.
 
 ## Example
 

@@ -108,6 +108,7 @@ export function tokenize(text) {
   return String(text)
     .toLowerCase()
     .normalize('NFKD')
+    .replace(/\p{M}/gu, '') // drop combining marks instead of splitting on them: й → и, é → e
     .split(/[^\p{L}\p{N}]+/u)
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
@@ -191,7 +192,7 @@ export function checkEntries(root, { strict = false, today = new Date().toISOStr
   return { entries: entries.length, errors, stale };
 }
 
-export function newEntry(root, type, title, { owner = 'knowledge-curator', tags = [], today = new Date().toISOString().slice(0, 10) } = {}) {
+export function newEntry(root, type, title, { owner = 'context-engineer', tags = [], today = new Date().toISOString().slice(0, 10) } = {}) {
   const config = loadBrainConfig(root);
   const t = config.types[type];
   if (!t) throw new Error(`unknown type "${type}". Known: ${Object.keys(config.types).join(', ')}`);
@@ -245,7 +246,7 @@ function main(argv) {
       console.error(usage('new <type> "<title>" [--owner <agent>] [--tags a,b]'));
       return 1;
     }
-    const path = newEntry(root, type, title, { owner: opt('--owner') ?? 'knowledge-curator', tags: (opt('--tags') ?? '').split(',').filter(Boolean) });
+    const path = newEntry(root, type, title, { owner: opt('--owner') ?? 'context-engineer', tags: (opt('--tags') ?? '').split(',').filter(Boolean) });
     console.log(`brain: created ${path} (status: draft)`);
     return 0;
   }

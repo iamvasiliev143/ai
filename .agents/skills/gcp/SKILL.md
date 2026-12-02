@@ -13,7 +13,7 @@ Use Google Cloud securely, reliably and cost-effectively through code.
 
 **Use when:** designing or changing Google Cloud resources.
 
-**Not for:** cloud provider choice (`cloud-decision`).
+**Not for:** cloud provider choice (`decision-analyst`).
 
 ## Inputs
 

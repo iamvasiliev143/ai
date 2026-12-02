@@ -18,7 +18,7 @@ Legend: **[H]** — performed by a human with access; **[A]** — agent-assisted
 
 - `incident-commander` — coordination, timeline, updates [A]
 - `sre` — diagnosis and mitigation proposals [A]
-- `cloud-architect` — DR plan owner [A]
+- `cloud-engineer` — DR plan owner [A]
 - `database-engineer` — restore and reconciliation [A]
 - Human on call — executes every production action [H]
 
@@ -57,7 +57,7 @@ First 15 minutes.
 ## Follow-up
 
 - DR drill improvements; backup gaps fixed.
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 

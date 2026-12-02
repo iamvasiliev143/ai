@@ -1,5 +1,5 @@
 // Runtime CLI: npm run org -- <command>. Pipeline: Task → route → plan → (context + skills) → dispatch → complete → review → evaluate.
-//   route "<request>" [--profile p] [--json]          workflow and agents for a request
+//   route "<request>" [--profile p] [--json]          workflow, lead and team for a request
 //   context <agent> "<task>" [--budget 24000] [--json] context pack and selected skills
 //   plan <workflow> "<request>" [--run] [--json]      plan from the workflow; --run starts a run in .runs/
 //   start "<request>" [--workflow w]                  route + plan + start a run in one step
@@ -11,7 +11,7 @@
 //   evaluate handoff <file> [--card <file>] | evaluate case <case.md> <result.md> | evaluate quality <suite.md> <id> <answer.md>
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { route } from './router.mjs';
+import { outsideSpecialists, route } from './router.mjs';
 import { loadContext, renderContext } from './memory-loader.mjs';
 import { plan } from './task-planner.mjs';
 import { approve, complete, dispatch, fail, loadRun, nextSteps, runStatus, startRun } from './executor.mjs';
@@ -39,10 +39,14 @@ function showPlan(p) {
   return [`Plan: ${p.title} (${p.workflow}), profile "${p.profile}"`, ...p.steps.map((s) => `  stage ${s.stage}${s.group ? ` [${s.group}]` : ''}  ${String(s.n).padStart(2)}. ${s.action} — ${s.human ? `human: ${s.actorText}` : s.assignees.map((a) => `${a.assignee ?? '?'}${a.via === 'fallback' ? ` (for ${a.agent})` : ''}`).join(' + ')}${s.needsHuman ? '  ⏸ human gate' : ''}`), ...(p.unresolved.length ? [`Unresolved actors: ${p.unresolved.join(', ')}`] : [])].join('\n');
 }
 
+function showTeam(team) {
+  return team.length ? team.map((m) => `  ${m.assignee}${m.covers?.length ? ` (also for ${m.covers.join(', ')})` : ''}${m.readonly ? ' [read-only]' : ''} — ${m.why}`) : ['  —'];
+}
+
 const commands = {
   route() {
     const r = route(root, pos[1], { profile });
-    out(r, [`Workflow: ${r.workflow ?? 'none matched'}  (candidates: ${r.workflowCandidates.map((w) => `${w.id} ${w.score}`).join(', ')})`, `Lead: ${r.lead ? `${r.lead.assignee}${r.lead.via === 'fallback' ? ` (for ${r.lead.agent})` : ''}` : '—'}`, 'Related agents:', ...r.agents.map((a) => `  ${a.score.toFixed(2).padStart(6)}  ${a.agent}${a.via === 'fallback' ? ` → ${a.assignee} (fallback)` : a.via === 'inactive' ? ' (inactive, no fallback)' : ''}`)].join('\n'));
+    out(r, [`Workflow: ${r.workflow ?? 'none matched'}  (candidates: ${r.workflowCandidates.map((w) => `${w.id} ${w.score}`).join(', ')})`, `Lead: ${r.lead ? `${r.lead.assignee}${r.lead.via === 'fallback' ? ` (for ${r.lead.agent})` : ''}` : '—'}`, ...(r.expanded ? [`Expanded: ${r.expanded}`] : []), 'Team:', ...showTeam(r.team), ...(r.unresolved.length ? [`Unresolved (no agent in profile "${r.profile}"): ${r.unresolved.map((u) => u.agent).join(', ')}`] : []), 'Related agents (by wording):', ...r.agents.map((a) => `  ${a.score.toFixed(2).padStart(6)}  ${a.agent}${a.via === 'fallback' ? ` → ${a.assignee} (fallback)` : a.via === 'inactive' ? ' (inactive, no fallback)' : ''}`)].join('\n'));
   },
   context() {
     const pack = loadContext(root, pos[1], pos[2] ?? '', { budgetTokens: Number(opt('--budget') ?? 24000) });
@@ -60,8 +64,12 @@ const commands = {
     const r = route(root, pos[1], { profile });
     const wf = opt('--workflow') ?? r.workflow;
     if (!wf) throw new Error('no workflow matched; pass --workflow <id>');
-    const run = startRun(root, plan(root, wf, pos[1], { profile }), { dir });
-    out(run, `${showPlan(run)}\n\nRun started: ${run.id}. Next: ${org(`next ${run.id}`)}`);
+    const p = plan(root, wf, pos[1], { profile });
+    // Concern specialists that are not actors of the plan travel with the run and appear on every dispatched card.
+    p.specialists = outsideSpecialists(r.team, p.steps);
+    const run = startRun(root, p, { dir });
+    const extra = p.specialists.length ? `\n\nSpecialists for this request (consult on the steps in their zone):\n${showTeam(p.specialists).join('\n')}` : '';
+    out(run, `${showPlan(run)}${extra}\n\nRun started: ${run.id}. Next: ${org(`next ${run.id}`)}`);
   },
   next() {
     const run = loadRun(root, pos[1], { dir });

@@ -21,7 +21,7 @@ Legend: **[H]** — performed by a human with access; **[A]** — agent-assisted
 - `sre` — diagnosis and mitigation proposals [A]
 - `security-architect` — security lead [A]
 - `privacy-specialist` — personal data impact [A]
-- `cloud-security-engineer` — evidence review [A]
+- `security-engineer` — evidence review [A]
 - Human on call — executes every production action [H]
 
 ## Immediate actions
@@ -61,7 +61,7 @@ First 15 minutes.
 
 ## Follow-up
 
-- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `knowledge-curator`.
+- Postmortem per `templates/postmortem.md` within the agreed period; actions with owners; Project Brain entry by `context-engineer`.
 
 ## Do not
 
