@@ -2,7 +2,7 @@
 
 All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
 
-## Unreleased
+## [2.0.0] — 2026-12-02
 
 ### Changed (breaking)
 
