@@ -10,6 +10,11 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 - Migration: `retiredAgents` in `.agents/org.config.json` maps every removed agent to its successor. Old ids in `.aios.yml` `agents.extra` and in a project's own workflows still resolve, with a warning from `agents:sync`; `check:framework` names the successor for a removed workflow actor. Rename them to the successors.
 - Councils have fewer, non-overlapping members (`policies/councils.json`); dependency changes are reviewed by `security-reviewer`, CI pipelines by `devops-engineer`.
 
+### Added
+
+- Team assembly: `npm run org -- route` returns the **team** — the workflow's actors plus the specialists of the zones (concerns) the request touches, from [policies/team-routing.json](policies/team-routing.json). `npm run org -- start` keeps the specialists that are not workflow actors with the run, and every dispatched card lists them.
+- Requests in Russian are routed through a lexicon of word stems in the same file (`npm run org -- route "Добавь OAuth через GitHub"` → `new-feature`, with the security specialists in the team).
+
 ### Fixed
 
 - The Project Brain and router tokenizer split words at combining marks (`й`, `ё`, accented Latin letters); it now drops the marks, so such words stay whole.

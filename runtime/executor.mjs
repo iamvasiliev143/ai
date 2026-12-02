@@ -57,6 +57,9 @@ export function dispatch(root, id, n, { dir } = {}) {
   const completeCmd = scriptHint(pm, 'org', `complete ${id} ${n} --handoff <file>`);
   const card = renderTaskCard(run, step, pm);
   const parts = [card];
+  if (run.specialists?.length) {
+    parts.push(`\n## Specialists for this request\n\nThe request touches zones outside this workflow's actors. Consult them, or hand them a step, when this step touches their zone:\n\n${run.specialists.map((m) => `- \`${m.assignee}\`${m.via === 'fallback' ? ` (for \`${m.agent}\`)` : ''} — ${m.why}`).join('\n')}\n`);
+  }
   if (step.human) {
     parts.push(`\n## Human action required\n\n${step.actorText}: ${step.action}. Record the outcome with \`${completeCmd}\` or \`approve\`.\n`);
   } else {

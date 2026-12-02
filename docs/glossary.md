@@ -17,6 +17,7 @@ Project terms. A new term is added here first and only then used in documents, c
 | Brain entry | A typed, dated, owned knowledge record in `project-brain/` (pattern, anti-pattern, lesson, incident, report, release, design note, context). | [Project Brain](../project-brain/README.md#entry-format) |
 | Canonical document | The single document where a fact, number or rule lives; all others link to it. | [documentation standard](../standards/documentation.md) |
 | Catalog | The generated roster of agents, roles and skills in `docs/catalog/`; never edited by hand. | [Agent catalog](catalog/agents.md) |
+| Concern | A zone of responsibility a request touches (security, data, API, performance…), detected from its terms; each concern adds its specialists to the request team. | [Team routing](../policies/team-routing.json) |
 | Consensus record | The council's output: tally, recommendation, conditions, vetoes, dissent and an empty human decision line. | [Template](../templates/council-record.md) |
 | Council | A chartered group of agents that recommends on a class of major decisions after blind positions, critique and a tally. | [Councils](organization/councils.md) |
 | Debate mode | Structured rounds between agents with opposing positions to expose the crux of a disagreement. | [Debate and consensus](organization/debate-and-consensus.md) |
@@ -42,6 +43,7 @@ Project terms. A new term is added here first and only then used in documents, c
 | Skill | An agent's reusable method in `.agents/skills/<name>/SKILL.md`: purpose, inputs, outputs, steps with "Done when", best practices, mistakes, example, prompt. | [Skill standard](../templates/skill.md) |
 | Standard | A normative engineering rule set (naming, testing, logging…). | [Standards](../standards/README.md) |
 | Task card | The contract for one piece of work: owner, allowed files, input contract, acceptance criteria. | [Template](../templates/task-card.md) |
+| Team (request team) | The agents the router assembles for one request: the workflow's actors plus the specialists of its concerns, each resolved to the active profile. | [Runtime](../runtime/README.md) |
 | Tier | `core` (generalist, active by default) or `extended` (specialist with a fallback). | [Structure](organization/structure.md#activation-profiles) |
 | Workflow | A multi-agent process with actors, sequence, parallel groups, checkpoints, gates, escalation and artifacts. | [Workflows](../workflows/README.md) |
 

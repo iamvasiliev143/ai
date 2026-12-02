@@ -55,7 +55,7 @@ Names in the boxes are the **core** agents of each department; extended speciali
 
 ## Routing
 
-The main session (or any coordinator) routes with the [`orchestration` skill](../../.agents/skills/orchestration/SKILL.md). Start from the request type:
+The main session (or any coordinator) routes with the [`orchestration` skill](../../.agents/skills/orchestration/SKILL.md) and `npm run org -- route`, which returns the workflow, its lead and the **team**: the workflow's actors plus the specialists of the zones the request touches ([team routing](../../policies/team-routing.json)). Start from the request type:
 
 | Request | Workflow | First agent |
 | --- | --- | --- |

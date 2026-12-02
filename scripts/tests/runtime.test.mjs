@@ -31,6 +31,42 @@ for (const [request, workflow, lead] of ROUTES) {
   });
 }
 
+// Requests in Russian route through the lexicon in policies/team-routing.json.
+const ROUTES_RU = [
+  ['Добавь OAuth через GitHub', 'new-feature', 'product-manager'],
+  ['упал прод, 500 ошибки на оплате', 'production-incident', 'incident-commander'],
+  ['сервис тормозит, p95 вырос в два раза', 'performance-optimization', 'performance-engineer'],
+  ['утек AWS ключ в коммите', 'security-incident', 'incident-commander'],
+  ['выбрать Kafka или RabbitMQ', 'architecture-change', 'software-architect'],
+  ['исправь баг: скидка округляется неправильно', 'bug-fix', 'qa-engineer'],
+  ['обнови зависимости', 'dependency-upgrade', 'software-engineer'],
+];
+
+for (const [request, workflow, lead] of ROUTES_RU) {
+  test(`router (ru): "${request}" → ${workflow}`, () => {
+    const r = route(root, request, { profile: 'core' });
+    assert.equal(r.workflow, workflow);
+    assert.equal(r.lead.assignee, lead);
+  });
+}
+
+test('router: the team is the workflow plus specialists of the zones the request touches', () => {
+  for (const request of ['add OAuth login via GitHub', 'Добавь OAuth через GitHub']) {
+    const r = route(root, request, { profile: 'full' });
+    const team = r.team.map((m) => m.agent);
+    assert.equal(r.workflow, 'new-feature', request);
+    assert.ok(r.concerns.some((c) => c.id === 'security'), request);
+    for (const a of ['product-manager', 'software-architect', 'security-architect', 'security-engineer', 'software-engineer', 'qa-engineer', 'code-reviewer', 'security-reviewer', 'technical-writer', 'release-manager']) {
+      assert.ok(team.includes(a), `${request}: ${a} missing from the team`);
+    }
+    // "GitHub" is a vendor name, not a zone: it must not pull CI/CD into the team.
+    assert.ok(!team.includes('devops-engineer'), request);
+    assert.ok(team.indexOf('product-manager') < team.indexOf('security-engineer'), 'workflow actors come first');
+  }
+  const core = route(root, 'add OAuth login via GitHub', { profile: 'core' }).team.find((m) => m.agent === 'security-engineer');
+  assert.deepEqual([core.assignee, core.via], ['security-architect', 'fallback']);
+});
+
 test('router: a merged agent named by a project workflow resolves to its successor', () => {
   const org = resolveProfile(root, 'full');
   assert.deepEqual(org.assigneeOf('tech-lead'), { agent: 'tech-lead', assignee: 'software-architect', via: 'active', retiredInto: 'software-architect' });

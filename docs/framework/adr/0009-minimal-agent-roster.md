@@ -1,4 +1,4 @@
-# 0009. Minimal agent roster: one agent per zone of responsibility
+# 0009. Minimal agent roster: one agent per zone of responsibility, team assembly by concerns
 
 Status: proposed
 Date: 2026-12-02
@@ -14,7 +14,7 @@ The organization had 110 agents in 12 departments. [ADR 0002](0002-activation-pr
 - **Maintenance.** Every agent carries KPIs, prompt templates, eval coverage and references in workflows, councils and profiles. Eval coverage was 21 of 110.
 - **Languages.** A request in Russian (`"Добавь OAuth через GitHub"`) matched no workflow: routing terms are English and the tokenizer split Cyrillic words at combining marks (`й`).
 
-The product goal of Vectora is context, orchestration and memory, not the number of agents. A user describes a task; the system assembles the team — which needs clear zones to assemble it from.
+The product goal of Vectora is context, orchestration and memory, not the number of agents. A user describes a task; the system assembles the team.
 
 ## Options
 
@@ -62,6 +62,13 @@ Option 2.
 
 Kept as they are: `frontend-engineer`, `backend-engineer`, `mobile-engineer`, `game-engineer`, `ml-engineer`, `observability-engineer`, `finops-engineer`, `security-architect`, `performance-reviewer`, `release-manager`, `incident-commander`, `researcher`, `agent-engineer`, `ai-evaluator`, `council-facilitator`, `skill-engineer`. Each successor took over the roles, skills, trigger keywords, scope and KPIs of the agents it absorbed.
 
+**Team assembly.** [policies/team-routing.json](../../../policies/team-routing.json) holds:
+
+- a **lexicon**: word stems of other languages → English routing terms (Russian first), matched by prefix after normalization;
+- **concerns**: zones of responsibility (security, privacy, data, API, frontend, mobile, performance, observability, cost, infrastructure, cloud, AI, decision, research, documentation, release), each with terms and the specialists it adds.
+
+`npm run org -- route` returns the **team**: the workflow's actors in sequence order, then the specialists of the concerns the request touches, each resolved to the active profile. `npm run org -- start` stores the specialists outside the plan with the run, and every dispatched card lists them. Word similarity to agent descriptions remains as a hint ("related agents"), not as the team.
+
 ## Consequences
 
 - Agent descriptions loaded into every session (measured as characters / 4 over the `description` fields, same method before and after): `full` profile 10,560 → 3,980 tokens (−62%); `core` profile 2,250 → 2,221 tokens. Successor descriptions were rewritten by hand so that the default profile does not grow.
@@ -69,4 +76,5 @@ Kept as they are: `frontend-engineer`, `backend-engineer`, `mobile-engineer`, `g
 - Successor agents are broader: their descriptions and skill lists are longer. If an absorbed zone proves to need its own agent (measured by evals or review findings, not by intuition), it comes back through an ADR with that evidence.
 - Breaking change for installed projects that name removed agents (`.aios.yml agents.extra`, their own workflows or playbooks): a major version per [compatibility](../../compatibility.md). Mitigation: `retiredAgents` maps each removed id to its successor — `agents.extra` and the runtime resolve old ids with a warning, and `check:framework` names the successor for a removed actor.
 - Accepted ADRs 0001–0008 are not rewritten; agent names in them are historical.
-- Measuring: context cost per profile before and after (`ai-evaluator`).
+- Routing stays lexical and deterministic ([ADR 0007](0007-runtime-layer.md)). The lexicon covers frequent words, not the whole language; a missed request still falls back to `--workflow <id>` and to the orchestrating session's judgement. Changes to `team-routing.json` are an Engineering Council decision; the security concern also needs the Security Council.
+- Measuring: context cost per profile before and after (`ai-evaluator`), and routing regressions as tests (`scripts/tests/runtime.test.mjs`: English and Russian routes, the OAuth team).
