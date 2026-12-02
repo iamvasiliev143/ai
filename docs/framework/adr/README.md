@@ -12,6 +12,6 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0006](0006-no-default-mcp-servers.md) | No MCP servers by default | proposed |
 | [0007](0007-runtime-layer.md) | Runtime layer: deterministic orchestration, LLM execution in agent runtimes | proposed |
 | [0008](0008-installer-and-project-config.md) | Installable framework: manifest, lock-based updates and project configuration | proposed |
-| [0009](0009-minimal-agent-roster.md) | Minimal agent roster: one agent per zone of responsibility, team assembly by concerns | proposed |
-| [0010](0010-repository-governance.md) | Repository governance of the framework source: branch rules, code owners, Renovate | proposed |
-| [0011](0011-github-mcp-for-the-framework-repository.md) | GitHub MCP for the framework repository, not for projects | proposed |
+| [0009](0009-minimal-agent-roster.md) | Minimal agent roster: one agent per zone of responsibility, team assembly by concerns | accepted |
+| [0010](0010-repository-governance.md) | Repository governance of the framework source: branch rules, code owners, Renovate | accepted |
+| [0011](0011-github-mcp-for-the-framework-repository.md) | GitHub MCP for the framework repository, not for projects | accepted |

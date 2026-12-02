@@ -1,6 +1,6 @@
 # 0011. GitHub MCP for the framework repository, not for projects
 
-Status: proposed
+Status: accepted
 Date: 2026-12-02
 Deciders: repository owner; council: not convened (the owner's request; the same server and token handling as the organization's `core` repository)
 Refines: [0006](0006-no-default-mcp-servers.md)
