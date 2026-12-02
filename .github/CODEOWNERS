@@ -1,0 +1,27 @@
+# Human owners of sensitive paths of the framework source. A pull request touching any of them needs the
+# owner's review (.github/rulesets/main-code-owner-review.json; ADR 0010). Later rules override earlier ones.
+
+# Agents, profiles, organization config and the shared preamble: permissions and behaviour of every installed agent
+/.agents/                    @iamvasiliev143
+
+# Policies, invariants and quality gates
+/policies/                   @iamvasiliev143
+/AGENTS.md                   @iamvasiliev143
+/scripts/gates.mjs           @iamvasiliev143
+
+# Agent runtime settings and MCP servers shipped to projects
+/.mcp.json                   @iamvasiliev143
+/.codex/                     @iamvasiliev143
+/.claude/settings.json       @iamvasiliev143
+
+# Installer and installed contract: what lands in projects and how updates migrate them
+/bin/                        @iamvasiliev143
+/aios.manifest.json          @iamvasiliev143
+/package.json                @iamvasiliev143
+
+# Framework decisions
+/docs/framework/adr/         @iamvasiliev143
+
+# CI, branch rules, dependency updates and this file
+/.github/                    @iamvasiliev143
+/renovate.json               @iamvasiliev143

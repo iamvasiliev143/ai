@@ -124,6 +124,13 @@ function mergeDenyRules(target) {
 
 const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. Add project documents outside the aios block. -->\n\n## Product\n\n## Architecture\n\n- [Architecture decisions (ADR)](adr/README.md) — this project's decisions.\n- [RFCs](rfc/README.md) — open questions before decisions.\n- [Glossary](glossary.md) — project terms.\n\n${block}\n`;
 
+// Seed files whose content in the framework source is the framework repository's own configuration: projects get
+// these defaults instead (no MCP servers by default, ADR 0006; the framework repository's servers, ADR 0011).
+export const PROJECT_SEEDS = {
+  '.mcp.json': `${JSON.stringify({ $comment: 'No MCP servers by default (ADR 0006). To connect one, follow integrations/mcp.md.', mcpServers: {} }, null, 2)}\n`,
+  '.codex/config.toml': '# MCP servers for Codex. None by default (ADR 0006); to connect one, follow integrations/mcp.md\n# and keep this file in sync with .mcp.json.\n',
+};
+
 // Agents merged into successors (docs/framework/adr/0009-minimal-agent-roster.md): rename them in the project's
 // `agents.extra`, the only place in .aios.yml that names agents. Only those list items change; comments, order and
 // the rest of the file stay as the project wrote them. Returns the new text, or null when nothing changes.
@@ -208,7 +215,8 @@ function plan(dir, { lock, options, mode }) {
     if (p === '.aios.yml') continue;
     if (existsSync(join(dir, p))) continue;
     const src = readFileSync(join(SOURCE, p));
-    ops.push({ kind: 'write', path: p, data: p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src, note: 'seeded' });
+    const data = p in PROJECT_SEEDS ? Buffer.from(PROJECT_SEEDS[p]) : p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src;
+    ops.push({ kind: 'write', path: p, data, note: 'seeded' });
   }
   if (mode === 'init' && !existsSync(join(dir, '.aios.yml'))) {
     const stack = detectStack(dir);
