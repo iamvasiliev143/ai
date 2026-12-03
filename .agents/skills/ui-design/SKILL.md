@@ -13,7 +13,7 @@ Make screens that read in the right order, look consistent and respond visibly t
 
 **Use when:** implementing or reviewing a screen or component, filling gaps in a design system, polishing a UI before review.
 
-**Not for:** accessibility conformance (`accessibility` — it wins every conflict with visual preference), frontend structure and rendering (`web-frontend-architecture`), product copy and requirements (`product-requirements`).
+**Not for:** accessibility conformance (`accessibility` — it wins every conflict with visual preference), building or governing the design system itself (`design-system`), frontend structure and rendering (`web-frontend-architecture`), product copy and requirements (`product-requirements`).
 
 ## Inputs
 
@@ -51,7 +51,7 @@ Make screens that read in the right order, look consistent and respond visibly t
 7. **Content states and layout.** Design the empty, loading, error and overflow (long text, many items) states, not only the happy path. Layout starts from the smallest viewport; breakpoints follow content, components adapt to their container, hover is never the only way to reach anything; resize and reflow follow `accessibility` step 4.
    Done when each state is rendered at the smallest and largest target viewport.
 8. **Verify.** Screenshot the result at the target viewports in light and dark themes, if the project has both; tab through it; compare against the design system and the [references](references/component-rules.md).
-   Done when screenshots are attached and each finding cites the rule and `file:line`.
+   Done when screenshots are attached and each finding cites the rule and `file:line`; where the project has screenshot tests, the changed states are covered (`visual-regression-testing`).
 
 ## Best practices
 
@@ -94,4 +94,5 @@ Return: the change or findings per rule with file:line, screenshots, and design-
 ## Out of scope
 
 - WCAG conformance and assistive technology testing — `accessibility`.
-- Choosing a design system, component library or rendering approach — `web-frontend-architecture`.
+- Tokens, the component library and its governance — `design-system`.
+- Rendering approach and frontend structure — `web-frontend-architecture`.
