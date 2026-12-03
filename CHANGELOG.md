@@ -10,6 +10,7 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ### Changed
 
+- The installed `ai-checks.yml` template and the repository workflows use `actions/checkout` v7.0.1 and `actions/setup-node` v7.2.0, pinned to commit digests with a `# vX.Y.Z` comment. The project copy of the workflow keeps that comment, so Renovate in a project still sees the version. Checkout v7 refuses fork pull request code under `pull_request_target` and `workflow_run` unless `allow-unsafe-pr-checkout` is set; the template runs on `pull_request`, so it is not affected.
 - An agent may publish a release (version tag and release notes on the repository host) on the release owner's explicit instruction for that release, after the release is merged and its checks pass ([ADR 0012](docs/framework/adr/0012-release-on-explicit-instruction.md), [release on instruction](policies/autonomy-levels.md#release-on-instruction)). The release decision, merging, deploying and production stay with humans. A project that wants the stricter rule adds it as a project invariant.
 
 ## [2.0.0] — 2026-12-02

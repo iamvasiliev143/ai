@@ -25,7 +25,8 @@ export function ciWorkflow(dir, template) {
   const text = template.toString('utf8').replace(/\r\n/g, '\n');
   const at = text.indexOf('      - uses: actions/setup-node@');
   if (at === -1) throw new Error('ai-checks.yml template: setup-node step not found');
-  const setupNode = text.slice(at).match(/actions\/setup-node@(\S+)/)[1];
+  // A digest pin keeps its "# vX.Y.Z" comment, so Renovate in the project still knows the version.
+  const setupNode = text.slice(at).match(/actions\/setup-node@(\S+(?: # \S+)?)/)[1];
   const pm = detectPackageManager(dir);
   const locked = LOCKFILES.some(([file, owner]) => owner === pm && existsSync(join(dir, file)));
   const versionFile = ['.nvmrc', '.node-version'].find((f) => existsSync(join(dir, f)));
