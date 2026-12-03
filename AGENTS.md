@@ -56,7 +56,7 @@ Before handing off work — `npm run check` (pre-merge [quality gates](policies/
 Violating any invariant is a blocker. Project-specific invariants live in the project part of this file, outside this block.
 
 - New dependencies, infrastructure, external services and MCP servers — only via an ADR.
-- No agent merges, releases, deploys or acts on production; humans do ([autonomy levels](policies/autonomy-levels.md)).
+- No agent merges, deploys or acts on production; humans do. The release decision is a human's; an agent publishes a release only on the release owner's explicit instruction for that release ([autonomy levels](policies/autonomy-levels.md#release-on-instruction)).
 - Quality gates are never disabled or weakened to make a change pass.
 
 ### Restrictions

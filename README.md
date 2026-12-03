@@ -109,7 +109,7 @@ All commands — [docs/installation.md](docs/installation.md#commands).
 2. Each step is a task card with an owner, allowed files and acceptance criteria; independent steps run in parallel in separate sessions.
 3. Major decisions go to a [council](docs/organization/councils.md): blind positions, critique, tally, recorded dissent → human decision.
 4. Every change passes the [quality gates](policies/quality-gates.md) and an independent review in a fresh session.
-5. Humans approve, merge and release; lessons go back into [Project Brain](project-brain/README.md).
+5. Humans approve, merge and decide to release; lessons go back into [Project Brain](project-brain/README.md).
 
 Worked example — [team invitations](examples/team-invitations/README.md).
 

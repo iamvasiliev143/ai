@@ -2,6 +2,12 @@
 
 All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
 
+## Unreleased
+
+### Changed
+
+- An agent may publish a release (version tag and release notes on the repository host) on the release owner's explicit instruction for that release, after the release is merged and its checks pass ([ADR 0012](docs/framework/adr/0012-release-on-explicit-instruction.md), [release on instruction](policies/autonomy-levels.md#release-on-instruction)). The release decision, merging, deploying and production stay with humans. A project that wants the stricter rule adds it as a project invariant.
+
 ## [2.0.0] — 2026-12-02
 
 ### Changed (breaking)

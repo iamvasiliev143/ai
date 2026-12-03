@@ -4,7 +4,7 @@ How the AI organization is laid out: departments, who leads each, how requests a
 
 ## Principles
 
-1. **Humans own vision and final approval.** Product vision, strategy, spending, accepting ADRs, merging and releasing stay with humans ([approval matrix](../../policies/approval-matrix.md)). Everything else can be delegated to agents within their [autonomy level](../../policies/autonomy-levels.md).
+1. **Humans own vision and final approval.** Product vision, strategy, spending, accepting ADRs, merging and the release decision stay with humans; an agent publishes a release only on the release owner's explicit instruction ([approval matrix](../../policies/approval-matrix.md)). Everything else can be delegated to agents within their [autonomy level](../../policies/autonomy-levels.md).
 2. **One zone, one owner.** Each agent owns one zone (files, result type, roles). Requested roles that overlap are consolidated into one agent; the [role index](../catalog/agents.md#role-index) shows which agent serves which role.
 3. **Author ≠ reviewer.** Every result is reviewed by a different agent in a fresh session. Reviewers, auditors and decision agents are read-only.
 4. **Major decisions are collective.** Architecture, engineering-wide, security and release decisions go through [councils](councils.md), never through one agent.
