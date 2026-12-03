@@ -84,6 +84,15 @@ test('ai-checks workflow: package manager setup, cache, install and Node version
   assert.match(ciWorkflow(npmLocked, TEMPLATE).toString(), /cache: npm\n      - name: Install dependencies\n {8}run: npm ci\n/);
 });
 
+test('ai-checks workflow: a digest-pinned setup-node keeps its version comment', (t) => {
+  const dir = tmp(t, 'pinned');
+  write(dir, 'package.json', '{}');
+  write(dir, 'package-lock.json', '{}');
+  const ref = 'actions/setup-node@0123456789abcdef0123456789abcdef01234567 # v7.2.0';
+  const template = Buffer.from(TEMPLATE.toString().replace(/actions\/setup-node@.*/, ref));
+  assert.ok(ciWorkflow(dir, template).toString().includes(`- uses: ${ref}\n`));
+});
+
 test('init into a pnpm project: workflow, hints and generated rules use pnpm', (t) => {
   const dir = tmp(t, 'pnpm-app');
   write(dir, 'package.json', JSON.stringify({ name: 'pnpm-app', packageManager: 'pnpm@12.25.1' }));
