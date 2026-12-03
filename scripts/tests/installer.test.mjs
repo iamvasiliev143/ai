@@ -56,7 +56,7 @@ test('ai-checks workflow: package manager setup, cache, install and Node version
   write(pnpm, 'pnpm-lock.yaml', '');
   write(pnpm, '.nvmrc', '26\n');
   const p = ciWorkflow(pnpm, TEMPLATE).toString();
-  assert.match(p, /- uses: pnpm\/action-setup@[0-9a-f]{40} # v\d+\.\d+\.\d+\n      - uses: actions\/setup-node@/);
+  assert.match(p, /- uses: pnpm\/action-setup@[0-9a-f]{40} # v\d+\.\d+\.\d+\n {6}- uses: actions\/setup-node@/);
   assert.doesNotMatch(p, /version: latest/, 'pnpm version comes from packageManager');
   assert.match(p, /node-version-file: \.nvmrc\n {10}cache: pnpm/);
   assert.match(p, /run: pnpm install --frozen-lockfile\n[\s\S]*run: pnpm run setup:ai\n[\s\S]*run: pnpm run check\n$/);
@@ -81,7 +81,7 @@ test('ai-checks workflow: package manager setup, cache, install and Node version
   const npmLocked = tmp(t, 'npm-locked');
   write(npmLocked, 'package.json', '{}');
   write(npmLocked, 'package-lock.json', '{}');
-  assert.match(ciWorkflow(npmLocked, TEMPLATE).toString(), /cache: npm\n      - name: Install dependencies\n {8}run: npm ci\n/);
+  assert.match(ciWorkflow(npmLocked, TEMPLATE).toString(), /cache: npm\n {6}- name: Install dependencies\n {8}run: npm ci\n/);
 });
 
 test('ai-checks workflow: a digest-pinned setup-node keeps its version comment', (t) => {
@@ -237,7 +237,7 @@ test('update renames merged agents in .aios.yml agents.extra and leaves the rest
   assert.ok(r.log.some((l) => l.includes('"tech-lead" → "software-architect"')));
   assert.equal(update(dir).ops.some((o) => o.path === '.aios.yml'), false, 'a second update changes nothing');
 
-  writeFileSync(yml, readFileSync(yml, 'utf8').replace(/  extra:\n(    - .*\n)+/, '  extra: [knowledge-curator, sre]\n'));
+  writeFileSync(yml, readFileSync(yml, 'utf8').replace(/ {2}extra:\n( {4}- .*\n)+/, '  extra: [knowledge-curator, sre]\n'));
   update(dir);
   assert.deepEqual(parseYaml(readFileSync(yml, 'utf8')).agents.extra, ['context-engineer', 'sre']);
 });
