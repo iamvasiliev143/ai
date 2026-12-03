@@ -16,3 +16,4 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0010](0010-repository-governance.md) | Repository governance of the framework source: branch rules, code owners, Renovate | accepted |
 | [0011](0011-github-mcp-for-the-framework-repository.md) | GitHub MCP for the framework repository, not for projects | accepted |
 | [0012](0012-release-on-explicit-instruction.md) | Release on the owner's explicit instruction | accepted |
+| [0013](0013-contributions-under-mit-with-dco.md) | Contributions to the framework source under MIT with a DCO sign-off, no CLA | accepted |

@@ -119,4 +119,4 @@ This repository is the framework source and also runs on itself. Tooling has no 
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). Contributions are accepted under MIT with a [DCO sign-off](CONTRIBUTING.md#license-of-contributions-and-sign-off); there is no CLA.

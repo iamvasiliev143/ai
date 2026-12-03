@@ -4,6 +4,10 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ## Unreleased
 
+### Added
+
+- Contributions to the framework source are accepted under MIT, with a Developer Certificate of Origin sign-off on every commit (`git commit -s`) and no CLA ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md), [CONTRIBUTING.md](CONTRIBUTING.md#license-of-contributions-and-sign-off)). The required `dco` check runs only in this repository; projects that install Vectora Kit get neither the check nor the rule.
+
 ### Changed
 
 - An agent may publish a release (version tag and release notes on the repository host) on the release owner's explicit instruction for that release, after the release is merged and its checks pass ([ADR 0012](docs/framework/adr/0012-release-on-explicit-instruction.md), [release on instruction](policies/autonomy-levels.md#release-on-instruction)). The release decision, merging, deploying and production stay with humans. A project that wants the stricter rule adds it as a project invariant.
