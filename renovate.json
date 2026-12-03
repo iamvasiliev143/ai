@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>vectora-os/.github:renovate-config"],
+  "customManagers": [
+    {
+      "description": "Actions that the installer adds to a project's copy of ai-checks.yml (pnpm, bun): pinned to a digest with the version in a comment",
+      "customType": "regex",
+      "managerFilePatterns": ["/^scripts/lib/ci-workflow\\.mjs$/"],
+      "matchStrings": ["'(?<depName>[\\w.-]+/[\\w.-]+)@(?<currentDigest>[0-9a-f]{40}) # (?<currentValue>v\\d+(?:\\.\\d+)*)'"],
+      "datasourceTemplate": "github-tags"
+    }
+  ],
   "packageRules": [
     {
       "description": "engines.node is the supported range of the framework (docs/compatibility.md), not a dependency to bump",
@@ -8,8 +17,8 @@
       "enabled": false
     },
     {
-      "description": "The ai-checks workflow is a template installed into every project: action updates there change projects too, so they are never merged automatically",
-      "matchFileNames": [".github/workflows/ai-checks.yml"],
+      "description": "The ai-checks workflow is a template installed into every project, and ci-workflow.mjs adds actions to the project's copy: action updates there change projects too, so they are never merged automatically",
+      "matchFileNames": [".github/workflows/ai-checks.yml", "scripts/lib/ci-workflow.mjs"],
       "automerge": false,
       "labels": ["dependencies", "installed-template"]
     }
