@@ -16,6 +16,18 @@ npx vectora-os/kit init
 
 npx runs the installer straight from this GitHub repository; nothing is installed globally. In pnpm, Yarn or Bun projects use `pnpm dlx github:vectora-os/kit init` (or `yarn dlx` / `bunx`) — see [installation](docs/installation.md#pnpm-yarn-and-bun-projects).
 
+## Why Vectora Kit?
+
+Claude Code, Codex, Cursor and Copilot are agent runtimes: each gives you a capable agent. Vectora Kit is not another runtime. It is the organization those agents work in, installed into your repository and shared by all of them.
+
+- **One organization for every runtime.** The same agents, skills, policies and memory are generated for each supported runtime, so switching or mixing tools does not mean rewriting prompts.
+- **Roles instead of one generalist.** Agents own zones of responsibility and are activated by profile and stack: a solo project gets a small team, an enterprise gets every department.
+- **Independent review by design.** The author and the reviewer are different agents in different sessions; security-sensitive changes go to a separate security reviewer.
+- **Decisions with a record.** Major choices go to councils with blind positions, critique and recorded dissent; the outcome becomes an ADR that later agents read.
+- **Memory that lives in git.** Project Brain keeps ADRs, lessons, patterns and incidents as plain files next to the code: reviewable, diffable, no external service.
+- **Humans stay in charge.** Autonomy levels and an approval matrix define what agents may do; merges, deploys and releases stay with people.
+- **Zero dependencies, safe updates.** Node and nothing else; `update` brings a new framework version without overwriting your changes.
+
 ## Use cases
 
 | Use case | How |
