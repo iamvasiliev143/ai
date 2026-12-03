@@ -16,8 +16,7 @@
     "cursor",
     "opencode",
     "github-copilot",
-    "developer-tools",
-    "project-template"
+    "developer-tools"
   ],
   "license": "MIT",
   "type": "module",
