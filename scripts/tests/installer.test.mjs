@@ -56,7 +56,7 @@ test('ai-checks workflow: package manager setup, cache, install and Node version
   write(pnpm, 'pnpm-lock.yaml', '');
   write(pnpm, '.nvmrc', '26\n');
   const p = ciWorkflow(pnpm, TEMPLATE).toString();
-  assert.match(p, /- uses: pnpm\/action-setup@v6\n      - uses: actions\/setup-node@/);
+  assert.match(p, /- uses: pnpm\/action-setup@[0-9a-f]{40} # v\d+\.\d+\.\d+\n      - uses: actions\/setup-node@/);
   assert.doesNotMatch(p, /version: latest/, 'pnpm version comes from packageManager');
   assert.match(p, /node-version-file: \.nvmrc\n {10}cache: pnpm/);
   assert.match(p, /run: pnpm install --frozen-lockfile\n[\s\S]*run: pnpm run setup:ai\n[\s\S]*run: pnpm run check\n$/);
@@ -74,7 +74,7 @@ test('ai-checks workflow: package manager setup, cache, install and Node version
   write(bun, 'package.json', '{}');
   write(bun, 'bun.lock', '');
   const b = ciWorkflow(bun, TEMPLATE).toString();
-  assert.match(b, /- uses: oven-sh\/setup-bun@v2/);
+  assert.match(b, /- uses: oven-sh\/setup-bun@[0-9a-f]{40} # v\d+\.\d+\.\d+\n/);
   assert.doesNotMatch(b, /cache:/, 'setup-node has no bun cache');
   assert.match(b, /run: bun install --frozen-lockfile\n[\s\S]*run: bun run check\n$/);
 
