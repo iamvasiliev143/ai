@@ -323,7 +323,10 @@ function main(argv) {
   const flagsWithValues = new Set(['--profile', '--name', '--type', '--runtimes']);
   const pos = argv.filter((a, i) => !a.startsWith('--') && !flagsWithValues.has(argv[i - 1]));
   const [cmd, dirArg] = pos;
-  if (argv.includes('--version') || cmd === 'version') return console.log(VERSION), 0;
+  if (argv.includes('--version') || cmd === 'version') {
+    console.log(VERSION);
+    return 0;
+  }
   const dir = resolve(dirArg ?? process.cwd());
   const dryRun = argv.includes('--dry-run');
   try {
@@ -341,7 +344,10 @@ function main(argv) {
     }
     if (cmd === 'status') {
       const s = status(dir);
-      if (!s.installed) return console.log('Vectora Kit is not installed here.'), 1;
+      if (!s.installed) {
+        console.log('Vectora Kit is not installed here.');
+        return 1;
+      }
       console.log(`Vectora Kit ${s.version} installed${s.available !== s.version ? ` (this installer: ${s.available} — run vectora-kit update)` : ''}`);
       console.log(`modified framework files: ${s.modified.length}${s.modified.length ? `\n  ${s.modified.join('\n  ')}` : ''}`);
       if (s.missing.length) console.log(`removed by you: ${s.missing.length}`);
