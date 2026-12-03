@@ -25,6 +25,7 @@ skills:
   - regression-testing
   - contract-testing
   - e2e-testing
+  - visual-regression-testing
   - github-actions
   - compatibility-testing
   - accessibility

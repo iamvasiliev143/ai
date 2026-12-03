@@ -13,8 +13,10 @@ skills:
   - angular
   - web-frontend-architecture
   - ui-design
+  - design-system
   - accessibility
   - e2e-testing
+  - visual-regression-testing
   - project-brain
 ---
 
