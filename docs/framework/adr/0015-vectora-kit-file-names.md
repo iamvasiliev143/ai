@@ -1,6 +1,6 @@
 # 0015. Vectora Kit's own files are named after Vectora Kit
 
-Status: proposed
+Status: accepted
 Date: 2026-12-04
 Deciders: repository owner (the renaming and its scope were agreed on 2026-12-04); council: not convened (a naming change with a migration path, no change to behaviour or trust boundaries)
 Refines: [0008](0008-installer-and-project-config.md)
