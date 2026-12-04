@@ -16,7 +16,7 @@
 
 # Installer and installed contract: what lands in projects and how updates migrate them
 /bin/                        @iamvasiliev143
-/aios.manifest.json          @iamvasiliev143
+/vectora-kit/                @iamvasiliev143
 /package.json                @iamvasiliev143
 
 # Framework decisions

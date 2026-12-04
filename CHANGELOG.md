@@ -4,6 +4,11 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ## Unreleased
 
+### Changed (breaking)
+
+- **Vectora Kit's files are named after Vectora Kit** ([ADR 0015](docs/framework/adr/0015-vectora-kit-file-names.md)). `.aios.yml` → `vectora-kit.yml`; `.aios/lock.json` → `vectora-kit/lock.json`; `aios.manifest.json` → `vectora-kit/manifest.json`; block markers `aios:start`/`aios:end` → `vectora-kit:start`/`vectora-kit:end`; `<file>.aios-new` → `<file>.vectora-new`; npm script `aios:<name>` → `vectora:<name>`; `.cursor/rules/aios.mdc` and `.windsurf/rules/aios.md` → `vectora-kit.mdc` and `vectora-kit.md`; `AI_ORG_PROFILE` → `VECTORA_PROFILE`.
+- Migration: run `vectora-kit update`, then `npm run setup:ai`. `update` renames the configuration, moves the lock, replaces the block markers, renames pending `.aios-new` files and replaces its old npm scripts (a script you changed is kept). Rename `AI_ORG_PROFILE` in CI and scripts yourself. Until 4.0 the old names are still read, with a warning ([installation](docs/installation.md#from-a-version-before-30)).
+
 ### Added
 
 - Official framework skills, taken in as is from the vendors' repositories: Angular, NestJS, Next.js and Svelte (9 skills; [ADR 0014](docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), [intake report](docs/framework/vendor-skills.md)). They are pinned in `.agents/vendor-skills.lock.json`, update with the framework, and are linked only when `.aios.yml` declares their stack. A project pin of the same name in `skills-lock.json` still wins. They replace the framework's `angular` and `nestjs` skills.

@@ -263,7 +263,7 @@ Skills: 134. A skill is a reusable method: purpose, inputs, outputs, steps with 
 
 ## Official framework skills
 
-Skills: 9. Taken in as is from the framework vendors and shipped in `.agents/vendor-skills.lock.json` ([ADR 0014](../framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), [intake report](../framework/vendor-skills.md)). A skill is linked only when the project's `.aios.yml` stack names one of its technologies.
+Skills: 9. Taken in as is from the framework vendors and shipped in `.agents/vendor-skills.lock.json` ([ADR 0014](../framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), [intake report](../framework/vendor-skills.md)). A skill is linked only when the project's `vectora-kit.yml` stack names one of its technologies.
 
 | Skill | What it covers | Stack | Used by | Source |
 | --- | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 // Links agent skills: the canonical skills live in .agents/skills, Claude Code reads .claude/skills.
 // Only the skills of the active profile are linked (skills of active agents plus alwaysLinkSkills from
-// .agents/org.config.json; override with --profile <name> or AI_ORG_PROFILE), plus third-party skills: the
-// project's pins in skills-lock.json and the vendor skills whose stack the project declares in .aios.yml.
+// .agents/org.config.json; override with --profile <name> or VECTORA_PROFILE), plus third-party skills: the
+// project's pins in skills-lock.json and the vendor skills whose stack the project declares in vectora-kit.yml.
 // Every linked skill's description is loaded into each session, so the profile is the context budget.
 // A link is a junction on Windows and a symlink elsewhere. Stale links are removed; an existing copy is
 // replaced with a link only if its content matches the canonical folder, otherwise it warns and skips.

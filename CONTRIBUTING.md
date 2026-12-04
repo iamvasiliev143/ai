@@ -8,7 +8,7 @@ Requires Node.js 22 or newer; there are no dependencies to install. Agents reach
 
 ```bash
 git clone https://github.com/vectora-os/kit.git && cd kit
-npm run setup:ai     # generate agents and link skills (profile from .aios.yml)
+npm run setup:ai     # generate agents and link skills (profile from vectora-kit.yml)
 npm test             # framework tests: installer, runtime, council, brain, gates, schemas
 npm run check        # all pre-merge gates, the same as CI
 ```
@@ -34,7 +34,7 @@ Merge commits and bots (Renovate) are exempt. An AI agent commits under the iden
 
 ## Making a change
 
-1. Open an issue first for anything larger than a fix: a new agent, skill, workflow, runtime adapter or a change to an installed contract (schemas, `.aios.yml` keys, manifest classes, npm script names, file locations). Contract changes need a framework ADR in [docs/framework/adr/](docs/framework/adr/README.md).
+1. Open an issue first for anything larger than a fix: a new agent, skill, workflow, runtime adapter or a change to an installed contract (schemas, `vectora-kit.yml` keys, manifest classes, npm script names, file locations). Contract changes need a framework ADR in [docs/framework/adr/](docs/framework/adr/README.md).
 2. Work in a branch named `<type>/<short-topic>` ([naming standard](standards/naming.md)) and open a pull request: `main` accepts changes only through a PR with green CI, and changes to agents, policies, the installer or CI need the code owner's review ([rulesets](.github/rulesets/main-pr-and-checks.json), [CODEOWNERS](.github/CODEOWNERS), [ADR 0010](docs/framework/adr/0010-repository-governance.md)). Dependencies are updated by Renovate ([renovate.json](renovate.json)). Commits follow the [commit standard](standards/commits.md) (Conventional Commits); PRs follow the [pull request standard](standards/pull-requests.md), with the handoff report from the [PR template](.github/pull_request_template.md).
 3. Code and tests go in the same change. `npm run check` must pass on your machine; CI runs it on Node 22, 24 and 26, Linux and Windows.
 4. Update the [changelog](CHANGELOG.md) under an "Unreleased" heading.
@@ -42,7 +42,7 @@ Merge commits and bots (Renovate) are exempt. An AI agent commits under the iden
 ## What to know about the codebase
 
 - **Canonical sources:** agents in `.agents/agents/` ([agent standard](templates/agent.md)), skills in `.agents/skills/` ([skill standard](templates/skill.md)), profiles in `.agents/profiles/`. Generated files (`.claude/agents/`, `.codex/agents/`, `.claude/skills/`, …) are never edited or committed. After changing agents or skills run `npm run catalog`, because the catalog is committed.
-- **Installation manifest:** [aios.manifest.json](aios.manifest.json) decides what gets installed into projects (managed, seed, blocks). Framework files may link only to files that are installed with them; `npm run check:framework` enforces it.
+- **Installation manifest:** [vectora-kit/manifest.json](vectora-kit/manifest.json) decides what gets installed into projects (managed, seed, blocks). Framework files may link only to files that are installed with them; `npm run check:framework` enforces it.
 - **Single source of truth:** every fact, rule and template lives in one place; everything else links to it ([documentation standard](standards/documentation.md)). Terms go into the [glossary](docs/glossary.md) first.
 - **No dependencies:** tooling is plain Node.js. A new dependency needs a framework ADR.
 - **Evidence:** claims about agent quality come with eval results ([evals](evals/README.md)); performance claims come with before/after measurements.

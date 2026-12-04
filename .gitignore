@@ -6,7 +6,7 @@ node_modules/
 *.swp
 .DS_Store
 
-# aios:start — managed by Vectora Kit; edit outside this block
+# vectora-kit:start — managed by Vectora Kit; edit outside this block
 # Secrets
 .env
 .env.*
@@ -18,8 +18,8 @@ node_modules/
 .claude/agents/
 .codex/agents/
 .opencode/agent/
-.cursor/rules/aios.mdc
-.windsurf/rules/aios.md
+.cursor/rules/vectora-kit.mdc
+.windsurf/rules/vectora-kit.md
 # Runtime run state (npm run org)
 .runs/
-# aios:end
+# vectora-kit:end

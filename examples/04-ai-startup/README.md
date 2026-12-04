@@ -20,9 +20,9 @@ Installer notes:
 
 ## After
 
-Top-level entries added or changed: `.agents`, `.aios`, `.aios.yml`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `checklists`, `docs`, `evals`, `integrations`, `package.json`, `playbooks`, `policies`, `project-brain`, `prompts`, `runtime`, `scripts`, `skills-lock.json`, `standards`, `templates`, `workflows`.
+Top-level entries added or changed: `.agents`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `checklists`, `docs`, `evals`, `integrations`, `package.json`, `playbooks`, `policies`, `project-brain`, `prompts`, `runtime`, `scripts`, `skills-lock.json`, `standards`, `templates`, `vectora-kit`, `vectora-kit.yml`, `workflows`.
 
-Generated [`.aios.yml`](aios.yml) (stored here as `aios.yml`):
+Generated [`vectora-kit.yml`](vectora-kit.yml):
 
 ```yaml
 # Vectora Kit — project configuration (docs/installation.md).

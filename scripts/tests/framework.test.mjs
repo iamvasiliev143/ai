@@ -146,7 +146,7 @@ test('gates: not configured fails only in strict mode; optional failures do not 
 // ---------- package manager ----------
 
 test('package manager: packageManager field, then devEngines, then lockfile, then npm', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'aios-pm-'));
+  const dir = mkdtempSync(join(tmpdir(), 'vectora-pm-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const pkg = (json) => writeFileSync(join(dir, 'package.json'), JSON.stringify(json));
   assert.equal(detectPackageManager(dir), 'npm');

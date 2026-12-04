@@ -1,5 +1,5 @@
 {
-  "$comment": "What `vectora-kit init` installs and `vectora-kit update` maintains (bin/vectora-kit.mjs). managed — framework files: updated on `update`; a file the project changed is kept and the new version is written next to it as <file>.aios-new. seed — created once if missing, never updated (the project owns them). blocks — files shared with the project: Vectora Kit owns only a marked block, a merged key set or a line. exclude — never installed. Framework files may link only to managed, seed or block files (checked by npm run check:framework). See docs/installation.md. gitignore — lines of the Vectora Kit .gitignore block (npm does not publish .gitignore files, so the block lives here; check:framework keeps this repository's .gitignore in sync).",
+  "$comment": "What `vectora-kit init` installs and `vectora-kit update` maintains (bin/vectora-kit.mjs). managed — framework files: updated on `update`; a file the project changed is kept and the new version is written next to it as <file>.vectora-new. seed — created once if missing, never updated (the project owns them). blocks — files shared with the project: Vectora Kit owns only a marked block, a merged key set or a line. exclude — never installed. Framework files may link only to managed, seed or block files (checked by npm run check:framework). See docs/installation.md. gitignore — lines of the Vectora Kit .gitignore block (npm does not publish .gitignore files, so the block lives here; check:framework keeps this repository's .gitignore in sync).",
   "managed": [
     ".agents/agents/**",
     ".agents/skills/**",
@@ -37,7 +37,7 @@
     "project-brain/reports/*/README.md"
   ],
   "seed": [
-    ".aios.yml",
+    "vectora-kit.yml",
     "docs/glossary.md",
     "docs/adr/README.md",
     "docs/rfc/README.md",
@@ -68,7 +68,7 @@
     "README.md",
     "CONTRIBUTING.md",
     "LICENSE",
-    "aios.manifest.json",
+    "vectora-kit/**",
     "bin/**",
     "SECURITY.md",
     ".github/ISSUE_TEMPLATE/**",
@@ -91,8 +91,8 @@
     ".claude/agents/",
     ".codex/agents/",
     ".opencode/agent/",
-    ".cursor/rules/aios.mdc",
-    ".windsurf/rules/aios.md",
+    ".cursor/rules/vectora-kit.mdc",
+    ".windsurf/rules/vectora-kit.md",
     "# Runtime run state (npm run org)",
     ".runs/"
   ]

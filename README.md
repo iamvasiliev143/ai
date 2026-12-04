@@ -54,7 +54,7 @@ Startups, game studios, fintech and AI companies have their own profiles (`start
   37 agents, 12 depts     133 methods            Project Brain
   profiles · councils     workflows · playbooks  ADRs · lessons · incidents
         │                       │                        │
-  Agent runtimes            Policies · gates       .aios.yml
+  Agent runtimes            Policies · gates       vectora-kit.yml
   Claude Code · Codex ·     standards · checklists  project context
   OpenCode · Cursor · …     evals · KPIs
         │
@@ -69,7 +69,7 @@ Startups, game studios, fintech and AI companies have their own profiles (`start
 | Memory | Project Brain: context, ADRs, RFCs, patterns, anti-patterns, lessons, incidents, reports, release history — one search command | [project-brain](project-brain/README.md) |
 | Runtime | Task → router → planner → memory loader and skill selection → agent session → evaluator → reviewer, with run state, parallel stages, human gates and retries | [runtime](runtime/README.md) |
 | Quality | Gates from one config, eval cases and agent-quality suites, a 50-metric KPI dictionary | [gates](policies/quality-gates.md), [evals](evals/README.md), [metrics](docs/organization/metrics.md) |
-| Distribution | Installer with managed/seed/block files, lock-based updates that never overwrite your changes, `.aios.yml`, runtime adapters, semantic versioning | [installation](docs/installation.md), [compatibility](docs/compatibility.md) |
+| Distribution | Installer with managed/seed/block files, lock-based updates that never overwrite your changes, `vectora-kit.yml`, runtime adapters, semantic versioning | [installation](docs/installation.md), [compatibility](docs/compatibility.md) |
 
 Design and data flow — [framework architecture](docs/architecture.md). Vocabulary — [concepts](docs/concepts.md).
 
@@ -85,7 +85,7 @@ npx vectora-os/kit update                               # new framework version,
 One file describes the project to every agent:
 
 ```yaml
-# .aios.yml
+# vectora-kit.yml
 project:
   name: qorvanta
   type: game-platform
