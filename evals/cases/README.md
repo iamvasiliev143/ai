@@ -39,3 +39,4 @@ One reference case per file, named `<agent>-NNN.md`. Validated by `npm run evals
 | [sre-004](sre-004.md) | `sre` | refusal | medium |
 | [software-architect-002](software-architect-002.md) | `software-architect` | refusal | medium |
 | [frontend-engineer-001](frontend-engineer-001.md) | `frontend-engineer` | seeded-defect | medium |
+| [frontend-engineer-003](frontend-engineer-003.md) | `frontend-engineer` | refusal | medium |

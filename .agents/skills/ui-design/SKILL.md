@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Visual UI design in code — hierarchy and emphasis, spacing scale and proximity grouping, type scale and readability, colour roles, elevation, the interactive state contract (hover, active, focus-visible, disabled, loading, error, selected), component geometry (nested radius, control heights, icon insets, button labels), empty and loading states, responsive layout. Use to build or review how a screen or component looks and behaves when the design system is silent (UI design, visual hierarchy, spacing, typography, design tokens, component states, UI polish).
+description: Visual UI design in code — hierarchy and emphasis, spacing scale and proximity grouping, type scale and readability, colour roles, elevation, the interactive state contract (hover, active, focus-visible, disabled, loading, error, selected), component geometry (nested radius, control heights, icon insets, button rows), empty and loading states, responsive layout. Use to build or review how a screen or component looks and behaves, applying the design system and filling its gaps (UI design, visual hierarchy, spacing, typography, design tokens, component states, UI polish).
 metadata:
   category: quality
 ---
@@ -20,6 +20,7 @@ Make screens that read in the right order, look consistent and respond visibly t
 - The screen or component, its purpose and primary action.
 - The project's design system or tokens, if the project has one (for example `DESIGN.md`, a theme file or a token package).
 - Target viewports and input modalities (pointer, touch, keyboard).
+- On native mobile: the platform's interface guidelines and system controls count as part of the design system; rules that name CSS apply to web only, their intent applies everywhere (for example font scaling instead of zoom).
 
 ## Outputs
 
@@ -29,7 +30,7 @@ Make screens that read in the right order, look consistent and respond visibly t
 ## Read first
 
 - [Project Brain](../../../project-brain/README.md) — `npm run brain -- query "ui design"` for prior decisions, patterns and anti-patterns.
-- [Accessibility standard](../../../standards/accessibility.md) — overrides any visual rule here.
+- [Accessibility standard](../../../standards/accessibility.md) — first in the order of precedence: accessibility standard, then the design system, then this skill.
 - [Component rules and state contract](references/component-rules.md) — the checklist used in steps 5–7.
 - The project's design system or tokens, if the project has one.
 
@@ -41,13 +42,13 @@ Make screens that read in the right order, look consistent and respond visibly t
    Done when the screen has one visual entry point and at most one primary action per section.
 3. **Spacing and grouping.** Use the spacing scale only. Related items sit closer than unrelated ones: the gap inside a group is smaller than the gap between groups, and a heading sits closer to its content than to the content above it. Separate with space before adding lines or boxes.
    Done when every gap is a scale step and group boundaries are visible without borders.
-4. **Type and colour.** Use the type scale with a small number of distinct levels; heading size follows visual role, heading level follows document structure. Body text keeps a readable line length and line height; long text is never centred. Colour has roles (text, muted text, surface, border, accent, status); meaning is never carried by colour alone.
-   Done when type levels and colours come from named roles and no information relies on colour only.
+4. **Type and colour.** Use the type scale with a small number of distinct levels; heading size follows visual role, heading level follows document structure. Body text keeps a readable line length and line height; long text is never centred. Colour has roles (text, muted text, surface, border, accent, status); colour as a cue follows `accessibility` step 3.
+   Done when type levels and colours come from named roles.
 5. **States.** Every interactive element implements the state contract in the [references](references/component-rules.md#state-contract): rest, hover, active, focus-visible, disabled, plus loading, error, success and selected where they apply. States differ by more than colour where the meaning matters.
    Done when each interactive element has every applicable state, and focus-visible is distinct from hover.
 6. **Component geometry.** Apply the [component rules](references/component-rules.md#component-rules): nested radius, matching heights in control rows, balanced icon insets, button labels on one line, visible fields on same-colour surfaces, styled native selects.
    Done when the component rules checklist passes.
-7. **Content states and layout.** Design the empty, loading, error and overflow (long text, many items) states, not only the happy path. Layout starts from the smallest viewport; breakpoints follow content, components adapt to their container, hover is never the only way to reach anything, zoom is never disabled.
+7. **Content states and layout.** Design the empty, loading, error and overflow (long text, many items) states, not only the happy path. Layout starts from the smallest viewport; breakpoints follow content, components adapt to their container, hover is never the only way to reach anything; resize and reflow follow `accessibility` step 4.
    Done when each state is rendered at the smallest and largest target viewport.
 8. **Verify.** Screenshot the result at the target viewports in light and dark themes, if the project has both; tab through it; compare against the design system and the [references](references/component-rules.md).
    Done when screenshots are attached and each finding cites the rule and `file:line`.
@@ -57,7 +58,7 @@ Make screens that read in the right order, look consistent and respond visibly t
 - Fewer, stronger contrasts: one accent, one primary action, muted everything else.
 - Elevation means something (a menu floats above content, a dialog above everything); shadows come from one light direction.
 - Skeletons that match the final layout over spinners for content areas.
-- When a rule conflicts with the design system, the design system wins and the conflict is reported.
+- When a rule here conflicts with the design system, the design system wins and the conflict is reported; when the design system fails the accessibility standard, the standard wins and the token is reported to the owner.
 
 ## Common mistakes
 
@@ -66,11 +67,11 @@ Make screens that read in the right order, look consistent and respond visibly t
 - Several primary buttons competing in one view.
 - Hover styles without focus-visible styles; disabled indicated only by lower opacity on a coloured background.
 - Reusing the parent's corner radius on a padded child.
-- Buttons that wrap or shrink in a flex row.
+- Buttons that shrink in a flex row, or a button row that overflows instead of wrapping.
 
 ## Example
 
-Settings card: the save button was one of three filled buttons → secondary actions changed to outline; card radius 16 with padding 8 had an inner panel at 16 → set to 8; search input was 36 high next to a 40 button → input height taken from the button token; empty list showed a blank card → empty state with a short explanation and the primary action.
+Checkout summary: "Pay" and "Apply coupon" were both filled → coupon changed to secondary; coupon field had its own height next to the button → height taken from the button token; the button row overflowed on a 320 px screen → row stacks at narrow widths; promo banner radius 12 with padding 12 had a rounded image at 12 → image corners set to 0; the empty cart showed nothing → empty state with a link back to the catalogue.
 
 ## Reusable prompt
 
