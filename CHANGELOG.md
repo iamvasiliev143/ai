@@ -2,7 +2,7 @@
 
 All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [docs/compatibility.md](docs/compatibility.md).
 
-## Unreleased
+## [3.0.0] — 2026-12-04
 
 ### Changed (breaking)
 
@@ -14,6 +14,10 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 - Official framework skills, taken in as is from the vendors' repositories: Angular, NestJS, Next.js and Svelte (7 skills; [ADR 0014](docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), [intake report](docs/framework/vendor-skills.md)). They are pinned in `.agents/vendor-skills.lock.json`, update with the framework, and are linked only when `vectora-kit.yml` declares their stack. A project pin of the same name in `skills-lock.json` still wins. They replace the framework's `angular` skill. Vendor skills that install other skills, sign up to services or act outside the project were rejected; the instructions of this kind left in accepted skills are listed in the intake report, and the [agent safety policy](policies/agent-safety.md#third-party-instructions) says agents do not follow them.
 - `vectora-kit init` adds the official MCP servers of the detected frameworks to `.mcp.json` and `.codex/config.toml`: Angular CLI (read-only), Next.js DevTools (pinned, usage telemetry off) and Svelte (written disabled: its autofixer receives component source code) ([integrations/mcp.md](integrations/mcp.md#servers-for-the-project-stack); security assessment in ADR 0014). `init --no-mcp` keeps the files empty; `update` does not touch them.
 - Stack detection recognizes SvelteKit (`@sveltejs/kit`) as Svelte.
+- Design skills: `ui-design` (visual hierarchy, spacing and type scales, colour roles, the interactive state contract, component geometry rules), `design-system` (tiered design tokens and themes, a token pipeline, component API conventions, the component catalogue, contribution, versioning and deprecation, drift detection) and `visual-regression-testing` (snapshot selection, deterministic rendering, a pinned environment, thresholds and masks, baseline review, triage). Attached to `frontend-engineer`, `mobile-engineer` (`ui-design`), `qa-engineer` (`visual-regression-testing`) and `software-engineer` (`design-system`, `visual-regression-testing`), which stands in for `frontend-engineer` in the `core` profile.
+- `accessibility` covers non-text contrast, colour as the only cue, focus not obscured, reflow, text resize and spacing, target size, and content on hover or focus.
+- Eval cases for the design skills (`frontend-engineer-001`, `-002`, `-003`, `qa-engineer-003`) with pass thresholds set by the owner.
+- An optional `visual-regression` gate in `policies/quality-gates.json`: reported as not configured until a project with screenshot tests sets its command; it never blocks.
 - Contributions to the framework source are accepted under MIT, with a Developer Certificate of Origin sign-off on every commit (`git commit -s`) and no CLA ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md), [CONTRIBUTING.md](CONTRIBUTING.md#license-of-contributions-and-sign-off)). The required `dco` check runs only in this repository; projects that install Vectora Kit get neither the check nor the rule.
 
 ### Changed
