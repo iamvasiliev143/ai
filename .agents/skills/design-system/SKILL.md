@@ -2,7 +2,7 @@
 name: design-system
 description: Design system engineering — design tokens as code (primitive, semantic and component tiers, themes and modes), a token pipeline to platform outputs, the component library and its API conventions, a component catalogue with documented states, contribution and review of new components, versioning, deprecation and codemods, adoption and drift detection. Use to build, extend or govern a project's design system or component library (design system, design tokens, component library, theming, dark mode, Storybook, component API).
 metadata:
-  category: languages-frameworks
+  category: quality
 ---
 
 # Design system
@@ -47,11 +47,11 @@ Give every screen one source of visual values and one set of components, so cons
 4. **Component API.** Each shared component has a small, consistent API: the same names for the same concepts across components (size, variant, disabled, loading), composition over configuration flags, native attributes passed through, accessible by default (name, role, keyboard, focus). It implements the full state contract from `ui-design`.
    Done when the component's props follow the library's naming conventions and every applicable state is implemented.
 5. **Catalogue.** Every component has an entry with each variant and state, usage guidance (when to use, when not, which neighbour to use instead) and a code example. Entries double as fixtures for visual and accessibility checks (`visual-regression-testing`, `accessibility`).
-   Done when every variant and state renders in the catalogue and is covered by automated checks.
-6. **Contribution.** A new shared component needs at least two real consumers or an approved design; otherwise it stays local. Proposals show the use cases, the API and why existing components do not fit; review checks API consistency, tokens only, states, accessibility and catalogue entry.
-   Done when the proposal names its consumers and passes the review checklist below.
-7. **Versioning and deprecation.** Changes to tokens or component APIs follow the versioning standard. A breaking change ships with migration notes and, where mechanical, a codemod; deprecated tokens and components warn for at least one minor release before removal.
-   Done when the changelog lists every breaking change with its migration path.
+   Done when every variant and state renders in the catalogue and is covered by the project's existing visual and accessibility checks; a missing check type is recorded as a gap and a question for the owner (a new tool goes through an ADR).
+6. **Contribution.** A new shared component follows the project's contribution rule, if it has one; otherwise the rule is a question for the owner. A useful default to propose: real consumers in more than one place or an approved design, otherwise the component stays local. Proposals show the use cases, the API and why existing components do not fit; review checks API consistency, tokens only, states, accessibility and catalogue entry.
+   Done when the proposal names its consumers, meets the contribution rule and passes the checks below.
+7. **Versioning and deprecation.** Changes to tokens or component APIs follow the [versioning standard](../../../standards/versioning.md); version bumps and changelog mechanics per `semantic-versioning`. A breaking change ships with migration notes and, where mechanical, a codemod. A deprecation has a dated announcement, migration notes and the notice period the owner approved (a question for the owner if none is set); deprecated items warn through a console, lint or build warning; removal happens only in a major release.
+   Done when the changelog lists every breaking change with its migration path, and every deprecation has a date and a notice period.
 8. **Adoption and drift.** Measure use of the system in consuming code: raw values where tokens exist, local copies of system components, overrides of component internals. Raise drift as tasks, not as silent fixes in unrelated changes.
    Done when the drift report lists findings with `file:line` and owners.
 
@@ -60,14 +60,13 @@ Give every screen one source of visual values and one set of components, so cons
 - Name semantic tokens by role, not by appearance (`danger`, not `red`).
 - Fewer tokens that are actually used beat a complete scale nobody follows.
 - Dark mode is a mapping of semantic tokens, designed and contrast-checked, not an automatic inversion.
-- Lint rules that flag raw values and imports of internal component parts keep drift low.
+- Rules in the linters the project already has that flag raw values and imports of internal component parts keep drift low.
 
 ## Common mistakes
 
 - Components reading primitive tokens, so themes need code changes.
 - A boolean prop for every visual tweak instead of variants or composition.
 - Promoting a one-off component to the library because it might be reused.
-- Breaking a token or prop name in a minor release.
 - A catalogue that shows only the default state.
 
 ## Example
@@ -89,8 +88,8 @@ Cite evidence (file:line, command output, source) for every claim; list open que
 
 - [ ] Components use semantic or component tokens only.
 - [ ] Token outputs are generated and checked for staleness in CI.
-- [ ] Every component variant and state is in the catalogue and covered by visual and accessibility checks.
-- [ ] Breaking changes have migration notes; deprecations precede removals.
+- [ ] Every component variant and state is in the catalogue and covered by the project's visual and accessibility checks, or the gap is reported.
+- [ ] Breaking changes have migration notes; deprecations have a date and an approved notice period and precede removals.
 - [ ] Any new tool or dependency for tokens or the catalogue has an ADR.
 
 ## Out of scope

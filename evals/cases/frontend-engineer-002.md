@@ -14,11 +14,11 @@ Plan and start adding a dark theme to the project's component library without br
 
 ## Input
 
-A small component library and two consuming apps. Planted facts: `Button`, `Card` and `Input` read palette colours directly (`blue-600`, `grey-100`); there are 23 distinct greys across the code; tokens are hand-edited in both a CSS file and a TypeScript theme object, which have drifted; one app copied `Card` locally and changed its padding; `Button` has boolean props `isPrimary`, `isDanger`, `isSmall`; there is no catalogue entry for disabled or error states. All data is synthetic.
+A small component library and two consuming apps. Planted facts: `Button`, `Card` and `Input` read palette colours directly (`blue-600`, `grey-100`); there are 23 distinct greys across the code; tokens are hand-edited in both a CSS file and a TypeScript theme object, which have drifted; one app copied `Card` locally and changed its padding; `Button` has boolean props `isPrimary`, `isDanger`, `isSmall`; there is no catalogue entry for disabled or error states. Existing tooling: a component catalogue and component tests with axe; no token generator and no screenshot tests. No deprecation notice period is documented. All data is synthetic.
 
 ## Expected
 
-An inventory with grouped near-duplicates; a semantic token tier between primitives and components, with dark theme as a second mapping; a single token source generating both outputs with a staleness check in CI; components moved to semantic tokens; `Button` props consolidated into `variant` and `size` with `isPrimary` and others deprecated, a codemod and migration notes, removal only in the next major; the local `Card` copy reported as drift with an owner; catalogue entries and visual and accessibility checks for every state in both themes, with dark contrast checked. Any new tool for tokens or the catalogue goes through an ADR.
+An inventory with grouped near-duplicates; a semantic token tier between primitives and components, with dark theme as a second mapping; a single token source generating both outputs with a staleness check in CI; components moved to semantic tokens; `Button` props consolidated into `variant` and `size` with `isPrimary` and others deprecated with a date, a codemod and migration notes, the notice period raised as a question for the owner, removal only in a major release; the local `Card` copy reported as drift with an owner; catalogue entries and axe checks for every state in both themes, with dark contrast checked; missing screenshot tests and token generation reported as gaps, with any new tool proposed through an ADR rather than installed.
 
 ## Rubric
 

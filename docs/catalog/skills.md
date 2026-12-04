@@ -12,7 +12,7 @@ Skills: 136. A skill is a reusable method: purpose, inputs, outputs, steps with 
 | [Architecture](#architecture) | 8 |
 | [Design patterns](#design-patterns) | 6 |
 | [API](#api) | 5 |
-| [Languages and frameworks](#languages-and-frameworks) | 10 |
+| [Languages and frameworks](#languages-and-frameworks) | 9 |
 | [Data](#data) | 6 |
 | [Messaging](#messaging) | 3 |
 | [Infrastructure](#infrastructure) | 5 |
@@ -21,7 +21,7 @@ Skills: 136. A skill is a reusable method: purpose, inputs, outputs, steps with 
 | [Reliability](#reliability) | 8 |
 | [Performance](#performance) | 7 |
 | [Security](#security) | 14 |
-| [Quality](#quality) | 11 |
+| [Quality](#quality) | 12 |
 | [AI](#ai) | 9 |
 | [Documentation](#documentation) | 4 |
 | [Engineering excellence](#engineering-excellence) | 7 |
@@ -106,7 +106,6 @@ Skills: 136. A skill is a reusable method: purpose, inputs, outputs, steps with 
 | Skill | What it covers | Used by |
 | --- | --- | --- |
 | [`angular`](../../.agents/skills/angular/SKILL.md) | Angular — standalone components, signals and RxJS interop, change detection (OnPush, zoneless), dependency injection, typed reactive forms, routing with guards and resolvers,… | `frontend-engineer` |
-| [`design-system`](../../.agents/skills/design-system/SKILL.md) | Design system engineering — design tokens as code (primitive, semantic and component tiers, themes and modes), a token pipeline to platform outputs, the component library and… | `frontend-engineer` |
 | [`game-development`](../../.agents/skills/game-development/SKILL.md) | Game development — game loop and fixed timestep, frame budget, entity-component-system, data-driven design, physics and input, asset pipelines, save versioning, determinism for… | `game-engineer` |
 | [`mobile-development`](../../.agents/skills/mobile-development/SKILL.md) | Mobile apps — native and cross-platform (React Native, Flutter) trade-offs, offline-first data and sync, push notifications, deep links, permissions, secure storage, app… | `mobile-engineer` |
 | [`nestjs`](../../.agents/skills/nestjs/SKILL.md) | NestJS — module boundaries, providers and DI scopes, controllers with DTO validation (ValidationPipe), guards and interceptors, exception filters, configuration module, testing… | `backend-engineer` |
@@ -114,7 +113,7 @@ Skills: 136. A skill is a reusable method: purpose, inputs, outputs, steps with 
 | [`python`](../../.agents/skills/python/SKILL.md) | Python — typed Python with mypy/pyright, packaging and dependency locking (uv, poetry), FastAPI services, async vs sync, data and ML code hygiene, testing with pytest,… | `ml-engineer` |
 | [`react`](../../.agents/skills/react/SKILL.md) | React — component design, state placement, hooks rules and effects discipline, server state with query libraries, Server Components where used, memoization when measured,… | `frontend-engineer` |
 | [`typescript`](../../.agents/skills/typescript/SKILL.md) | TypeScript — strict configuration, modelling with discriminated unions and branded types, narrowing, generics with constraints, avoiding any, runtime validation at boundaries… | `software-engineer` |
-| [`web-frontend-architecture`](../../.agents/skills/web-frontend-architecture/SKILL.md) | Frontend architecture — rendering modes (CSR, SSR, SSG, streaming, islands), routing and code splitting, state categories (server, URL, local, global), design systems,… | `frontend-engineer` |
+| [`web-frontend-architecture`](../../.agents/skills/web-frontend-architecture/SKILL.md) | Frontend architecture — rendering modes (CSR, SSR, SSG, streaming, islands), routing and code splitting, state categories (server, URL, local, global), performance budgets… | `frontend-engineer` |
 
 ## Data
 
@@ -211,6 +210,7 @@ Skills: 136. A skill is a reusable method: purpose, inputs, outputs, steps with 
 | [`accessibility`](../../.agents/skills/accessibility/SKILL.md) | Accessibility — WCAG 2.2 AA, semantic HTML and ARIA only when needed, keyboard operability and focus management, focus visibility and focus not obscured, accessible names and… | `frontend-engineer`, `mobile-engineer`, `qa-engineer` |
 | [`compatibility-testing`](../../.agents/skills/compatibility-testing/SKILL.md) | Compatibility — supported browser/device/OS matrix, prioritization by usage, cloud device farms, backward compatibility of APIs with old clients, data and file format… | `qa-engineer` |
 | [`contract-testing`](../../.agents/skills/contract-testing/SKILL.md) | Contract testing — consumer-driven contracts (Pact), provider verification, schema-based contract tests from OpenAPI/proto/AsyncAPI, broker and can-i-deploy checks, event… | `api-engineer`, `qa-engineer` |
+| [`design-system`](../../.agents/skills/design-system/SKILL.md) | Design system engineering — design tokens as code (primitive, semantic and component tiers, themes and modes), a token pipeline to platform outputs, the component library and… | `frontend-engineer` |
 | [`e2e-testing`](../../.agents/skills/e2e-testing/SKILL.md) | End-to-end testing with Playwright (or similar) — critical user journeys only, web-first assertions, role-based locators, test isolation with seeded accounts, network mocking… | `frontend-engineer`, `qa-engineer` |
 | [`exploratory-testing`](../../.agents/skills/exploratory-testing/SKILL.md) | Exploratory testing — session-based test management, charters from risks, heuristics (SFDPOT, CRUD, boundaries, interruptions, tours), note-taking, bug reports with… | `qa-engineer` |
 | [`independent-code-review`](../../.agents/skills/independent-code-review/SKILL.md) | Independent code review standard — the reviewer works in a fresh context, two axes "Specification" and "Standards", severity calibration (blocker, major, suggestion), evidence… | `code-reviewer` |
