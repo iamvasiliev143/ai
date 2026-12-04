@@ -153,7 +153,20 @@ test('init seeds the official MCP servers of the detected frameworks; --no-mcp k
   const toml = readFileSync(join(dir, '.codex', 'config.toml'), 'utf8');
   for (const name of Object.keys(servers)) assert.match(toml, new RegExp(`^\\[mcp_servers\\.${name}\\]$`, 'm'));
   const settings = JSON.parse(readFileSync(join(dir, '.claude', 'settings.json'), 'utf8'));
-  assert.equal(settings.enabledMcpjsonServers, undefined, 'the human approves each server on first use');
+  assert.equal(settings.enabledMcpjsonServers, undefined, 'Claude Code asks before it starts each server');
+  assert.deepEqual(servers['next-devtools'].env, { NEXT_TELEMETRY_DISABLED: '1' }, 'Next.js telemetry off');
+  assert.match(toml, /^env = \{ NEXT_TELEMETRY_DISABLED = "1" \}$/m);
+
+  const svelte = tmp(t, 'mcp-svelte');
+  write(svelte, 'package.json', JSON.stringify({ dependencies: { '@sveltejs/kit': '1', next: '1' } }));
+  init(svelte, { profile: 'core' });
+  const mcp = JSON.parse(readFileSync(join(svelte, '.mcp.json'), 'utf8'));
+  assert.deepEqual(Object.keys(mcp.mcpServers), ['next-devtools'], 'the remote Svelte server is not enabled');
+  assert.equal(mcp.$disabled.svelte.url, 'https://mcp.svelte.dev/mcp');
+  assert.match(mcp.$disabled.svelte.$why, /component source code/);
+  const svelteToml = readFileSync(join(svelte, '.codex', 'config.toml'), 'utf8');
+  assert.doesNotMatch(svelteToml, /^\[mcp_servers\.svelte\]/m, 'commented out for Codex');
+  assert.match(svelteToml, /^# \[mcp_servers\.svelte\]$/m);
 
   const off = tmp(t, 'mcp-off');
   write(off, 'package.json', JSON.stringify({ dependencies: { '@angular/core': '1' } }));

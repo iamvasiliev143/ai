@@ -4,19 +4,19 @@ No MCP servers are connected by default ([ADR 0006](../docs/framework/adr/0006-n
 
 ## Servers for the project stack
 
-`init` writes these into the seeded `.mcp.json` and `.codex/config.toml` when it detects the stack; `init --no-mcp` skips them. `update` does not touch the files, so an existing project copies the snippet it needs. Claude Code asks before it starts a server from a project `.mcp.json`.
+`init` writes these into the seeded `.mcp.json` and `.codex/config.toml` when it detects the stack; `init --no-mcp` skips them. `update` does not touch the files, so an existing project copies the snippet it needs. Claude Code asks before it starts a server from a project `.mcp.json`; in a trusted project Codex starts the servers in `.codex/config.toml` without a per-server prompt, so remove the ones you do not want. The security assessment of each server is in [ADR 0014](../docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md#security-assessment).
 
 | Stack | Server | What it gives agents | Runs |
 | --- | --- | --- | --- |
 | `angular` | `angular-cli` | Best practices, documentation search, project list, OnPush/zoneless migration plan (read-only tools) | The project's own Angular CLI |
-| `nextjs` | `next-devtools` | Next.js documentation, errors and routes of the running dev server (`/_next/mcp`, Next.js 16+) | `next-devtools-mcp`, pinned |
-| `svelte` | `svelte` | Svelte 5 and SvelteKit documentation, autofixer | Remote, `mcp.svelte.dev` |
+| `nextjs` | `next-devtools` | Next.js documentation, errors and routes of the running dev server (`/_next/mcp`, Next.js 16+) | `next-devtools-mcp`, pinned; usage telemetry off (`NEXT_TELEMETRY_DISABLED=1`); writes `~/.next-devtools-mcp/` |
+| `svelte` | `svelte` | Svelte 5 and SvelteKit documentation, autofixer | Remote, `mcp.svelte.dev`. **Disabled by default:** the autofixer receives your component source code. `init` writes it under `$disabled` in `.mcp.json` and commented out in `.codex/config.toml`; move it into `mcpServers` and uncomment it to enable |
 
 ```json
 {
   "mcpServers": {
     "angular-cli": { "command": "npx", "args": ["--no", "ng", "mcp", "--read-only"] },
-    "next-devtools": { "command": "npx", "args": ["-y", "next-devtools-mcp@0.4.2"] },
+    "next-devtools": { "command": "npx", "args": ["-y", "next-devtools-mcp@0.4.2"], "env": { "NEXT_TELEMETRY_DISABLED": "1" } },
     "svelte": { "type": "http", "url": "https://mcp.svelte.dev/mcp" }
   }
 }
@@ -30,12 +30,13 @@ args = ["--no", "ng", "mcp", "--read-only"]
 [mcp_servers.next-devtools]
 command = "npx"
 args = ["-y", "next-devtools-mcp@0.4.2"]
+env = { NEXT_TELEMETRY_DISABLED = "1" }
 
 [mcp_servers.svelte]
 url = "https://mcp.svelte.dev/mcp"
 ```
 
-NestJS, React and Vue have no official development server; mobile stacks are out of scope for now. Agent tools follow the repository's rules: no server lifts the ADR requirement for new dependencies.
+NestJS, React and Vue have no official development server; mobile stacks are out of scope for now. Agent tools follow the repository's rules ([third-party instructions](../policies/agent-safety.md#third-party-instructions)): no server lifts the ADR requirement for new dependencies, and a tool's advice to install something globally is not followed.
 
 ## Connecting a server
 

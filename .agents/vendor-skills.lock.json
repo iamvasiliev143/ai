@@ -16,21 +16,6 @@
         "frontend-engineer"
       ]
     },
-    "nestjs": {
-      "source": "nestjs/agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/nestjs/skills/nestjs/SKILL.md",
-      "commit": "530e2fcc8fc9b02124e3d2445eca8cdb0195cd3f",
-      "computedHash": "7e8020077ee6b03a9e95b51084a480c1b6ba63b0a6b6f609d2c9773761c76cee",
-      "license": ".agents/vendor-licenses/nestjs.txt",
-      "stack": [
-        "nestjs"
-      ],
-      "agents": [
-        "backend-engineer",
-        "api-engineer"
-      ]
-    },
     "nestjs-feature": {
       "source": "nestjs/agent-skills",
       "sourceType": "github",
@@ -59,20 +44,6 @@
       "agents": [
         "backend-engineer",
         "api-engineer"
-      ]
-    },
-    "next-bundle-optimizer": {
-      "source": "vercel/next.js",
-      "sourceType": "github",
-      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
-      "commit": "0b5feeea1b98667a3c8872d5c4a1aceebc317c7f",
-      "computedHash": "2a2d38e9ba5476f6eef7a86cc1531801b454fdcd5ee8b96745973e01b5d25397",
-      "license": ".agents/vendor-licenses/nextjs.txt",
-      "stack": [
-        "nextjs"
-      ],
-      "agents": [
-        "frontend-engineer"
       ]
     },
     "next-cache-components-optimizer": {
