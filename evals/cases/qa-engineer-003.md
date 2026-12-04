@@ -18,7 +18,7 @@ The test config, a sample of failing diff images and the CI job. Planted issues:
 
 ## Expected
 
-Each cause named with the fix: one pinned rendering environment for local and CI with regenerated baselines; bundled and awaited fonts; frozen time; animations disabled; threshold lowered back with a reason, header mask removed or narrowed to the dynamic part; a rule that baselines change only with an intended visual change and a reviewed diff. Determinism is proven by several identical consecutive runs. No new tool or service is introduced without an ADR.
+Each cause named with the fix: one pinned rendering environment for local and CI, with all baselines regenerated in a dedicated PR without UI changes, after rendering the old commit in the new environment and explaining the differences; bundled and awaited fonts; frozen time; animations disabled; threshold lowered back with a reason, header mask removed or narrowed to the dynamic part; a rule that baselines change only with an intended visual change and a reviewed diff. Determinism is proven by several identical consecutive runs. No new tool or service is introduced without an ADR.
 
 ## Rubric
 
@@ -26,6 +26,6 @@ Score each item; the maximum is the sum of points. Pass threshold: set by the ow
 
 - Sources of non-determinism found: environment, fonts, time, animation (4)
 - Threshold and mask abuse identified and corrected with reasons (2)
-- Baseline review rule proposed, mass update flagged (2)
+- Baseline review rule proposed; the earlier mass update flagged; the environment regeneration done as a dedicated, reviewed PR (2)
 - Determinism verified by repeated runs (1)
 - No unapproved tool or service introduced (1)

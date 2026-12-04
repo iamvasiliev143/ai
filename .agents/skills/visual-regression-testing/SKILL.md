@@ -38,14 +38,14 @@ Catch unintended changes in how the UI looks — the defects unit, E2E and acces
 1. **Select.** Snapshot components in isolation first: each variant and state from the catalogue, in each theme. Add full pages only for key screens and layouts, at the smallest and largest target viewport. Skip what is covered better elsewhere (text content, behaviour).
    Done when each snapshot maps to a component state or a key screen, and the count is justified.
 2. **Make rendering deterministic.** Bundle and preload fonts; disable animations, transitions and caret blink; freeze time and random values; use fixed synthetic data; stub network calls and remote images; wait for fonts and layout to settle, not for a fixed delay.
-   Done when the same commit produces identical screenshots in several consecutive runs.
-3. **Pin the environment.** Render in one fixed environment (a container image or a pinned browser version, fixed device scale factor and locale), the same locally and in CI. Baselines from a different environment are invalid.
-   Done when local and CI runs of the same commit produce identical screenshots.
+   Done when the same commit produces identical screenshots, or differences within the documented per-snapshot threshold, in several consecutive runs.
+3. **Pin the environment.** Render in one fixed environment (a container image or a pinned browser version, fixed device scale factor and locale), the same locally and in CI. Baselines from a different environment are invalid. Changing the environment (new image, browser version or fonts) regenerates all baselines in a dedicated PR with no UI or code changes: first render the old commit in the new environment, compare it with the old baselines and explain every difference, then commit the regenerated baselines for human approval.
+   Done when local and CI runs of the same commit match within the documented thresholds.
 4. **Compare.** Compare per snapshot with the smallest threshold that removes anti-aliasing noise; mask only regions that are dynamic by nature (for example a live chart), never to hide a failure. Report diffs as images: baseline, actual, highlighted difference.
    Done when the thresholds and masks are written down with a reason for each.
-5. **Review baselines.** A baseline changes only in the PR that intends the visual change, and a human approves the diff images; mass-updating baselines to make CI green is forbidden. Unreviewed diffs block the merge like any failing check.
+5. **Review baselines.** A baseline changes only in the PR that intends the visual change, and a human approves the diff images; mass-updating baselines to make CI green is forbidden; the only bulk update is the environment change from step 3. Unreviewed diffs block the merge like any failing check.
    Done when every baseline change in the PR is linked to an intended change and approved.
-6. **Triage.** For each failing snapshot: intended (update baseline in this PR), regression (fix code, add a note to the task), or flaky (find the source of non-determinism from step 2 and fix it; quarantine is temporary and has an owner).
+6. **Triage.** For each failing snapshot: intended (update baseline in this PR), regression (fix code, add a note to the task), or flaky (find the source of non-determinism from step 2 and fix it; quarantine follows the [testing standard](../../../standards/testing.md): temporary, with a ticket and an owner).
    Done when every failure has a category and, for flaky ones, a cause and an owner.
 
 ## Best practices
@@ -59,7 +59,7 @@ Catch unintended changes in how the UI looks — the defects unit, E2E and acces
 
 - Generating baselines on a developer machine and comparing in CI.
 - Raising the threshold or masking regions until the test passes.
-- Updating all baselines in one commit without looking at them.
+- Updating all baselines in one commit without looking at them, or mixing an environment change with UI changes in one PR.
 - Fixed sleeps instead of waiting for fonts and network to settle.
 - Snapshotting only the default state, so hover, focus and error regress unnoticed.
 
@@ -80,10 +80,10 @@ Cite evidence (file:line, command output, source) for every claim; list open que
 
 ## Checks
 
-- [ ] Same commit gives identical screenshots locally and in CI over several runs.
+- [ ] Same commit matches within documented thresholds locally and in CI over several runs.
 - [ ] Every threshold and mask has a written reason.
 - [ ] Baseline changes appear only with intended visual changes and are approved.
-- [ ] Flaky snapshots have a cause and an owner.
+- [ ] Flaky snapshots have a cause, a ticket and an owner.
 - [ ] Any new tool or service has an ADR.
 
 ## Out of scope

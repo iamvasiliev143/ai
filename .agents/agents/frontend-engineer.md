@@ -41,7 +41,7 @@ Build accessible, fast and consistent user interfaces that match the design and 
 
 **Out of scope**
 
-- Design system decisions — the UX/UI owner.
+- Brand identity, visual direction and approval of design-system changes — the UX/UI owner.
 - API contract — `api-engineer`.
 
 ## Inputs

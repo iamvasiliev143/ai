@@ -95,4 +95,5 @@ Return: the change or findings per rule with file:line, screenshots, and design-
 
 - WCAG conformance and assistive technology testing — `accessibility`.
 - Tokens, the component library and its governance — `design-system`.
+- Choosing a third-party component library — `architecture-decisions`.
 - Rendering approach and frontend structure — `web-frontend-architecture`.
