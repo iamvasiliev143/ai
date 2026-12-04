@@ -1,8 +1,8 @@
 # <Project name> — instructions for agents
 
-<!-- Template. Fill in the project part above the Vectora Kit block: name, description, repository map, project invariants. The block between the aios markers is managed by Vectora Kit (`vectora-kit update` refreshes it); keep your edits outside it. -->
+<!-- Template. Fill in the project part above the Vectora Kit block: name, description, repository map, project invariants. The block between the vectora-kit markers is managed by Vectora Kit (`vectora-kit update` refreshes it); keep your edits outside it. -->
 
-<One or two sentences: what the product is, who it is for, where the product boundary lies.> Status — in [docs/README.md](docs/README.md). Project configuration — [.aios.yml](.aios.yml).
+<One or two sentences: what the product is, who it is for, where the product boundary lies.> Status — in [docs/README.md](docs/README.md). Project configuration — [vectora-kit.yml](vectora-kit.yml).
 
 ## Repository map
 
@@ -14,7 +14,7 @@ Violating any invariant is a blocker. Framework invariants — [below](#invarian
 
 - <Data or security invariant> ([ADR NNNN](docs/adr/README.md)).
 
-<!-- aios:start — managed by Vectora Kit; edit outside this block -->
+<!-- vectora-kit:start — managed by Vectora Kit; edit outside this block -->
 ## Vectora Kit
 
 This repository runs an AI engineering organization: agents with skills, workflows, councils, Project Brain, a runtime and quality gates. Humans own product vision and final approval; everything else is delegated to agents within their autonomy level. Overview — [docs/concepts.md](docs/concepts.md); installation and commands — [docs/installation.md](docs/installation.md).
@@ -68,4 +68,4 @@ Violating any invariant is a blocker. Project-specific invariants live in the pr
 ### Skills
 
 Before starting, read the `SKILL.md` of the relevant skill (`.agents/skills/<name>/SKILL.md`). All skills by category — [skill catalog](docs/catalog/skills.md). Process skills any session may need: `orchestration`, `project-brain`, `council-deliberation`, `decision-analysis`, `task-execution`, `product-requirements`, `delivery-planning`, `architecture-decisions`, `independent-code-review`, `independent-security-review`, `test-strategy`, `documentation`, `agent-engineering`, `skill-engineering`, `agent-evaluation`.
-<!-- aios:end -->
+<!-- vectora-kit:end -->

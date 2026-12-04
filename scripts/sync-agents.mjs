@@ -1,6 +1,6 @@
 // Project agents: the canonical files live in .agents/agents/<name>.md, Claude Code reads .claude/agents, Codex reads .codex/agents.
 // The script checks ALL canonical agents and skills, then generates runtime files only for the agents of the active profile
-// (.agents/org.config.json; override with --profile <name> or AI_ORG_PROFILE). Generated files are not stored in git.
+// (.agents/org.config.json; override with --profile <name> or VECTORA_PROFILE). Generated files are not stored in git.
 //
 // Agent checks: kebab-case name equal to the file name; single-line description; department and tier from the config;
 // non-empty roles and skills; skills exist; an extended agent names a core fallback agent; required body sections
@@ -172,10 +172,10 @@ let extra = [];
 try {
   profile = profileName(config);
   for (const id of config.project?.agents?.extra ?? []) {
-    if (config.retiredAgents?.[id]) console.warn(`agents: .aios.yml agents.extra: "${id}" was merged into "${successorOf(config, id)}" (docs/framework/adr/0009-minimal-agent-roster.md); rename it`);
+    if (config.retiredAgents?.[id]) console.warn(`agents: vectora-kit.yml agents.extra: "${id}" was merged into "${successorOf(config, id)}" (docs/framework/adr/0009-minimal-agent-roster.md); rename it`);
   }
   extra = projectExtraAgents(config);
-  for (const id of extra) if (!agentIds.has(id)) errors.push(`.aios.yml agents.extra: agent "${id}" does not exist`);
+  for (const id of extra) if (!agentIds.has(id)) errors.push(`vectora-kit.yml agents.extra: agent "${id}" does not exist`);
   active = activeAgentIds(agents, config, profile, { extra });
 } catch (e) {
   errors.push(e.message);

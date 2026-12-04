@@ -1,6 +1,6 @@
 # Documentation
 
-<!-- Table of contents. Every new document in docs/ is added here or to its parent document — otherwise npm run check:docs reports "no incoming links". The aios block is managed by Vectora Kit; add project documents outside it. -->
+<!-- Table of contents. Every new document in docs/ is added here or to its parent document — otherwise npm run check:docs reports "no incoming links". The vectora-kit block is managed by Vectora Kit; add project documents outside it. -->
 
 Status: framework source — the AI organization, its methods, runtime and installer are in place; there is no product.
 
@@ -14,10 +14,10 @@ Status: framework source — the AI organization, its methods, runtime and insta
 - [RFCs](rfc/README.md) — open questions before decisions.
 - [Glossary](glossary.md) — project terms.
 
-<!-- aios:start — managed by Vectora Kit; edit outside this block -->
+<!-- vectora-kit:start — managed by Vectora Kit; edit outside this block -->
 ## Vectora Kit
 
-- [Installation, configuration and commands](installation.md) — `vectora-kit init`, `.aios.yml`, profiles, runtimes, updates.
+- [Installation, configuration and commands](installation.md) — `vectora-kit init`, `vectora-kit.yml`, profiles, runtimes, updates.
 - [Getting started](getting-started.md) — first task in fifteen minutes.
 - [Concepts](concepts.md) — agents, skills, profiles, workflows, councils, Project Brain, runtime, gates in one page.
 - [Framework architecture](architecture.md) — layers, data flow, repository layout, extension points.
@@ -29,4 +29,4 @@ Status: framework source — the AI organization, its methods, runtime and insta
 - [Metrics dictionary](organization/metrics.md) — KPI definitions for every agent.
 - [Framework decisions](framework/adr/README.md) — ADRs of Vectora Kit itself.
 - [Roadmap and future vision](roadmap.md) — where the framework goes next.
-<!-- aios:end -->
+<!-- vectora-kit:end -->

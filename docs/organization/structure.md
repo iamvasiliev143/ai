@@ -78,9 +78,9 @@ The main session (or any coordinator) routes with the [`orchestration` skill](..
 
 All canonical agents are validated on every check, but only the agents of the **active profile** are generated into `.claude/agents/` and `.codex/agents/`, and only their skills are linked into `.claude/skills/`. Every loaded agent and skill description sits in each session's context, so the profile is the context budget ([ADR 0002](../framework/adr/0002-activation-profiles.md)).
 
-- Profiles are files in `.agents/profiles/<name>.json`: by tier, by department, or by explicit agent list, minus exclusions ([shipped profiles](../installation.md#profiles)). The project chooses one in `.aios.yml` (`agents.profile`) and may add agents (`agents.extra`) or let its declared stack add them (`auto_stack`, mapping in `stackAgents` of [.agents/org.config.json](../../.agents/org.config.json)).
+- Profiles are files in `.agents/profiles/<name>.json`: by tier, by department, or by explicit agent list, minus exclusions ([shipped profiles](../installation.md#profiles)). The project chooses one in `vectora-kit.yml` (`agents.profile`) and may add agents (`agents.extra`) or let its declared stack add them (`auto_stack`, mapping in `stackAgents` of [.agents/org.config.json](../../.agents/org.config.json)).
 - The default profile `core` activates one generalist per zone; `full` activates the whole organization; `solo-dev`, `startup`, `web-product`, `ai-product`, `ai-company`, `game-dev`, `fintech`, `platform` and `enterprise` fit typical teams.
-- Switch per run: `npm run setup:ai -- --profile full` or `AI_ORG_PROFILE=full npm run setup:ai`; switch permanently in `.aios.yml`.
+- Switch per run: `npm run setup:ai -- --profile full` or `VECTORA_PROFILE=full npm run setup:ai`; switch permanently in `vectora-kit.yml`.
 - **Fallback rule:** every `extended` agent names a `core` fallback. When a workflow step names an inactive agent, the orchestrator uses the fallback (which carries the closest skills) or proposes activating the specialist.
 
 ## Escalation chain

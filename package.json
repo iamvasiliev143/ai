@@ -35,7 +35,7 @@
     ".github/pull_request_template.md",
     ".github/workflows/ai-checks.yml",
     "AGENTS.md",
-    "aios.manifest.json",
+    "vectora-kit/manifest.json",
     "bin/",
     "checklists/",
     "docs/",

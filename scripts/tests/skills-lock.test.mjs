@@ -15,7 +15,7 @@ const write = (dir, path, text) => {
   writeFileSync(join(dir, path), text);
 };
 const tmp = (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'aios-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'vectora-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
@@ -106,7 +106,7 @@ test('skills-lock: init links pinned skills, and update leaves a locked skill fo
   const r = update(dir, {});
   assert.equal(r.ops.filter((o) => o.path.startsWith('.agents/skills/nestjs/')).length, 0, 'update writes nothing into the locked skill');
   assert.equal(skillFolderHash(join(dir, '.agents/skills/nestjs')), computedHash);
-  const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, AI_ORG_PROFILE: '' } });
+  const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, VECTORA_PROFILE: '', AI_ORG_PROFILE: '' } });
   assert.equal(setup.status, 0, setup.stdout + setup.stderr);
   assert.ok(existsSync(join(dir, '.claude/skills/nestjs/SKILL.md')), 'pinned skill is linked');
   assert.match(readFileSync(join(dir, '.claude/skills/nestjs/SKILL.md'), 'utf8'), /Vendor UI/);

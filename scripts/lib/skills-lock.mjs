@@ -30,7 +30,7 @@ export function loadSkillsLock(root) {
   return { ...loadVendorSkillsLock(root), ...loadProjectSkillsLock(root) };
 }
 
-// Technologies the project declares in .aios.yml `stack` (any layer), lower-cased.
+// Technologies the project declares in vectora-kit.yml `stack` (any layer), lower-cased.
 export function stackTechs(project) {
   const stack = project?.stack ?? {};
   return new Set(Object.values(stack).flatMap((v) => (Array.isArray(v) ? v : [v])).filter(Boolean).map((t) => String(t).toLowerCase()));

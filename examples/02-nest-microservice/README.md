@@ -19,13 +19,13 @@ npx vectora-os/kit init
 Installer notes:
 
 - detected: type service, profile core, stack {"backend":["nestjs"],"database":["postgres"],"messaging":["kafka"],"infrastructure":["docker"]}
-- package.json: "check" already exists — Vectora Kit script added as "aios:check"
+- package.json: "check" already exists — Vectora Kit script added as "vectora:check"
 
 ## After
 
-Top-level entries added or changed: `.agents`, `.aios`, `.aios.yml`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `checklists`, `docs`, `evals`, `integrations`, `package.json`, `playbooks`, `policies`, `project-brain`, `prompts`, `runtime`, `scripts`, `skills-lock.json`, `standards`, `templates`, `workflows`.
+Top-level entries added or changed: `.agents`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `checklists`, `docs`, `evals`, `integrations`, `package.json`, `playbooks`, `policies`, `project-brain`, `prompts`, `runtime`, `scripts`, `skills-lock.json`, `standards`, `templates`, `vectora-kit`, `vectora-kit.yml`, `workflows`.
 
-Generated [`.aios.yml`](aios.yml) (stored here as `aios.yml`):
+Generated [`vectora-kit.yml`](vectora-kit.yml):
 
 ```yaml
 # Vectora Kit — project configuration (docs/installation.md).
@@ -56,7 +56,7 @@ runtimes:
   - codex
 ```
 
-npm scripts after install: `build`, `check`, `test`, `setup:ai`, `aios:check`, `check:docs`, `check:links`, `check:framework`, `gates`, `skills:link`, `agents:sync`, `agents:check`, `catalog`, `catalog:check`, `brain`, `council`, `evals`, `org`, `new`.
+npm scripts after install: `build`, `check`, `test`, `setup:ai`, `vectora:check`, `check:docs`, `check:links`, `check:framework`, `gates`, `skills:link`, `agents:sync`, `agents:check`, `catalog`, `catalog:check`, `brain`, `council`, `evals`, `org`, `new`.
 
 Active agents (23) — profile plus agents added for the detected stack:
 

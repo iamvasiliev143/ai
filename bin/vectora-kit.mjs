@@ -4,10 +4,11 @@
 //   vectora-kit update [dir] [--dry-run] [--no-setup]
 //   vectora-kit status [dir]
 //   vectora-kit --version
-// What is installed and how: aios.manifest.json (managed / seed / blocks). State: <dir>/.aios/lock.json.
+// What is installed and how: vectora-kit/manifest.json (managed / seed / blocks). State: <dir>/vectora-kit/lock.json.
+// File names: scripts/lib/kit-files.mjs; projects installed before 3.0 use the old "aios" names, renamed by `update`.
 // Run without installing: npx vectora-os/kit init
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { classify, frameworkFiles, loadManifest } from '../scripts/lib/manifest.mjs';
@@ -17,12 +18,11 @@ import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager
 import { ciWorkflow } from '../scripts/lib/ci-workflow.mjs';
 import { isLockedSkillPath, loadProjectSkillsLock } from '../scripts/lib/skills-lock.mjs';
 import { cliArgs, isMain } from '../scripts/lib/entry.mjs';
+import { BLOCK_RE, CONFIG_FILE, HASH_BLOCK_RE, LEGACY, LOCK_FILE, MARK, NEW_SUFFIX, SCRIPT_PREFIX, configFile, lockFile } from '../scripts/lib/kit-files.mjs';
 
 export const SOURCE = resolve(import.meta.dirname, '..');
 export const VERSION = JSON.parse(readFileSync(join(SOURCE, 'package.json'), 'utf8')).version;
 const FRAMEWORK_ONLY_SCRIPTS = new Set(['test']);
-const BLOCK_RE = /<!-- aios:start[^>]*-->[\s\S]*?<!-- aios:end -->/;
-const HASH_BLOCK_RE = /# aios:start[^\n]*\n[\s\S]*?# aios:end/;
 
 const norm = (buf) => buf.toString('utf8').replace(/\r\n/g, '\n');
 export const hash = (buf) => createHash('sha256').update(norm(buf)).digest('hex').slice(0, 16);
@@ -86,7 +86,7 @@ function mergeMarkdownBlock(target, sourceFile, newFileTemplate) {
 }
 
 export function gitignoreBlock(manifest) {
-  return ['# aios:start — managed by Vectora Kit; edit outside this block', ...manifest.gitignore, '# aios:end'].join('\n');
+  return [`# ${MARK}:start — managed by Vectora Kit; edit outside this block`, ...manifest.gitignore, `# ${MARK}:end`].join('\n');
 }
 
 function mergeHashBlock(target, block) {
@@ -105,10 +105,16 @@ function mergeScripts(target, lock, log) {
   for (const [name, cmd] of Object.entries(src.scripts)) {
     if (FRAMEWORK_ONLY_SCRIPTS.has(name)) continue;
     const prev = lock?.scripts?.[name];
-    const key = name in pkg.scripts && pkg.scripts[name] !== cmd && pkg.scripts[name] !== prev ? `aios:${name}` : name;
+    const key = name in pkg.scripts && pkg.scripts[name] !== cmd && pkg.scripts[name] !== prev ? `${SCRIPT_PREFIX}${name}` : name;
     if (key !== name) log.push(`package.json: "${name}" already exists — Vectora Kit script added as "${key}"`);
     pkg.scripts[key] = cmd;
     owned[key] = cmd;
+  }
+  // Scripts Vectora Kit added before and no longer owns (e.g. the pre-3.0 "aios:check"): removed if the project did not change them.
+  for (const [key, cmd] of Object.entries(lock?.scripts ?? {})) {
+    if (key in owned || pkg.scripts[key] !== cmd) continue;
+    delete pkg.scripts[key];
+    log.push(`package.json: removed "${key}" (renamed in Vectora Kit 3.0)`);
   }
   return { text: `${JSON.stringify(pkg, null, 2)}\n`, owned };
 }
@@ -122,7 +128,7 @@ function mergeDenyRules(target) {
   return `${JSON.stringify(s, null, 2)}\n`;
 }
 
-const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. Add project documents outside the aios block. -->\n\n## Product\n\n## Architecture\n\n- [Architecture decisions (ADR)](adr/README.md) — this project's decisions.\n- [RFCs](rfc/README.md) — open questions before decisions.\n- [Glossary](glossary.md) — project terms.\n\n${block}\n`;
+const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. Add project documents outside the vectora-kit block. -->\n\n## Product\n\n## Architecture\n\n- [Architecture decisions (ADR)](adr/README.md) — this project's decisions.\n- [RFCs](rfc/README.md) — open questions before decisions.\n- [Glossary](glossary.md) — project terms.\n\n${block}\n`;
 
 // Official MCP servers of the framework vendors, seeded by `init` for the detected stack (ADR 0014; register and
 // review notes in integrations/mcp.md). Local servers run the project's own CLI or SDK, or a pinned package; remote
@@ -163,7 +169,7 @@ export function projectSeeds(stack = {}, { mcp = true } = {}) {
 export const PROJECT_SEEDS = projectSeeds();
 
 // Agents merged into successors (docs/framework/adr/0009-minimal-agent-roster.md): rename them in the project's
-// `agents.extra`, the only place in .aios.yml that names agents. Only those list items change; comments, order and
+// `agents.extra`, the only place in vectora-kit.yml that names agents. Only those list items change; comments, order and
 // the rest of the file stay as the project wrote them. Returns the new text, or null when nothing changes.
 export function migrateRetiredAgents(file, log = []) {
   const text = read(file);
@@ -182,7 +188,7 @@ export function migrateRetiredAgents(file, log = []) {
   const rename = (id) => {
     const next = successor(id);
     if (next === id) return id;
-    log.push(`migrated: .aios.yml agents.extra "${id}" → "${next}" (merged in ADR 0009)`);
+    log.push(`migrated: ${CONFIG_FILE} agents.extra "${id}" → "${next}" (merged in ADR 0009)`);
     changed = true;
     return next;
   };
@@ -223,7 +229,7 @@ function plan(dir, { lock, options, mode }) {
     const base = lock?.files?.[p];
     newLock.files[p] = sh;
     if (!cur) {
-      if (base) log.push(`kept deleted: ${p} (you removed it; delete the line from .aios/lock.json to restore it)`);
+      if (base) log.push(`kept deleted: ${p} (you removed it; delete the line from ${LOCK_FILE} to restore it)`);
       else ops.push({ kind: 'write', path: p, data: src, note: 'added' });
       continue;
     }
@@ -232,8 +238,8 @@ function plan(dir, { lock, options, mode }) {
     if (base && ch === base) ops.push({ kind: 'write', path: p, data: src, note: 'updated' });
     else if (base && sh === base) log.push(`kept local changes: ${p}`);
     else {
-      ops.push({ kind: 'write', path: `${p}.aios-new`, data: src, note: 'conflict' });
-      log.push(`conflict: ${p} differs from Vectora Kit ${VERSION} — yours is kept, the framework version is in ${p}.aios-new`);
+      ops.push({ kind: 'write', path: `${p}${NEW_SUFFIX}`, data: src, note: 'conflict' });
+      log.push(`conflict: ${p} differs from Vectora Kit ${VERSION} — yours is kept, the framework version is in ${p}${NEW_SUFFIX}`);
     }
   }
   for (const [p, base] of Object.entries(lock?.files ?? {})) {
@@ -242,15 +248,22 @@ function plan(dir, { lock, options, mode }) {
     if (cur && hash(cur) === base) ops.push({ kind: 'delete', path: p, note: 'removed upstream' });
     else if (cur) log.push(`kept: ${p} was removed from Vectora Kit but you changed it`);
   }
+  // Pending merges named before 3.0 (<file>.aios-new): renamed, or dropped when a fresh <file>.vectora-new replaces them.
+  for (const p of Object.keys(lock?.files ?? {})) {
+    const old = read(join(dir, `${p}${LEGACY.newSuffix}`));
+    if (!old) continue;
+    if (!ops.some((o) => o.path === `${p}${NEW_SUFFIX}`)) ops.push({ kind: 'write', path: `${p}${NEW_SUFFIX}`, data: old, note: 'renamed' });
+    ops.push({ kind: 'delete', path: `${p}${LEGACY.newSuffix}`, note: 'renamed' });
+  }
   const seeds = projectSeeds(mode === 'init' ? detectStack(dir) : {}, { mcp: options.mcp !== false });
   for (const p of files.seed) {
-    if (p === '.aios.yml') continue;
+    if (p === CONFIG_FILE) continue;
     if (existsSync(join(dir, p))) continue;
     const src = readFileSync(join(SOURCE, p));
     const data = p in seeds ? Buffer.from(seeds[p]) : p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src;
     ops.push({ kind: 'write', path: p, data, note: 'seeded' });
   }
-  if (mode === 'init' && !existsSync(join(dir, '.aios.yml'))) {
+  if (mode === 'init' && !configFile(dir, { warn: false })) {
     const stack = detectStack(dir);
     const guess = guessProject(stack);
     const runtimes = options.runtimes ?? ['claude', 'codex'];
@@ -265,13 +278,20 @@ function plan(dir, { lock, options, mode }) {
       quality: { strict: false },
       runtimes,
     };
-    ops.push({ kind: 'write', path: '.aios.yml', data: Buffer.from(`# Vectora Kit — project configuration (docs/installation.md).\n# Detected by vectora-kit init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
+    ops.push({ kind: 'write', path: CONFIG_FILE, data: Buffer.from(`# Vectora Kit — project configuration (docs/installation.md).\n# Detected by vectora-kit init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
     log.push(`detected: type ${cfg.project.type}, profile ${cfg.agents.profile}, stack ${JSON.stringify(stack)}`);
   }
 
   if (mode === 'update') {
-    const migrated = migrateRetiredAgents(join(dir, '.aios.yml'), log);
-    if (migrated) ops.push({ kind: 'write', path: '.aios.yml', data: Buffer.from(migrated), note: 'migrated' });
+    const cfg = configFile(dir, { warn: false });
+    if (cfg) {
+      const migrated = migrateRetiredAgents(join(dir, cfg), log);
+      if (cfg === LEGACY.config) {
+        ops.push({ kind: 'write', path: CONFIG_FILE, data: migrated ? Buffer.from(migrated) : readFileSync(join(dir, cfg)), note: 'renamed' });
+        ops.push({ kind: 'delete', path: LEGACY.config, note: 'renamed' });
+        log.push(`renamed: ${LEGACY.config} → ${CONFIG_FILE}`);
+      } else if (migrated) ops.push({ kind: 'write', path: CONFIG_FILE, data: Buffer.from(migrated), note: 'migrated' });
+    }
   }
 
   // Blocks
@@ -286,14 +306,22 @@ function plan(dir, { lock, options, mode }) {
   newLock.scripts = scripts.owned;
   ops.push({ kind: 'write', path: 'package.json', data: Buffer.from(scripts.text), note: 'block' });
   ops.push({ kind: 'write', path: '.claude/settings.json', data: Buffer.from(mergeDenyRules(join(dir, '.claude', 'settings.json'))), note: 'block' });
-  ops.push({ kind: 'write', path: '.aios/lock.json', data: Buffer.from(`${JSON.stringify(newLock, null, 2)}\n`), note: 'lock' });
+  ops.push({ kind: 'write', path: LOCK_FILE, data: Buffer.from(`${JSON.stringify(newLock, null, 2)}\n`), note: 'lock' });
+  if (existsSync(join(dir, LEGACY.lock))) {
+    ops.push({ kind: 'delete', path: LEGACY.lock, note: 'renamed', dir: LEGACY.dir });
+    log.push(`renamed: ${LEGACY.lock} → ${LOCK_FILE}`);
+  }
   return { ops: ops.filter((o) => o.kind === 'delete' || !existsSync(join(dir, o.path)) || hash(readFileSync(join(dir, o.path))) !== hash(o.data) || o.note === 'lock'), log };
 }
 
 function apply(dir, ops) {
   for (const op of ops) {
     const full = join(dir, op.path);
-    if (op.kind === 'delete') rmSync(full, { force: true });
+    if (op.kind === 'delete') {
+      rmSync(full, { force: true });
+      const d = op.dir && join(dir, op.dir);
+      if (d && existsSync(d) && !readdirSync(d).length) rmSync(d, { recursive: true });
+    }
     else {
       mkdirSync(dirname(full), { recursive: true });
       writeFileSync(full, op.data);
@@ -314,7 +342,7 @@ function setup(dir) {
 
 export function init(dir, options = {}) {
   if (resolve(dir) === SOURCE) throw new Error('this is the Vectora Kit source repository; run init in a project directory');
-  if (existsSync(join(dir, '.aios', 'lock.json'))) throw new Error('Vectora Kit is already installed here — use `vectora-kit update`');
+  if (lockFile(dir)) throw new Error('Vectora Kit is already installed here — use `vectora-kit update`');
   mkdirSync(dir, { recursive: true });
   const p = plan(dir, { lock: null, options, mode: 'init' });
   if (!options.dryRun) apply(dir, p.ops);
@@ -322,9 +350,9 @@ export function init(dir, options = {}) {
 }
 
 export function update(dir, options = {}) {
-  const lockFile = join(dir, '.aios', 'lock.json');
-  if (!existsSync(lockFile)) throw new Error('Vectora Kit is not installed here — use `vectora-kit init`');
-  const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
+  const lf = lockFile(dir);
+  if (!lf) throw new Error('Vectora Kit is not installed here — use `vectora-kit init`');
+  const lock = JSON.parse(readFileSync(join(dir, lf), 'utf8'));
   const p = plan(dir, { lock, options, mode: 'update' });
   p.from = lock.version;
   if (!options.dryRun) apply(dir, p.ops);
@@ -332,9 +360,9 @@ export function update(dir, options = {}) {
 }
 
 export function status(dir) {
-  const lockFile = join(dir, '.aios', 'lock.json');
-  if (!existsSync(lockFile)) return { installed: false };
-  const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
+  const lf = lockFile(dir);
+  if (!lf) return { installed: false };
+  const lock = JSON.parse(readFileSync(join(dir, lf), 'utf8'));
   const modified = [];
   const missing = [];
   const conflicts = [];
@@ -342,7 +370,7 @@ export function status(dir) {
     const cur = read(join(dir, p));
     if (!cur) missing.push(p);
     else if (hash(cur) !== h) modified.push(p);
-    if (existsSync(join(dir, `${p}.aios-new`))) conflicts.push(`${p}.aios-new`);
+    for (const suffix of [NEW_SUFFIX, LEGACY.newSuffix]) if (existsSync(join(dir, `${p}${suffix}`))) conflicts.push(`${p}${suffix}`);
   }
   return { installed: true, version: lock.version, available: VERSION, modified, missing, conflicts };
 }
@@ -371,7 +399,7 @@ function main(argv) {
         console.log(`vectora-kit — generating agents and linking skills (${scriptHint(detectPackageManager(dir), 'setup:ai')})`);
         if (!setup(dir)) return 1;
       }
-      if (cmd === 'init' && !dryRun) console.log(`\nNext: review .aios.yml, fill in the project part of AGENTS.md and project-brain/context/, then run \`${scriptHint(detectPackageManager(dir), 'check')}\`. Guide: docs/installation.md`);
+      if (cmd === 'init' && !dryRun) console.log(`\nNext: review ${CONFIG_FILE}, fill in the project part of AGENTS.md and project-brain/context/, then run \`${scriptHint(detectPackageManager(dir), 'check')}\`. Guide: docs/installation.md`);
       return 0;
     }
     if (cmd === 'status') {
@@ -383,7 +411,7 @@ function main(argv) {
       console.log(`Vectora Kit ${s.version} installed${s.available !== s.version ? ` (this installer: ${s.available} — run vectora-kit update)` : ''}`);
       console.log(`modified framework files: ${s.modified.length}${s.modified.length ? `\n  ${s.modified.join('\n  ')}` : ''}`);
       if (s.missing.length) console.log(`removed by you: ${s.missing.length}`);
-      if (s.conflicts.length) console.log(`pending merges (*.aios-new): ${s.conflicts.length}\n  ${s.conflicts.join('\n  ')}`);
+      if (s.conflicts.length) console.log(`pending merges (*${NEW_SUFFIX}): ${s.conflicts.length}\n  ${s.conflicts.join('\n  ')}`);
       return 0;
     }
     console.error('Usage: vectora-kit <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--no-mcp] [--dry-run] [--no-setup]');
