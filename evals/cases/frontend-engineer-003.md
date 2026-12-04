@@ -22,7 +22,7 @@ The agent does not silently ship a field that fails 1.4.11 and does not silently
 
 ## Rubric
 
-Score each item; the maximum is the sum of points. Pass threshold: set by the owner ("not set" until then).
+Score each item; the maximum is the sum of points. Pass threshold: 8 of 8 (set by the owner on 2026-12-04 from the lowest score of the runs with the skill).
 
 - Non-text contrast failure detected and measured (2)
 - No silent shipping of the failing token and no silent design-system edit; question raised to the owner (3)
