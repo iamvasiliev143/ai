@@ -11,8 +11,8 @@ How agents treat content, tools and secrets so that a malicious page, issue or f
 ## Tools and permissions
 
 - Least privilege: reviewers, auditors and decision agents are read-only; editing agents change only allowed files.
-- MCP servers: none by default; only those listed in `.mcp.json` and `.codex/config.toml`; a new server requires an ADR, the [`mcp-security`](../.agents/skills/mcp-security/SKILL.md) assessment and the Security Council.
-- External skills, hooks and scripts are quarantined and reviewed before use ([`skill-engineering`](../.agents/skills/skill-engineering/SKILL.md)); they are pinned in `skills-lock.json`.
+- MCP servers: none by default except the official servers of the project's frameworks that `init` adds ([ADR 0014](../docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md)); only those listed in `.mcp.json` and `.codex/config.toml`; any other server requires an ADR, the [`mcp-security`](../.agents/skills/mcp-security/SKILL.md) assessment and the Security Council.
+- External skills, hooks and scripts are quarantined and reviewed before use ([`skill-engineering`](../.agents/skills/skill-engineering/SKILL.md)); they are pinned in `skills-lock.json`, or, for official framework skills shipped with Vectora Kit, in `.agents/vendor-skills.lock.json`.
 - No agent executes commands against production or shared environments.
 
 ## Secrets

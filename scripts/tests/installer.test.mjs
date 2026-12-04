@@ -135,6 +135,33 @@ test('projects get no MCP servers, whatever the framework repository itself conn
   assert.equal(settings.enabledMcpjsonServers, undefined, 'only deny rules are merged into projects');
 });
 
+test('detectStack: SvelteKit counts as Svelte', (t) => {
+  const dir = tmp(t, 'sveltekit');
+  write(dir, 'package.json', JSON.stringify({ dependencies: { '@sveltejs/kit': '1' } }));
+  assert.deepEqual(detectStack(dir), { frontend: ['svelte'] });
+});
+
+test('init seeds the official MCP servers of the detected frameworks; --no-mcp keeps them empty (ADR 0014)', (t) => {
+  const dir = tmp(t, 'mcp-stack');
+  write(dir, 'package.json', JSON.stringify({ dependencies: { '@angular/core': '1', next: '1' } }));
+  write(dir, 'pubspec.yaml', 'name: app\n');
+  init(dir, { profile: 'core' });
+  const servers = JSON.parse(readFileSync(join(dir, '.mcp.json'), 'utf8')).mcpServers;
+  assert.deepEqual(Object.keys(servers), ['angular-cli', 'next-devtools'], 'no server for mobile stacks');
+  assert.deepEqual(servers['angular-cli'].args, ['--no', 'ng', 'mcp', '--read-only'], 'the project CLI, never downloaded; read-only tools');
+  assert.match(servers['next-devtools'].args.join(' '), /next-devtools-mcp@\d+\.\d+\.\d+$/, 'pinned version');
+  const toml = readFileSync(join(dir, '.codex', 'config.toml'), 'utf8');
+  for (const name of Object.keys(servers)) assert.match(toml, new RegExp(`^\\[mcp_servers\\.${name}\\]$`, 'm'));
+  const settings = JSON.parse(readFileSync(join(dir, '.claude', 'settings.json'), 'utf8'));
+  assert.equal(settings.enabledMcpjsonServers, undefined, 'the human approves each server on first use');
+
+  const off = tmp(t, 'mcp-off');
+  write(off, 'package.json', JSON.stringify({ dependencies: { '@angular/core': '1' } }));
+  init(off, { profile: 'core', mcp: false });
+  assert.deepEqual(JSON.parse(readFileSync(join(off, '.mcp.json'), 'utf8')).mcpServers, {});
+  assert.equal(readFileSync(join(off, '.codex', 'config.toml'), 'utf8'), PROJECT_SEEDS['.codex/config.toml']);
+});
+
 test('init into an empty directory: everything installed and all framework checks pass inside it', (t) => {
   const dir = tmp(t, 'empty');
   const r = init(dir, { runtimes: ['claude', 'cursor', 'opencode'] });

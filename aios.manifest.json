@@ -5,6 +5,8 @@
     ".agents/skills/**",
     ".agents/profiles/**",
     ".agents/agent-preamble.md",
+    ".agents/vendor-skills.lock.json",
+    ".agents/vendor-licenses/**",
     ".agents/org.config.json",
     "workflows/**",
     "playbooks/**",

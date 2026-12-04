@@ -1,6 +1,41 @@
 # MCP
 
-No MCP servers are connected by default ([ADR 0006](../docs/framework/adr/0006-no-default-mcp-servers.md)): the framework's tooling is local scripts, and GitHub is reached through the `gh` CLI. [.mcp.json](../.mcp.json) (Claude Code) and [.codex/config.toml](../.codex/config.toml) (Codex) are empty and stay in sync.
+No MCP servers are connected by default ([ADR 0006](../docs/framework/adr/0006-no-default-mcp-servers.md)): the framework's tooling is local scripts, and GitHub is reached through the `gh` CLI. The exception is the official server of a framework the project uses: `vectora-kit init` adds it for the detected stack ([ADR 0014](../docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), below). [.mcp.json](../.mcp.json) (Claude Code) and [.codex/config.toml](../.codex/config.toml) (Codex) stay in sync.
+
+## Servers for the project stack
+
+`init` writes these into the seeded `.mcp.json` and `.codex/config.toml` when it detects the stack; `init --no-mcp` skips them. `update` does not touch the files, so an existing project copies the snippet it needs. Claude Code asks before it starts a server from a project `.mcp.json`.
+
+| Stack | Server | What it gives agents | Runs |
+| --- | --- | --- | --- |
+| `angular` | `angular-cli` | Best practices, documentation search, project list, OnPush/zoneless migration plan (read-only tools) | The project's own Angular CLI |
+| `nextjs` | `next-devtools` | Next.js documentation, errors and routes of the running dev server (`/_next/mcp`, Next.js 16+) | `next-devtools-mcp`, pinned |
+| `svelte` | `svelte` | Svelte 5 and SvelteKit documentation, autofixer | Remote, `mcp.svelte.dev` |
+
+```json
+{
+  "mcpServers": {
+    "angular-cli": { "command": "npx", "args": ["--no", "ng", "mcp", "--read-only"] },
+    "next-devtools": { "command": "npx", "args": ["-y", "next-devtools-mcp@0.4.2"] },
+    "svelte": { "type": "http", "url": "https://mcp.svelte.dev/mcp" }
+  }
+}
+```
+
+```toml
+[mcp_servers.angular-cli]
+command = "npx"
+args = ["--no", "ng", "mcp", "--read-only"]
+
+[mcp_servers.next-devtools]
+command = "npx"
+args = ["-y", "next-devtools-mcp@0.4.2"]
+
+[mcp_servers.svelte]
+url = "https://mcp.svelte.dev/mcp"
+```
+
+NestJS, React and Vue have no official development server; mobile stacks are out of scope for now. Agent tools follow the repository's rules: no server lifts the ADR requirement for new dependencies.
 
 ## Connecting a server
 
@@ -49,4 +84,4 @@ Use [`mcp-server-development`](../.agents/skills/mcp-server-development/SKILL.md
 
 | Server | Purpose | Permissions | ADR |
 | --- | --- | --- | --- |
-| — | none connected | — | [0006](../docs/framework/adr/0006-no-default-mcp-servers.md) |
+| Stack servers (Angular CLI, Next.js DevTools, Svelte) | Framework tools for the detected stack, seeded by `init` | Per server, above; Angular read-only | [0014](../docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md) |

@@ -10,7 +10,6 @@ roles:
 skills:
   - task-execution
   - react
-  - angular
   - web-frontend-architecture
   - ui-design
   - design-system

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Vectora Kit installer.
-//   vectora-kit init   [dir] [--profile p] [--name n] [--type t] [--runtimes claude,codex,…] [--dry-run] [--no-setup]
+//   vectora-kit init   [dir] [--profile p] [--name n] [--type t] [--runtimes claude,codex,…] [--no-mcp] [--dry-run] [--no-setup]
 //   vectora-kit update [dir] [--dry-run] [--no-setup]
 //   vectora-kit status [dir]
 //   vectora-kit --version
@@ -15,7 +15,7 @@ import { toYaml } from '../scripts/lib/yaml.mjs';
 import { RUNTIMES } from '../scripts/lib/runtimes.mjs';
 import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
 import { ciWorkflow } from '../scripts/lib/ci-workflow.mjs';
-import { isLockedSkillPath, loadSkillsLock } from '../scripts/lib/skills-lock.mjs';
+import { isLockedSkillPath, loadProjectSkillsLock } from '../scripts/lib/skills-lock.mjs';
 import { cliArgs, isMain } from '../scripts/lib/entry.mjs';
 
 export const SOURCE = resolve(import.meta.dirname, '..');
@@ -36,7 +36,7 @@ const DEP_TECH = {
   pg: ['database', 'postgres'], postgres: ['database', 'postgres'], mysql2: ['database', 'mysql'], mongoose: ['database', 'mongodb'], mongodb: ['database', 'mongodb'], redis: ['database', 'redis'], ioredis: ['database', 'redis'],
   kafkajs: ['messaging', 'kafka'], amqplib: ['messaging', 'rabbitmq'], graphql: ['api', 'graphql'], '@grpc/grpc-js': ['api', 'grpc'],
   openai: ['ai', 'openai'], '@anthropic-ai/sdk': ['ai', 'anthropic'], langchain: ['ai', 'langchain'], '@modelcontextprotocol/sdk': ['ai', 'mcp'], pgvector: ['ai', 'pgvector'],
-  'react-native': ['mobile', 'react-native'], phaser: ['game', 'phaser'],
+  'react-native': ['mobile', 'react-native'], '@sveltejs/kit': ['frontend', 'svelte'], phaser: ['game', 'phaser'],
 };
 const FILE_TECH = [
   ['Dockerfile', 'infrastructure', 'docker'], ['.github/workflows', 'infrastructure', 'github-actions'], ['pyproject.toml', 'backend', 'python'], ['requirements.txt', 'backend', 'python'],
@@ -124,12 +124,43 @@ function mergeDenyRules(target) {
 
 const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. Add project documents outside the aios block. -->\n\n## Product\n\n## Architecture\n\n- [Architecture decisions (ADR)](adr/README.md) — this project's decisions.\n- [RFCs](rfc/README.md) — open questions before decisions.\n- [Glossary](glossary.md) — project terms.\n\n${block}\n`;
 
-// Seed files whose content in the framework source is the framework repository's own configuration: projects get
-// these defaults instead (no MCP servers by default, ADR 0006; the framework repository's servers, ADR 0011).
-export const PROJECT_SEEDS = {
-  '.mcp.json': `${JSON.stringify({ $comment: 'No MCP servers by default (ADR 0006). To connect one, follow integrations/mcp.md.', mcpServers: {} }, null, 2)}\n`,
-  '.codex/config.toml': '# MCP servers for Codex. None by default (ADR 0006); to connect one, follow integrations/mcp.md\n# and keep this file in sync with .mcp.json.\n',
+// Official MCP servers of the framework vendors, seeded by `init` for the detected stack (ADR 0014; register and
+// review notes in integrations/mcp.md). Local servers run the project's own CLI or SDK, or a pinned package; remote
+// servers are the vendor's documented endpoints. No server needs a token in a file.
+export const STACK_MCP_SERVERS = {
+  angular: { name: 'angular-cli', stdio: { command: 'npx', args: ['--no', 'ng', 'mcp', '--read-only'] } },
+  nextjs: { name: 'next-devtools', stdio: { command: 'npx', args: ['-y', 'next-devtools-mcp@0.4.2'] } },
+  svelte: { name: 'svelte', url: 'https://mcp.svelte.dev/mcp' },
 };
+
+// MCP servers for a detected stack ({ layer: [tech] }), in STACK_MCP_SERVERS order.
+export function stackMcpServers(stack) {
+  const techs = new Set(Object.values(stack ?? {}).flat());
+  return Object.entries(STACK_MCP_SERVERS).filter(([tech]) => techs.has(tech)).map(([, s]) => s);
+}
+
+const tomlString = (s) => JSON.stringify(s);
+
+// Seed files whose content in the framework source is the framework repository's own configuration (ADR 0011):
+// projects get their own instead. Without a matching stack, or with `--no-mcp`, there are no MCP servers (ADR 0006);
+// otherwise the vendor servers for the detected stack (ADR 0014).
+export function projectSeeds(stack = {}, { mcp = true } = {}) {
+  const servers = mcp ? stackMcpServers(stack) : [];
+  if (!servers.length) {
+    return {
+      '.mcp.json': `${JSON.stringify({ $comment: 'No MCP servers by default (ADR 0006). To connect one, follow integrations/mcp.md.', mcpServers: {} }, null, 2)}\n`,
+      '.codex/config.toml': '# MCP servers for Codex. None by default (ADR 0006); to connect one, follow integrations/mcp.md\n# and keep this file in sync with .mcp.json.\n',
+    };
+  }
+  const mcpServers = Object.fromEntries(servers.map((s) => [s.name, s.url ? { type: 'http', url: s.url } : { command: s.stdio.command, args: s.stdio.args }]));
+  const toml = servers.map((s) => (s.url ? `[mcp_servers.${s.name}]\nurl = ${tomlString(s.url)}\n` : `[mcp_servers.${s.name}]\ncommand = ${tomlString(s.stdio.command)}\nargs = [${s.stdio.args.map(tomlString).join(', ')}]\n`));
+  return {
+    '.mcp.json': `${JSON.stringify({ $comment: 'Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md). Claude Code asks before it starts a project server. Remove a server you do not want; keep this file in sync with .codex/config.toml.', mcpServers }, null, 2)}\n`,
+    '.codex/config.toml': `# Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md).\n# Keep this file in sync with .mcp.json.\n\n${toml.join('\n')}`,
+  };
+}
+
+export const PROJECT_SEEDS = projectSeeds();
 
 // Agents merged into successors (docs/framework/adr/0009-minimal-agent-roster.md): rename them in the project's
 // `agents.extra`, the only place in .aios.yml that names agents. Only those list items change; comments, order and
@@ -183,9 +214,9 @@ function plan(dir, { lock, options, mode }) {
   const log = [];
   const newLock = { version: VERSION, updatedAt: new Date().toISOString(), installedAt: lock?.installedAt ?? new Date().toISOString(), files: {}, scripts: {} };
 
-  const lockedSkills = new Set(Object.keys(loadSkillsLock(dir)));
+  const lockedSkills = new Set(Object.keys(loadProjectSkillsLock(dir)));
   for (const p of files.managed) {
-    if (isLockedSkillPath(p, lockedSkills)) continue; // a third-party skill in skills-lock.json replaces it
+    if (isLockedSkillPath(p, lockedSkills)) continue; // a third-party skill the project pinned in skills-lock.json replaces it
     const src = readFileSync(join(SOURCE, p));
     const sh = hash(src);
     const cur = read(join(dir, p));
@@ -211,11 +242,12 @@ function plan(dir, { lock, options, mode }) {
     if (cur && hash(cur) === base) ops.push({ kind: 'delete', path: p, note: 'removed upstream' });
     else if (cur) log.push(`kept: ${p} was removed from Vectora Kit but you changed it`);
   }
+  const seeds = projectSeeds(mode === 'init' ? detectStack(dir) : {}, { mcp: options.mcp !== false });
   for (const p of files.seed) {
     if (p === '.aios.yml') continue;
     if (existsSync(join(dir, p))) continue;
     const src = readFileSync(join(SOURCE, p));
-    const data = p in PROJECT_SEEDS ? Buffer.from(PROJECT_SEEDS[p]) : p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src;
+    const data = p in seeds ? Buffer.from(seeds[p]) : p === '.github/workflows/ai-checks.yml' ? ciWorkflow(dir, src) : src;
     ops.push({ kind: 'write', path: p, data, note: 'seeded' });
   }
   if (mode === 'init' && !existsSync(join(dir, '.aios.yml'))) {
@@ -331,7 +363,7 @@ function main(argv) {
   const dryRun = argv.includes('--dry-run');
   try {
     if (cmd === 'init' || cmd === 'update') {
-      const options = { profile: opt('--profile'), name: opt('--name'), type: opt('--type'), runtimes: opt('--runtimes')?.split(','), dryRun };
+      const options = { profile: opt('--profile'), name: opt('--name'), type: opt('--type'), runtimes: opt('--runtimes')?.split(','), mcp: !argv.includes('--no-mcp'), dryRun };
       const r = cmd === 'init' ? init(dir, options) : update(dir, options);
       for (const l of r.log) console.log(`  ${l}`);
       console.log(`vectora-kit ${cmd}${dryRun ? ' (dry run)' : ''} — ${cmd === 'update' ? `${r.from} → ` : ''}${VERSION}: ${summary(r.ops) || 'nothing to change'}`);
@@ -354,7 +386,7 @@ function main(argv) {
       if (s.conflicts.length) console.log(`pending merges (*.aios-new): ${s.conflicts.length}\n  ${s.conflicts.join('\n  ')}`);
       return 0;
     }
-    console.error('Usage: vectora-kit <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--dry-run] [--no-setup]');
+    console.error('Usage: vectora-kit <init|update|status> [dir] [--profile p] [--name n] [--type t] [--runtimes a,b] [--no-mcp] [--dry-run] [--no-setup]');
     return 1;
   } catch (e) {
     console.error(`vectora-kit: ${e.message}`);
