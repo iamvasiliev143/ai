@@ -9,6 +9,7 @@
       "commit": "a82dec786bb965230c2a2a9ba911d74424a62952",
       "computedHash": "900bf1e588493bff4fd75d385820906c48a5f18ef0b7e11e0b53d23f3ccc0a86",
       "license": ".agents/vendor-licenses/angular.txt",
+      "licenseSource": "angular/angular@d4133cac9fcb455a13f1be3facb94e20670c8b0d:LICENSE (angular/skills is built from skills/dev-skills of that commit, per its BUILD_INFO)",
       "stack": [
         "angular"
       ],

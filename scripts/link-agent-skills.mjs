@@ -9,7 +9,7 @@
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents } from './lib/org.mjs';
-import { loadProjectSkillsLock, stackTechs, vendorSkillsForStack } from './lib/skills-lock.mjs';
+import { loadProjectSkillsLock, loadSkillsLock, skillFolderHash, stackTechs, vendorSkillsForStack } from './lib/skills-lock.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, '.agents', 'skills');
@@ -68,12 +68,23 @@ for (const entry of readdirSync(target)) {
   }
 }
 
+// Third-party skills (skills-lock.json, .agents/vendor-skills.lock.json) are linked only while their folder matches
+// the pinned hash, so a changed copy never reaches an agent session before agents:check runs.
+const locked = loadSkillsLock(root);
 let linked = 0;
 let skipped = 0;
+let tampered = 0;
 for (const entry of readdirSync(source, { withFileTypes: true })) {
   if (!entry.isDirectory() || !wanted.has(entry.name)) continue;
   const from = join(source, entry.name);
   const to = join(target, entry.name);
+  const pin = locked[entry.name];
+  if (pin?.computedHash && skillFolderHash(from) !== pin.computedHash) {
+    if (isLink(to)) rmSync(to, { recursive: false, force: true });
+    console.error(`Not linking ${entry.name}: the folder differs from its pinned hash (third-party skills are kept as is; re-run the intake to update)`);
+    tampered++;
+    continue;
+  }
 
   if (existsSync(to) || isLink(to)) {
     if (isLink(to)) {
@@ -90,5 +101,5 @@ for (const entry of readdirSync(source, { withFileTypes: true })) {
   linked++;
 }
 
-console.log(`skills:link — profile "${profile}": linked ${linked}, removed stale ${removed}, skipped ${skipped}`);
-process.exit(skipped > 0 ? 1 : 0);
+console.log(`skills:link — profile "${profile}": linked ${linked}, removed stale ${removed}, skipped ${skipped}${tampered ? `, refused ${tampered} changed third-party skill(s)` : ''}`);
+process.exit(skipped > 0 || tampered > 0 ? 1 : 0);

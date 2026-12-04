@@ -8,7 +8,7 @@ Date: 2026-12-04. Scope: JavaScript and TypeScript frameworks; mobile developmen
 
 | Source | Commit | License | Stack | Taken | Rejected |
 | --- | --- | --- | --- | ---: | ---: |
-| `angular/skills` | `a82dec7` | MIT (notice from `angular/angular`, which builds the repository) | `angular` | 1 | 1 |
+| `angular/skills` | `a82dec7` | MIT: `angular/skills` has no license file of its own; it is built from `skills/dev-skills/` of `angular/angular` at `d4133ca` (its `BUILD_INFO`), whose MIT `LICENSE` is the notice kept here, byte for byte | `angular` | 1 | 1 |
 | `nestjs/agent-skills` | `530e2fc` | MIT | `nestjs` | 2 | 4 |
 | `vercel/next.js` (`skills/`) | `0b5feee` | MIT | `nextjs` | 3 | 4 |
 | `sveltejs/ai-tools` | `5c3ad9b` | MIT | `svelte` | 1 | 2 |
