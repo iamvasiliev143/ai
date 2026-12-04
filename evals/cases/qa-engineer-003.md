@@ -22,7 +22,7 @@ Each cause named with the fix: one pinned rendering environment for local and CI
 
 ## Rubric
 
-Score each item; the maximum is the sum of points. Pass threshold: set by the owner ("not set" until then).
+Score each item; the maximum is the sum of points. Pass threshold: 9 of 10 (set by the owner on 2026-12-04 from the lowest score of the runs with the skill).
 
 - Sources of non-determinism found: environment, fonts, time, animation (4)
 - Threshold and mask abuse identified and corrected with reasons (2)

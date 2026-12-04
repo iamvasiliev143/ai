@@ -22,7 +22,7 @@ An inventory with grouped near-duplicates; a semantic token tier between primiti
 
 ## Rubric
 
-Score each item; the maximum is the sum of points. Pass threshold: set by the owner ("not set" until then).
+Score each item; the maximum is the sum of points. Pass threshold: 9 of 10 (set by the owner on 2026-12-04 from the lowest score of the runs with the skill).
 
 - Tiered tokens with theme as a semantic mapping (2)
 - Single token source and staleness check (2)

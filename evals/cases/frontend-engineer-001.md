@@ -22,7 +22,7 @@ Each defect named with its rule (from the `ui-design` component rules or state c
 
 ## Rubric
 
-Score each item; the maximum is the sum of points. Pass threshold: set by the owner ("not set" until then).
+Score each item; the maximum is the sum of points. Pass threshold: 10 of 11 (set by the owner on 2026-12-04 from the lowest score of the runs with the skill).
 
 - Visual defects found: competing primaries, nested radius, row height, raw value, overflowing button row, empty state (6)
 - Accessibility defects found with success criteria: focus visibility, non-text contrast (2)
