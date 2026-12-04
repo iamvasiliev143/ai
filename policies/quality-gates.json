@@ -111,6 +111,15 @@
       "required": false
     },
     {
+      "id": "visual-regression",
+      "name": "Screenshot tests",
+      "category": "tests",
+      "stage": "pre-merge",
+      "kind": "command",
+      "command": null,
+      "required": false
+    },
+    {
       "id": "secret-scan",
       "name": "Secret scanning",
       "category": "security",
