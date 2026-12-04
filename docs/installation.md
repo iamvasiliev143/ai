@@ -25,7 +25,7 @@ bunx github:vectora-os/kit init
 
 The installed tooling detects the project's package manager (`packageManager` in `package.json`, then `devEngines.packageManager`, then the lockfile, otherwise npm): quality gates run project scripts through it; hints, task cards and generated agent files name it, e.g. `pnpm run check`, `pnpm run brain query "<topic>"` (pnpm, Yarn and Bun need no `--` before script arguments). The seeded `.github/workflows/ai-checks.yml` is built for it as well: package manager setup, dependency install from the lockfile, the Node version from `.nvmrc` or `.node-version`. The commands below use npm; substitute your package manager.
 
-`init` detects the stack (from `package.json` dependencies and files such as `Dockerfile`, `go.mod`, `project.godot`), picks a project type and profile, writes `.aios.yml`, installs the framework, and runs `npm run setup:ai`. Then:
+`init` detects the stack (from `package.json` dependencies and files such as `Dockerfile`, `go.mod`, `project.godot`), picks a project type and profile, writes `.aios.yml`, installs the framework, and runs `npm run setup:ai`. For Angular, Next.js and Svelte it also adds the framework's official MCP server to `.mcp.json` and `.codex/config.toml` ([list](../integrations/mcp.md#servers-for-the-project-stack); skip with `--no-mcp`). Official framework skills are linked by the stack declared in `.aios.yml` ([catalog](catalog/skills.md#official-framework-skills)). Then:
 
 1. Review `.aios.yml`.
 2. Fill in the project part of `AGENTS.md` (name, repository map, project invariants) and `project-brain/context/`.

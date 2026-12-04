@@ -6,6 +6,9 @@ All notable changes to Vectora Kit (named AI Engineering OS until 1.1). Format: 
 
 ### Added
 
+- Official framework skills, taken in as is from the vendors' repositories: Angular, NestJS, Next.js and Svelte (9 skills; [ADR 0014](docs/framework/adr/0014-vendor-skills-and-stack-mcp-servers.md), [intake report](docs/framework/vendor-skills.md)). They are pinned in `.agents/vendor-skills.lock.json`, update with the framework, and are linked only when `.aios.yml` declares their stack. A project pin of the same name in `skills-lock.json` still wins. They replace the framework's `angular` and `nestjs` skills.
+- `vectora-kit init` adds the official MCP servers of the detected frameworks to `.mcp.json` and `.codex/config.toml`: Angular CLI (read-only), Next.js DevTools and Svelte ([integrations/mcp.md](integrations/mcp.md#servers-for-the-project-stack)). `init --no-mcp` keeps the files empty; `update` does not touch them.
+- Stack detection recognizes SvelteKit (`@sveltejs/kit`) as Svelte.
 - Contributions to the framework source are accepted under MIT, with a Developer Certificate of Origin sign-off on every commit (`git commit -s`) and no CLA ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md), [CONTRIBUTING.md](CONTRIBUTING.md#license-of-contributions-and-sign-off)). The required `dco` check runs only in this repository; projects that install Vectora Kit get neither the check nor the rule.
 
 ### Changed

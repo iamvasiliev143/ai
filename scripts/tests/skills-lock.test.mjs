@@ -74,6 +74,24 @@ test('skills-lock: a locally edited third-party skill fails the check', (t) => {
   assert.match(r.out, /skill vendor-ui: folder differs from skills-lock\.json/);
 });
 
+test('vendor skills: linked only for the declared stack, validated by folder hash (ADR 0014)', (t) => {
+  const dir = join(tmp(t), 'app');
+  mkdirSync(dir, { recursive: true });
+  write(dir, 'package.json', JSON.stringify({ name: 'app', dependencies: { '@angular/core': '1' } }));
+  init(dir, {});
+  const env = { ...process.env, AI_ORG_PROFILE: '' };
+  const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env });
+  assert.equal(setup.status, 0, setup.stdout + setup.stderr);
+  assert.ok(existsSync(join(dir, '.claude/skills/angular-developer/SKILL.md')), 'the Angular skill is linked');
+  for (const other of ['next-performance', 'svelte-core-bestpractices', 'nestjs']) {
+    assert.equal(existsSync(join(dir, '.claude/skills', other)), false, `${other} is not linked in an Angular project`);
+  }
+  write(dir, '.agents/skills/angular-developer/SKILL.md', `${readFileSync(join(dir, '.agents/skills/angular-developer/SKILL.md'), 'utf8')}\nLocal edit.\n`);
+  const check = spawnSync(process.execPath, [join(dir, 'scripts/sync-agents.mjs'), '--check'], { cwd: dir, encoding: 'utf8', env });
+  assert.notEqual(check.status, 0);
+  assert.match(check.stdout + check.stderr, /skill angular-developer: folder differs from \.agents\/vendor-skills\.lock\.json/);
+});
+
 test('skills-lock: init links pinned skills, and update leaves a locked skill folder that shadows a framework skill', (t) => {
   const dir = join(tmp(t), 'app');
   mkdirSync(dir, { recursive: true });

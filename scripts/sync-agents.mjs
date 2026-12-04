@@ -109,9 +109,9 @@ for (const skill of skills) {
   if (meta.name !== skill.id) errors.push(`${label}: frontmatter name "${meta.name ?? ''}" does not match the folder`);
   if (!meta.description) errors.push(`${label}: missing description`);
   if (skill.external) {
-    // Taken in as is (skills-lock.json): its own format, but the folder must match the recorded hash.
+    // Taken in as is (skills-lock.json or .agents/vendor-skills.lock.json): its own format, but the folder must match the recorded hash.
     const actual = skillFolderHash(dirname(skill.path));
-    if (actual !== skill.external.computedHash) errors.push(`${label}: folder differs from skills-lock.json (third-party skills are kept as is; re-run the intake to update)`);
+    if (actual !== skill.external.computedHash) errors.push(`${label}: folder differs from ${skill.external.vendor ? '.agents/vendor-skills.lock.json' : 'skills-lock.json'} (third-party skills are kept as is; re-run the intake to update)`);
     continue;
   }
   const category = meta.metadata?.category;

@@ -1,14 +1,15 @@
 // Links agent skills: the canonical skills live in .agents/skills, Claude Code reads .claude/skills.
 // Only the skills of the active profile are linked (skills of active agents plus alwaysLinkSkills from
-// .agents/org.config.json; override with --profile <name> or AI_ORG_PROFILE): every linked skill's
-// description is loaded into each session, so the profile is the context budget.
+// .agents/org.config.json; override with --profile <name> or AI_ORG_PROFILE), plus third-party skills: the
+// project's pins in skills-lock.json and the vendor skills whose stack the project declares in .aios.yml.
+// Every linked skill's description is loaded into each session, so the profile is the context budget.
 // A link is a junction on Windows and a symlink elsewhere. Stale links are removed; an existing copy is
 // replaced with a link only if its content matches the canonical folder, otherwise it warns and skips.
 // Usage: npm run skills:link [-- --profile full]
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents } from './lib/org.mjs';
-import { loadSkillsLock } from './lib/skills-lock.mjs';
+import { loadProjectSkillsLock, stackTechs, vendorSkillsForStack } from './lib/skills-lock.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, '.agents', 'skills');
@@ -52,7 +53,8 @@ const active = activeAgentIds(agents, config, profile, { extra: projectExtraAgen
 const wanted = new Set([
   ...agents.filter((a) => active.has(a.id)).flatMap((a) => (Array.isArray(a.meta.skills) ? a.meta.skills : [])),
   ...(config.alwaysLinkSkills ?? []),
-  ...Object.keys(loadSkillsLock(root)), // third-party skills were chosen for the project on purpose
+  ...Object.keys(loadProjectSkillsLock(root)), // skills the project pinned were chosen on purpose
+  ...vendorSkillsForStack(root, stackTechs(config.project)), // official framework skills for the declared stack (ADR 0014)
 ]);
 
 mkdirSync(target, { recursive: true });
