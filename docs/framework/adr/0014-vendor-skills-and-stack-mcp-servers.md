@@ -1,6 +1,6 @@
 # 0014. Official framework skills and MCP servers by project stack
 
-Status: proposed
+Status: accepted
 Date: 2026-12-04
 Deciders: repository owner; council: not convened, by the owner's waiver ([below](#owner-waiver)). Independent review: `security-reviewer`, 2026-12-04, PASS with conditions; the conditions are resolved in this text.
 Refines: [0006](0006-no-default-mcp-servers.md)
@@ -69,4 +69,5 @@ Accepted residual risks: drift of `next-devtools-mcp` transitive dependencies; a
 - The framework package grows by about 0.4 MB of text.
 - Vendor content changes only through a new intake; local edits fail `agents:check` on the folder hash.
 - Remote servers are trust boundaries operated by the vendors. `next-devtools-mcp` is a new package in the project's toolchain, pinned here and bumped through the intake.
+- To check after the first live runs on a Next.js project: whether `next-cache-components-optimizer` and `next-partial-prefetching-optimizer` keep to human approval points and local rigs despite their unattended instructions; if not, link them only on request.
 - Reversal: empty `.agents/vendor-skills.lock.json` and its skill folders, restore the framework skills, and return `projectSeeds` to the empty defaults.

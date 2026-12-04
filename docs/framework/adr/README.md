@@ -17,5 +17,5 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0011](0011-github-mcp-for-the-framework-repository.md) | GitHub MCP for the framework repository, not for projects | accepted |
 | [0012](0012-release-on-explicit-instruction.md) | Release on the owner's explicit instruction | accepted |
 | [0013](0013-contributions-under-mit-with-dco.md) | Contributions to the framework source under MIT with a DCO sign-off, no CLA | accepted |
-| [0014](0014-vendor-skills-and-stack-mcp-servers.md) | Official framework skills and MCP servers by project stack | proposed |
+| [0014](0014-vendor-skills-and-stack-mcp-servers.md) | Official framework skills and MCP servers by project stack | accepted |
 | [0015](0015-vectora-kit-file-names.md) | Vectora Kit's own files are named after Vectora Kit | proposed |
