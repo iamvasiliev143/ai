@@ -12,6 +12,7 @@ skills:
   - react
   - angular
   - web-frontend-architecture
+  - ui-design
   - accessibility
   - e2e-testing
   - project-brain
