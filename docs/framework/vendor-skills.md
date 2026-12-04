@@ -2,7 +2,7 @@
 
 Intake of vendor skills shipped with Vectora Kit ([ADR 0014](adr/0014-vendor-skills-and-stack-mcp-servers.md)), done by the procedure in [external intake](../../.agents/skills/skill-engineering/references/external-intake.md). Pins (commit, folder hash, license file) are in [.agents/vendor-skills.lock.json](../../.agents/vendor-skills.lock.json); license notices in `.agents/vendor-licenses/`. The skills are listed in the [skill catalog](../catalog/skills.md#official-framework-skills).
 
-Date: 2026-12-04. Scope: JavaScript and TypeScript frameworks; mobile development is out of scope for now. Only the vendors' own repositories; community collections were not considered. Approved by: the repository owner, when ADR 0014 is accepted. Revised after the security review of the intake: two skills removed, the conflicting instructions of the rest listed below.
+Date: 2026-12-04. Scope: JavaScript and TypeScript frameworks; mobile development is out of scope for now. Only the vendors' own repositories; community collections were not considered. Approved by: the repository owner, with ADR 0014 (accepted 2026-12-04). Revised after the security review of the intake: two skills removed, the conflicting instructions of the rest listed below.
 
 ## Sources
 
