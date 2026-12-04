@@ -90,6 +90,10 @@ test('vendor skills: linked only for the declared stack, validated by folder has
   const check = spawnSync(process.execPath, [join(dir, 'scripts/sync-agents.mjs'), '--check'], { cwd: dir, encoding: 'utf8', env });
   assert.notEqual(check.status, 0);
   assert.match(check.stdout + check.stderr, /skill angular-developer: folder differs from \.agents\/vendor-skills\.lock\.json/);
+  const link = spawnSync(process.execPath, [join(dir, 'scripts/link-agent-skills.mjs')], { cwd: dir, encoding: 'utf8', env });
+  assert.notEqual(link.status, 0, 'skills:link fails on a changed third-party skill');
+  assert.match(link.stderr, /Not linking angular-developer: the folder differs from its pinned hash/);
+  assert.equal(existsSync(join(dir, '.claude/skills/angular-developer')), false, 'the changed skill is unlinked');
 });
 
 test('skills-lock: init links pinned skills, and update leaves a locked skill folder that shadows a framework skill', (t) => {
