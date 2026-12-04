@@ -9,6 +9,7 @@ roles:
 skills:
   - task-execution
   - nodejs
+  - nestjs
   - postgresql
   - rest-api-design
   - messaging-patterns

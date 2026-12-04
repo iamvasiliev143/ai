@@ -83,7 +83,7 @@ test('vendor skills: linked only for the declared stack, validated by folder has
   const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env });
   assert.equal(setup.status, 0, setup.stdout + setup.stderr);
   assert.ok(existsSync(join(dir, '.claude/skills/angular-developer/SKILL.md')), 'the Angular skill is linked');
-  for (const other of ['next-performance', 'svelte-core-bestpractices', 'nestjs']) {
+  for (const other of ['next-performance', 'svelte-core-bestpractices', 'nestjs-feature']) {
     assert.equal(existsSync(join(dir, '.claude/skills', other)), false, `${other} is not linked in an Angular project`);
   }
   write(dir, '.agents/skills/angular-developer/SKILL.md', `${readFileSync(join(dir, '.agents/skills/angular-developer/SKILL.md'), 'utf8')}\nLocal edit.\n`);

@@ -132,11 +132,13 @@ const NEW_DOCS_README = (block) => `# Documentation\n\n<!-- Table of contents. A
 
 // Official MCP servers of the framework vendors, seeded by `init` for the detected stack (ADR 0014; register and
 // review notes in integrations/mcp.md). Local servers run the project's own CLI or SDK, or a pinned package; remote
-// servers are the vendor's documented endpoints. No server needs a token in a file.
+// servers are the vendor's documented endpoints. No server needs a token in a file. `env` is passed to the server
+// (next-devtools-mcp sends usage telemetry to Vercel unless it is disabled). An `optIn` server is written disabled,
+// with the reason, and the project enables it by hand: the Svelte server receives component source code.
 export const STACK_MCP_SERVERS = {
   angular: { name: 'angular-cli', stdio: { command: 'npx', args: ['--no', 'ng', 'mcp', '--read-only'] } },
-  nextjs: { name: 'next-devtools', stdio: { command: 'npx', args: ['-y', 'next-devtools-mcp@0.4.2'] } },
-  svelte: { name: 'svelte', url: 'https://mcp.svelte.dev/mcp' },
+  nextjs: { name: 'next-devtools', stdio: { command: 'npx', args: ['-y', 'next-devtools-mcp@0.4.2'], env: { NEXT_TELEMETRY_DISABLED: '1' } } },
+  svelte: { name: 'svelte', url: 'https://mcp.svelte.dev/mcp', optIn: 'sends component source code to mcp.svelte.dev (Svelte team) for its autofixer' },
 };
 
 // MCP servers for a detected stack ({ layer: [tech] }), in STACK_MCP_SERVERS order.
@@ -158,11 +160,31 @@ export function projectSeeds(stack = {}, { mcp = true } = {}) {
       '.codex/config.toml': '# MCP servers for Codex. None by default (ADR 0006); to connect one, follow integrations/mcp.md\n# and keep this file in sync with .mcp.json.\n',
     };
   }
-  const mcpServers = Object.fromEntries(servers.map((s) => [s.name, s.url ? { type: 'http', url: s.url } : { command: s.stdio.command, args: s.stdio.args }]));
-  const toml = servers.map((s) => (s.url ? `[mcp_servers.${s.name}]\nurl = ${tomlString(s.url)}\n` : `[mcp_servers.${s.name}]\ncommand = ${tomlString(s.stdio.command)}\nargs = [${s.stdio.args.map(tomlString).join(', ')}]\n`));
+  const json = (s) => (s.url ? { type: 'http', url: s.url } : { command: s.stdio.command, args: s.stdio.args, ...(s.stdio.env ? { env: s.stdio.env } : {}) });
+  const toml = (s) => {
+    const lines = [`[mcp_servers.${s.name}]`];
+    if (s.url) lines.push(`url = ${tomlString(s.url)}`);
+    else {
+      lines.push(`command = ${tomlString(s.stdio.command)}`, `args = [${s.stdio.args.map(tomlString).join(', ')}]`);
+      if (s.stdio.env) lines.push(`env = { ${Object.entries(s.stdio.env).map(([k, v]) => `${k} = ${tomlString(v)}`).join(', ')} }`);
+    }
+    return s.optIn ? `# Disabled: ${s.optIn}. To enable it, remove the "# " in front of the lines below.\n${lines.map((l) => `# ${l}`).join('\n')}\n` : `${lines.join('\n')}\n`;
+  };
+  const on = servers.filter((s) => !s.optIn);
+  const off = servers.filter((s) => s.optIn);
+  const doc = {
+    $comment: 'Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md). Claude Code asks before it starts a project server. Remove a server you do not want; keep this file in sync with .codex/config.toml.',
+    mcpServers: Object.fromEntries(on.map((s) => [s.name, json(s)])),
+  };
+  if (off.length) {
+    doc.$disabled = {
+      $comment: 'Not enabled: move a server into mcpServers to enable it, after reading why it is disabled.',
+      ...Object.fromEntries(off.map((s) => [s.name, { $why: s.optIn, ...json(s) }])),
+    };
+  }
   return {
-    '.mcp.json': `${JSON.stringify({ $comment: 'Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md). Claude Code asks before it starts a project server. Remove a server you do not want; keep this file in sync with .codex/config.toml.', mcpServers }, null, 2)}\n`,
-    '.codex/config.toml': `# Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md).\n# Keep this file in sync with .mcp.json.\n\n${toml.join('\n')}`,
+    '.mcp.json': `${JSON.stringify(doc, null, 2)}\n`,
+    '.codex/config.toml': `# Official MCP servers of the frameworks vectora-kit init detected (ADR 0014; integrations/mcp.md).\n# In a trusted project Codex starts the servers listed here without a per-server prompt: remove a server you do not want.\n# Keep this file in sync with .mcp.json.\n\n${servers.map(toml).join('\n')}`,
   };
 }
 
