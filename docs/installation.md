@@ -6,21 +6,21 @@ Vectora Kit installs into any repository: a new project, an existing codebase in
 
 ```bash
 cd my-project
-npx vectora-os/kit init
-npx vectora-os/kit init --profile solo-dev --runtimes claude,cursor
-npx vectora-os/kit init --dry-run       # show what would change
+npx @vectora-os/kit init
+npx @vectora-os/kit init --profile solo-dev --runtimes claude,cursor
+npx @vectora-os/kit init --dry-run       # show what would change
 ```
 
-npx fetches the installer straight from the GitHub repository; there is no npm package to install.
+npx runs the installer from the [`@vectora-os/kit`](https://www.npmjs.com/package/@vectora-os/kit) npm package; nothing is installed globally ([ADR 0017](framework/adr/0017-distribution-through-npm.md)). To try an unreleased commit, run it from GitHub: `npx --allow-git=all github:vectora-os/kit#<ref> init` (npm 12 and newer refuse git packages unless `--allow-git` allows them).
 
 ### pnpm, Yarn and Bun projects
 
 Run the installer with the project's own package manager. npm refuses to run any command, `npx` included, in a project whose `package.json` declares another package manager in `devEngines.packageManager` with `onFail: "error"` (`EBADDEVENGINES`):
 
 ```bash
-pnpm dlx github:vectora-os/kit init
-yarn dlx github:vectora-os/kit init
-bunx github:vectora-os/kit init
+pnpm dlx @vectora-os/kit init
+yarn dlx @vectora-os/kit init
+bunx @vectora-os/kit init
 ```
 
 The installed tooling detects the project's package manager (`packageManager` in `package.json`, then `devEngines.packageManager`, then the lockfile, otherwise npm): quality gates run project scripts through it; hints, task cards and generated agent files name it, e.g. `pnpm run check`, `pnpm run brain query "<topic>"` (pnpm, Yarn and Bun need no `--` before script arguments). The seeded `.github/workflows/ai-checks.yml` is built for it as well: package manager setup, dependency install from the lockfile, the Node version from `.nvmrc` or `.node-version`. The commands below use npm; substitute your package manager.
@@ -49,8 +49,8 @@ Existing files are never overwritten on `init`: a framework file that already ex
 ## Update
 
 ```bash
-npx vectora-os/kit update        # from the latest framework version
-npx vectora-os/kit status        # installed version, files you changed, pending .vectora-new merges
+npx @vectora-os/kit update        # from the latest framework version
+npx @vectora-os/kit status        # installed version, files you changed, pending .vectora-new merges
 ```
 
 `vectora-kit/lock.json` records the installed version and a hash of every framework file as installed. On update, for each framework file:

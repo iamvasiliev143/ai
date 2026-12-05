@@ -11,7 +11,7 @@ package.json
 ## Install
 
 ```bash
-npx vectora-os/kit init --runtimes claude,cursor
+npx @vectora-os/kit init --runtimes claude,cursor
 ```
 
 Installer notes:

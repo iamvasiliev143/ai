@@ -11,10 +11,10 @@
 
 ```bash
 cd my-project
-npx vectora-os/kit init
+npx @vectora-os/kit init
 ```
 
-npx runs the installer straight from this GitHub repository; nothing is installed globally. In pnpm, Yarn or Bun projects use `pnpm dlx github:vectora-os/kit init` (or `yarn dlx` / `bunx`) — see [installation](docs/installation.md#pnpm-yarn-and-bun-projects).
+npx runs the installer from the [`@vectora-os/kit`](https://www.npmjs.com/package/@vectora-os/kit) npm package; nothing is installed globally. In pnpm, Yarn or Bun projects use `pnpm dlx @vectora-os/kit init` (or `yarn dlx` / `bunx`) — see [installation](docs/installation.md#pnpm-yarn-and-bun-projects).
 
 ## Why Vectora Kit?
 
@@ -76,10 +76,10 @@ Design and data flow — [framework architecture](docs/architecture.md). Vocabul
 ## Install, configure, update
 
 ```bash
-npx vectora-os/kit init --dry-run                       # preview
-npx vectora-os/kit init --profile startup --runtimes claude,cursor
-npx vectora-os/kit status                               # version, local changes, pending merges
-npx vectora-os/kit update                               # new framework version, your changes kept
+npx @vectora-os/kit init --dry-run                       # preview
+npx @vectora-os/kit init --profile startup --runtimes claude,cursor
+npx @vectora-os/kit status                               # version, local changes, pending merges
+npx @vectora-os/kit update                               # new framework version, your changes kept
 ```
 
 One file describes the project to every agent:

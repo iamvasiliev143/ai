@@ -12,7 +12,7 @@ src/index.js
 ## Install
 
 ```bash
-npx vectora-os/kit init --profile solo-dev
+npx @vectora-os/kit init --profile solo-dev
 ```
 
 Installer notes:

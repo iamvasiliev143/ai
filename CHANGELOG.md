@@ -8,7 +8,7 @@ First release. Vectora Kit installs an AI engineering organization into any repo
 
 ### Installation and updates
 
-- `npx vectora-os/kit init | update | status`, run straight from GitHub; Node.js 22 or newer, no dependencies ([installation](docs/installation.md)).
+- `npx @vectora-os/kit init | update | status` from the npm package; Node.js 22 or newer, no dependencies ([installation](docs/installation.md), [ADR 0017](docs/framework/adr/0017-distribution-through-npm.md)).
 - An installation manifest classifies every file as managed (owned by Vectora Kit), seed (created once, owned by the project) or block (a shared file where Vectora Kit owns only a marked block, merged npm scripts, deny rules or a line) ([ADR 0008](docs/framework/adr/0008-installer-and-project-config.md)).
 - Lock-based updates never overwrite your changes: a file you changed is kept, and when the framework changed it too, the new version is written next to it as `<file>.vectora-new`. Deletions are respected.
 - In a project, the folders Vectora Kit owns are installed under `vectora-kit/`, with links and paths rewritten for that layout; the project root keeps what the project owns, extends or tunes: `.agents/`, `project-brain/`, `policies/`, `docs/` and `vectora-kit.yml` ([ADR 0015](docs/framework/adr/0015-vectora-kit-file-names.md), [ADR 0016](docs/framework/adr/0016-framework-folders-in-vectora-kit.md)).

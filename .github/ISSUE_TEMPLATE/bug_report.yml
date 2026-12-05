@@ -7,7 +7,7 @@ body:
     attributes:
       label: What happened
       description: The command you ran and what you expected instead.
-      placeholder: "npx vectora-os/kit update → …"
+      placeholder: "npx @vectora-os/kit update → …"
     validations:
       required: true
   - type: textarea
@@ -21,7 +21,7 @@ body:
     id: version
     attributes:
       label: Vectora Kit version
-      description: Output of `npx vectora-os/kit --version` or the version in `vectora-kit/lock.json`.
+      description: Output of `npx @vectora-os/kit --version` or the version in `vectora-kit/lock.json`.
     validations:
       required: true
   - type: input

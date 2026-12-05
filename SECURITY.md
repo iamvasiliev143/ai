@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are made for the latest minor version of Vectora Kit. Update with `npx vectora-os/kit update`.
+Security fixes are made for the latest minor version of Vectora Kit. Update with `npx @vectora-os/kit update`.
 
 ## Reporting a vulnerability
 

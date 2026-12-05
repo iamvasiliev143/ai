@@ -1,8 +1,7 @@
 {
-  "name": "vectora-kit",
+  "name": "@vectora-os/kit",
   "version": "1.0.0",
   "description": "Vectora Kit for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
-  "private": true,
   "keywords": [
     "ai-agents",
     "multi-agent",
@@ -19,6 +18,14 @@
     "developer-tools"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vectora-os/kit.git"
+  },
+  "homepage": "https://github.com/vectora-os/kit#readme",
+  "bugs": {
+    "url": "https://github.com/vectora-os/kit/issues"
+  },
   "type": "module",
   "bin": {
     "vectora-kit": "bin/vectora-kit.mjs"
@@ -71,6 +78,10 @@
     "evals": "node scripts/evals.mjs",
     "org": "node runtime/cli.mjs",
     "new": "node scripts/new.mjs",
-    "test": "node --test \"scripts/tests/*.test.mjs\""
+    "test": "node --test \"scripts/tests/*.test.mjs\"",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
