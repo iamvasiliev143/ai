@@ -2,13 +2,14 @@
 // Checks frontmatter (id, agent, skills, kind, difficulty), that the agent and skills exist, and required sections.
 // Prints coverage of core and all agents. --strict fails when a core agent has no case.
 // Usage: npm run evals [-- --strict] [--json]
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { headings, loadAgents, loadSkills, parseFrontmatter } from './lib/org.mjs';
 import { parseQualitySuite } from '../runtime/evaluator.mjs';
 
-const root = resolve(import.meta.dirname, '..');
-const casesDir = join(root, 'evals', 'cases');
+const root = findRoot(import.meta.dirname);
+const casesDir = join(root, kitPath(root, 'evals/cases'));
 const SECTIONS = ['Task', 'Input', 'Expected', 'Rubric'];
 const KINDS = new Set(['seeded-defect', 'golden-output', 'decision', 'refusal', 'process']);
 
@@ -51,10 +52,10 @@ for (const f of files) {
 }
 
 // Agent-quality suites: unique ids, existing agents, input and at least three expected concepts.
-const suiteDir = join(root, 'evals', 'agent-quality');
+const suiteDir = join(root, kitPath(root, 'evals/agent-quality'));
 let scenarios = 0;
 for (const f of existsSync(suiteDir) ? readdirSync(suiteDir).filter((x) => x.endsWith('.md') && x !== 'README.md') : []) {
-  const where = `evals/agent-quality/${f}`;
+  const where = `${kitPath(root, 'evals/agent-quality')}/${f}`;
   const parsed = parseQualitySuite(readFileSync(join(suiteDir, f), 'utf8'));
   if (!parsed.length) errors.push(`${where}: no scenarios`);
   for (const s of parsed) {

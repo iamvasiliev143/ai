@@ -9,6 +9,7 @@
 // (SKILL_SECTIONS); used by at least one agent; relative links in its .md files exist.
 //
 // Usage: npm run agents:sync — check and generate; npm run agents:check — check only (part of check:docs).
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
@@ -30,7 +31,7 @@ import {
 import { generateRuntimes } from './lib/runtimes.mjs';
 import { skillFolderHash } from './lib/skills-lock.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 const preambleFile = join(root, '.agents', 'agent-preamble.md');
 const checkOnly = process.argv.includes('--check');
 
@@ -77,7 +78,7 @@ for (const { id, file, parsed, meta, body } of agents) {
   for (const s of AGENT_SECTIONS) if (!present.has(s)) errors.push(`${file}: missing section "## ${s}"`);
   if (metricIds) {
     for (const m of section(body, 'KPIs').matchAll(/`([a-z0-9-]+)`/g)) {
-      if (!metricIds.has(m[1])) errors.push(`${file}: KPI "${m[1]}" is not defined in docs/organization/metrics.md`);
+      if (!metricIds.has(m[1])) errors.push(`${file}: KPI "${m[1]}" is not defined in ${kitPath(root, 'docs/organization/metrics.md')}`);
     }
   }
   if (body.includes("'''")) errors.push(`${file}: body must not contain '''`);

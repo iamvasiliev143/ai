@@ -5,11 +5,12 @@
 // otherwise its core fallback.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { kitPath } from '../scripts/lib/layout.mjs';
 import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section, successorOf } from '../scripts/lib/org.mjs';
 import { search, tokenize } from '../scripts/brain.mjs';
 
 export function loadWorkflows(root) {
-  const dir = join(root, 'workflows');
+  const dir = join(root, kitPath(root, 'workflows'));
   return readdirSync(dir)
     .filter((f) => f.endsWith('.md') && f !== 'README.md')
     .sort()

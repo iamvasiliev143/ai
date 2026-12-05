@@ -3,6 +3,7 @@
 // command=null are reported as NOT CONFIGURED (they fail only with --strict).
 // Usage: npm run gates -- [--stage pre-merge|pre-release] [--strict] [--list] [--json]
 // `npm run check` = the pre-merge stage.
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -12,14 +13,14 @@ import { lockFile } from './lib/kit-files.mjs';
 import { detectPackageManager, runScriptCommand } from './lib/package-manager.mjs';
 import { cliArgs, isMain } from './lib/entry.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 
 export function loadGates(file = join(root, 'policies', 'quality-gates.json')) {
   return JSON.parse(readFileSync(file, 'utf8')).gates;
 }
 
 // Gates marked frameworkOnly (e.g. the framework's own script tests) run only in the framework source repository,
-// not in projects where Vectora Kit is installed (vectora-kit/lock.json, or the pre-3.0 .aios/lock.json, present).
+// not in projects where Vectora Kit is installed (vectora-kit/lock.json present).
 export function selectGates(gates, stage, { installed = Boolean(lockFile(root)) } = {}) {
   const order = ['pre-merge', 'pre-release'];
   const upTo = order.indexOf(stage);

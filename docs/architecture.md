@@ -65,6 +65,8 @@ flowchart LR
 
 ## Repository layout
 
+The framework source keeps every folder at the repository root. In an installed project the folders Vectora Kit owns are placed under `vectora-kit/`; `.agents/`, `project-brain/`, `policies/` and the project's `docs/` stay at the root ([ADR 0016](framework/adr/0016-framework-folders-in-vectora-kit.md)). The paths below are the ones of this repository.
+
 | Path | Purpose | README |
 | --- | --- | --- |
 | `AGENTS.md`, `CLAUDE.md` | Entry point for every agent: project part plus the Vectora Kit block | — |

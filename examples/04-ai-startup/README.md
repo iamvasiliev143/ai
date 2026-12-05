@@ -20,12 +20,12 @@ Installer notes:
 
 ## After
 
-Top-level entries added or changed: `.agents`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `checklists`, `docs`, `evals`, `integrations`, `package.json`, `playbooks`, `policies`, `project-brain`, `prompts`, `runtime`, `scripts`, `skills-lock.json`, `standards`, `templates`, `vectora-kit`, `vectora-kit.yml`, `workflows`.
+Top-level entries added or changed: `.agents`, `.claude`, `.codex`, `.env.example`, `.github`, `.gitignore`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `docs`, `package.json`, `policies`, `project-brain`, `skills-lock.json`, `vectora-kit`, `vectora-kit.yml`.
 
 Generated [`vectora-kit.yml`](vectora-kit.yml):
 
 ```yaml
-# Vectora Kit — project configuration (docs/installation.md).
+# Vectora Kit — project configuration (vectora-kit/docs/installation.md).
 # Detected by vectora-kit init; edit freely — this file belongs to the project.
 version: 1
 project:
@@ -91,6 +91,6 @@ Framework gates pass; project gates wait for configuration in `policies/quality-
   NOT CONFIGURED  architecture-rules (optional) — configure in policies/quality-gates.json
   NOT CONFIGURED  secret-scan — configure in policies/quality-gates.json
   NOT CONFIGURED  dependency-audit (optional) — configure in policies/quality-gates.json
-  MANUAL          security-review — evidence: security-reviewer PASS when access, secrets, trust boundaries or invariants change (templates/security-report.md)
+  MANUAL          security-review — evidence: security-reviewer PASS when access, secrets, trust boundaries or invariants change (vectora-kit/templates/security-report.md)
 gates: no blocking failures (manual gates need evidence in the handoff or release record)
 ```

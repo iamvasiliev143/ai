@@ -1,6 +1,6 @@
 {
   "name": "vectora-kit",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "description": "Vectora Kit for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
   "private": true,
   "keywords": [

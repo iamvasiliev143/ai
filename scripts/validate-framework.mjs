@@ -7,18 +7,21 @@
 //      prompts/…, framework docs/…, project-brain/…, evals/…, examples/…, integrations/…) in agents, skills, policies and
 //      framework documents point to existing files.
 // Exit code 1 — problems found.
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { BLOCK_BODY_RE, HASH_BLOCK_BODY_RE } from './lib/kit-files.mjs';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { headings, loadAgents, loadConfig, section, successorOf } from './lib/org.mjs';
 import { classify, frameworkFiles, loadManifest } from './lib/manifest.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 const problems = [];
 const toPosix = (p) => p.split(sep).join('/');
 const rel = (f) => toPosix(relative(root, f));
 
 export const FRAMEWORK_DIRS = ['workflows', 'playbooks', 'templates', 'checklists', 'standards', 'policies', 'prompts', 'project-brain', 'evals', 'examples', 'integrations', 'docs', 'scripts', 'runtime'];
+// In an installed project the folders Vectora Kit owns are under vectora-kit/ (ADR 0016); at(d) finds them in either layout.
+const at = (d) => join(root, kitPath(root, d));
 // Present in the framework source only; not installed into projects.
 const OPTIONAL_DIRS = new Set(['examples']);
 
@@ -51,12 +54,12 @@ function linksIn(file) {
 
 // 1. READMEs and incoming links inside each framework directory.
 for (const d of FRAMEWORK_DIRS) {
-  const dir = join(root, d);
+  const dir = at(d);
   if (!existsSync(dir)) {
-    if (!OPTIONAL_DIRS.has(d)) problems.push(`${d}/: directory missing`);
+    if (!OPTIONAL_DIRS.has(d)) problems.push(`${kitPath(root, d)}/: directory missing`);
     continue;
   }
-  if (!existsSync(join(dir, 'README.md'))) problems.push(`${d}/: missing README.md`);
+  if (!existsSync(join(dir, 'README.md'))) problems.push(`${kitPath(root, d)}/: missing README.md`);
   if (d === 'docs' || d === 'scripts' || d === 'runtime') continue; // docs/ incoming links are enforced by check:links; scripts/ has code
   const files = walk(dir).filter((f) => f.endsWith('.md'));
   const readmes = files.filter((f) => f.endsWith('README.md'));
@@ -74,13 +77,13 @@ for (const d of FRAMEWORK_DIRS) {
       if (existsSync(near) && near !== f && !linksIn(near).has(f) && !linked.has(f)) problems.push(`${rel(f)}: not linked from ${rel(near)}`);
       continue;
     }
-    if (!linked.has(f)) problems.push(`${rel(f)}: not linked from any README in ${d}/`);
+    if (!linked.has(f)) problems.push(`${rel(f)}: not linked from any README in ${kitPath(root, d)}/`);
   }
 }
 
 // 2. Required sections.
 for (const [d, required] of Object.entries(REQUIRED)) {
-  for (const f of walk(join(root, d)).filter((x) => x.endsWith('.md') && !x.endsWith('README.md'))) {
+  for (const f of walk(at(d)).filter((x) => x.endsWith('.md') && !x.endsWith('README.md'))) {
     const present = new Set(headings(readFileSync(f, 'utf8')));
     for (const s of required) if (!present.has(s)) problems.push(`${rel(f)}: missing section "## ${s}"`);
     if (d === 'checklists' && !/- \[ \]/.test(readFileSync(f, 'utf8'))) problems.push(`${rel(f)}: no checklist items`);
@@ -91,29 +94,31 @@ for (const [d, required] of Object.entries(REQUIRED)) {
 const agentIds = new Set(loadAgents(root).map((a) => a.id));
 const orgConfig = loadConfig(root);
 for (const [d, title] of [['workflows', 'Actors'], ['playbooks', 'Roles']]) {
-  for (const f of walk(join(root, d)).filter((x) => x.endsWith('.md') && !x.endsWith('README.md'))) {
+  for (const f of walk(at(d)).filter((x) => x.endsWith('.md') && !x.endsWith('README.md'))) {
     const text = section(readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), title);
     for (const m of text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+|sre)`/g)) {
       if (agentIds.has(m[1])) continue;
       const next = successorOf(orgConfig, m[1]);
-      problems.push(next !== m[1] ? `${rel(f)}: actor \`${m[1]}\` was merged into \`${next}\` (docs/framework/adr/0009-minimal-agent-roster.md)` : `${rel(f)}: actor \`${m[1]}\` is not an agent`);
+      problems.push(next !== m[1] ? `${rel(f)}: actor \`${m[1]}\` was merged into \`${next}\` (${kitPath(root, 'docs/framework/adr/0009-minimal-agent-roster.md')})` : `${rel(f)}: actor \`${m[1]}\` is not an agent`);
     }
   }
 }
 
-// 4. Backticked repository paths exist.
+// 4. Backticked repository paths exist, in either layout (framework folders at the root or under vectora-kit/).
 // docs/ is checked only for framework-owned documents; other docs/ paths in skills name project documents
 // that a project creates (for example docs/performance-budgets.md).
 const PATH =
-  /`((?:templates|checklists|playbooks|workflows|standards|policies|prompts|project-brain|evals|examples|integrations|docs\/(?:organization|catalog|adr|rfc))\/[A-Za-z0-9._/-]+\.(?:md|json)|docs\/(?:README|agents|architecture|concepts|getting-started|glossary|roadmap)\.md)`/g;
+  /`((?:(?:vectora-kit\/)?(?:templates|checklists|playbooks|workflows|standards|prompts|evals|integrations|docs\/(?:organization|catalog))|policies|project-brain|examples|docs\/(?:adr|rfc))\/[A-Za-z0-9._/-]+\.(?:md|json)|docs\/(?:README|glossary)\.md|(?:vectora-kit\/)?docs\/(?:agents|architecture|concepts|getting-started|roadmap)\.md)`/g;
 const scanned = [
   ...walk(join(root, '.agents')).filter((f) => f.endsWith('.md')),
-  ...FRAMEWORK_DIRS.flatMap((d) => walk(join(root, d)).filter((f) => f.endsWith('.md'))),
+  ...[...FRAMEWORK_DIRS, 'docs/framework', 'docs/organization'].flatMap((d) => walk(at(d)).filter((f) => f.endsWith('.md'))),
   join(root, 'AGENTS.md'),
   join(root, 'README.md'),
 ];
+// Decision records describe the state when they were written; their paths are not checked.
+const RECORDS = /[\\/]docs[\\/]framework[\\/](adr|rfc)[\\/]/;
 for (const f of scanned) {
-  if (!existsSync(f) || !statSync(f).isFile()) continue;
+  if (!existsSync(f) || !statSync(f).isFile() || RECORDS.test(f)) continue;
   const text = readFileSync(f, 'utf8');
   for (const m of text.matchAll(PATH)) {
     if (m[1].includes('<') || /NNNN|YYYY/.test(m[1])) continue;

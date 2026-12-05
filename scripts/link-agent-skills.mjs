@@ -6,12 +6,13 @@
 // A link is a junction on Windows and a symlink elsewhere. Stale links are removed; an existing copy is
 // replaced with a link only if its content matches the canonical folder, otherwise it warns and skips.
 // Usage: npm run skills:link [-- --profile full]
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents } from './lib/org.mjs';
 import { loadProjectSkillsLock, loadSkillsLock, skillFolderHash, stackTechs, vendorSkillsForStack } from './lib/skills-lock.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 const source = join(root, '.agents', 'skills');
 const target = join(root, '.claude', 'skills');
 const linkType = process.platform === 'win32' ? 'junction' : 'dir';

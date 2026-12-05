@@ -43,7 +43,7 @@ function repoWithVendorSkill(t, { tamper = false } = {}) {
   const files = {
     '.agents/org.config.json': config(),
     '.agents/agent-preamble.md': '## Operating rules (all agents)\n\nShared rule.\n',
-    'docs/organization/metrics.md': metrics,
+    'vectora-kit/docs/organization/metrics.md': metrics,
     '.agents/skills/writing/SKILL.md': skill('writing'),
     '.agents/agents/writer.md': agent('writer', ['writing']),
     '.agents/skills/vendor-ui/SKILL.md': VENDOR_SKILL,
@@ -79,18 +79,18 @@ test('vendor skills: linked only for the declared stack, validated by folder has
   mkdirSync(dir, { recursive: true });
   write(dir, 'package.json', JSON.stringify({ name: 'app', dependencies: { '@angular/core': '1' } }));
   init(dir, {});
-  const env = { ...process.env, AI_ORG_PROFILE: '' };
-  const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env });
+  const env = { ...process.env };
+  const setup = spawnSync(process.execPath, [join(dir, 'vectora-kit/scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env });
   assert.equal(setup.status, 0, setup.stdout + setup.stderr);
   assert.ok(existsSync(join(dir, '.claude/skills/angular-developer/SKILL.md')), 'the Angular skill is linked');
   for (const other of ['next-performance', 'svelte-core-bestpractices', 'nestjs-feature']) {
     assert.equal(existsSync(join(dir, '.claude/skills', other)), false, `${other} is not linked in an Angular project`);
   }
   write(dir, '.agents/skills/angular-developer/SKILL.md', `${readFileSync(join(dir, '.agents/skills/angular-developer/SKILL.md'), 'utf8')}\nLocal edit.\n`);
-  const check = spawnSync(process.execPath, [join(dir, 'scripts/sync-agents.mjs'), '--check'], { cwd: dir, encoding: 'utf8', env });
+  const check = spawnSync(process.execPath, [join(dir, 'vectora-kit/scripts/sync-agents.mjs'), '--check'], { cwd: dir, encoding: 'utf8', env });
   assert.notEqual(check.status, 0);
   assert.match(check.stdout + check.stderr, /skill angular-developer: folder differs from \.agents\/vendor-skills\.lock\.json/);
-  const link = spawnSync(process.execPath, [join(dir, 'scripts/link-agent-skills.mjs')], { cwd: dir, encoding: 'utf8', env });
+  const link = spawnSync(process.execPath, [join(dir, 'vectora-kit/scripts/link-agent-skills.mjs')], { cwd: dir, encoding: 'utf8', env });
   assert.notEqual(link.status, 0, 'skills:link fails on a changed third-party skill');
   assert.match(link.stderr, /Not linking angular-developer: the folder differs from its pinned hash/);
   assert.equal(existsSync(join(dir, '.claude/skills/angular-developer')), false, 'the changed skill is unlinked');
@@ -110,7 +110,7 @@ test('skills-lock: init links pinned skills, and update leaves a locked skill fo
   const r = update(dir, {});
   assert.equal(r.ops.filter((o) => o.path.startsWith('.agents/skills/nestjs/')).length, 0, 'update writes nothing into the locked skill');
   assert.equal(skillFolderHash(join(dir, '.agents/skills/nestjs')), computedHash);
-  const setup = spawnSync(process.execPath, [join(dir, 'scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, VECTORA_PROFILE: '', AI_ORG_PROFILE: '' } });
+  const setup = spawnSync(process.execPath, [join(dir, 'vectora-kit/scripts/setup.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, VECTORA_PROFILE: '' } });
   assert.equal(setup.status, 0, setup.stdout + setup.stderr);
   assert.ok(existsSync(join(dir, '.claude/skills/nestjs/SKILL.md')), 'pinned skill is linked');
   assert.match(readFileSync(join(dir, '.claude/skills/nestjs/SKILL.md'), 'utf8'), /Vendor UI/);

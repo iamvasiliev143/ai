@@ -8,6 +8,7 @@
 //   npm run brain -- new <type> "<title>" [--owner <agent>] [--tags a,b]
 //   npm run brain -- check [--strict]      validate entries; --strict fails on entries past review_by
 //   npm run brain -- stats
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseFrontmatter } from './lib/org.mjs';
@@ -221,7 +222,7 @@ export function newEntry(root, type, title, { owner = 'context-engineer', tags =
 }
 
 function main(argv) {
-  const root = resolve(import.meta.dirname, '..');
+  const root = findRoot(import.meta.dirname);
   const usage = (args) => `Usage: ${scriptHint(detectPackageManager(root), 'brain', args)}`;
   const [cmd, ...rest] = argv;
   const opt = (k) => {
