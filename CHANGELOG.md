@@ -2,6 +2,13 @@
 
 All notable changes to Vectora Kit. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [compatibility](docs/compatibility.md).
 
+## [1.0.1] — 2026-12-05
+
+### Changed
+
+- Agent autonomy: when publishing a release starts an automatic publish to a package registry, that publish waits for a human approval, for example a protected deployment environment; the agent does not approve it ([release on instruction](policies/autonomy-levels.md#release-on-instruction)).
+- Vectora Kit releases are published to npm from GitHub Actions with trusted publishing: no npm token, a provenance statement for every version, and the owner's approval before each publish ([ADR 0018](docs/framework/adr/0018-npm-trusted-publishing.md)).
+
 ## [1.0.0] — 2026-12-05
 
 First release. Vectora Kit installs an AI engineering organization into any repository: agents with skills, workflows, councils, Project Brain, a runtime and quality gates. Humans own product vision and final approval; agents work within their autonomy level.
@@ -37,4 +44,5 @@ First release. Vectora Kit installs an AI engineering organization into any repo
 
 - Contributions are accepted under MIT with a Developer Certificate of Origin sign-off on every commit (`git commit -s`), no CLA ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md), [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+[1.0.1]: https://github.com/vectora-os/kit/releases/tag/v1.0.1
 [1.0.0]: https://github.com/vectora-os/kit/releases/tag/v1.0.0
