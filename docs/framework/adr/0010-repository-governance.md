@@ -30,7 +30,7 @@ Option 2.
 - **`renovate.json`.** It extends the organization preset (weekly, grouped, digests pinned, minimum release age 3 days, automerge for patch and minor after approval and green CI). It adds two rules:
   - `engines.node` is never bumped, because it is the supported range from [compatibility](../../compatibility.md);
   - updates to the installed `ai-checks.yml` template never merge automatically.
-- **Excluded from installation.** These files exist only in the framework source: `aios.manifest.json` lists them in `exclude`.
+- **Excluded from installation.** These files exist only in the framework source: `vectora-kit/manifest.json` lists them in `exclude`.
 
 The rules take effect on GitHub only when a repository admin applies them: `POST /repos/vectora-os/kit/rulesets` with each file, or the Rulesets page. The Renovate app must also be enabled for the repository. Both are human actions.
 

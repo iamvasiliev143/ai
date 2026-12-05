@@ -2,14 +2,14 @@
 
 Status: accepted
 Date: 2026-12-02
-Deciders: repository owner; council: not convened (the owner's request after release 2.0.0)
+Deciders: repository owner; council: not convened (the owner's request)
 Refines: —
 
 ## Context
 
-The invariant in `AGENTS.md` said that no agent merges, releases, deploys or acts on production. [Autonomy levels](../../../policies/autonomy-levels.md) put releases at L4, which no agent has. Several other documents repeated the rule.
+A blanket invariant that no agent merges, releases, deploys or acts on production puts releases at L4 in the [autonomy levels](../../../policies/autonomy-levels.md), which no agent has.
 
-Release 2.0.0 showed where the rule rubs. After the owner had merged the release pull request, the remaining steps were mechanical: create the tag on the merge commit and publish the GitHub Release from the changelog. The agent had already prepared both. The owner told the agent to do them, and the agent did, against the written invariant. Another restriction in `AGENTS.md` already allowed publishing "with an explicit human decision", so the documents contradicted each other.
+After the owner has merged a release pull request, the remaining steps are mechanical: create the tag on the merge commit and publish the GitHub Release from the changelog. The agent has usually prepared both, and an owner who tells it to do them would make it act against such an invariant, while publishing "with an explicit human decision" is allowed elsewhere in `AGENTS.md`.
 
 Two different acts were bundled under "release". The **decision** to release carries the risk: what ships, whether the gates and evidence are enough. **Executing** the release, by tagging and publishing notes, follows from the decision and from a merged, checked commit.
 

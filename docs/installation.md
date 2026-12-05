@@ -63,7 +63,7 @@ npx vectora-os/kit status        # installed version, files you changed, pending
 | deleted by you | any | stays deleted |
 | unchanged | removed from the framework | deleted |
 
-`vectora-kit.yml` belongs to the project and is not replaced. The one exception is a migration: when agents are merged ([ADR 0009](framework/adr/0009-minimal-agent-roster.md)), `update` renames them to their successors in `agents.extra` and lists each rename; comments and the rest of the file stay as they were.
+`vectora-kit.yml` belongs to the project and is never replaced.
 
 Merge `.vectora-new` files with your editor or an agent (`skill-engineer` for skills, `agent-engineer` for agents), delete them, then run `npm run catalog && npm run setup:ai && npm run check`.
 

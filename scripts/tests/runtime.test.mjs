@@ -141,13 +141,6 @@ test('start/dispatch: specialists outside the plan, split into editors and read-
   }
 });
 
-test('router: a merged agent named by a project workflow resolves to its successor', () => {
-  const org = resolveProfile(root, 'full');
-  assert.deepEqual(org.assigneeOf('tech-lead'), { agent: 'tech-lead', assignee: 'software-architect', via: 'active', retiredInto: 'software-architect' });
-  assert.equal(resolveProfile(root, 'core').assigneeOf('rag-engineer').assignee, 'software-engineer');
-  assert.equal(org.assigneeOf('no-such-agent'), null);
-});
-
 test('router: inactive specialists resolve to their core fallback', () => {
   const r = route(root, 'build an MCP server for our API', { profile: 'core' });
   assert.equal(r.lead.agent, 'ai-engineer');

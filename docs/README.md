@@ -27,6 +27,6 @@ Status: framework source — the AI organization, its methods, runtime and insta
 - [Agents and workflow](agents.md) — how a task moves, states, authority, changing agents and skills.
 - [Councils](organization/councils.md) and [debate and consensus](organization/debate-and-consensus.md) — collective decisions.
 - [Metrics dictionary](organization/metrics.md) — KPI definitions for every agent.
-- [Framework decisions](framework/adr/README.md) and [framework RFCs](framework/rfc/README.md) — ADRs and RFCs of Vectora Kit itself.
+- [Framework decisions](framework/adr/README.md) — ADRs of Vectora Kit itself.
 - [Roadmap and future vision](roadmap.md) — where the framework goes next.
 <!-- vectora-kit:end -->
