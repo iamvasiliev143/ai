@@ -3,6 +3,7 @@
 Status: proposed
 Date: 2026-11-30
 Deciders: repository owner; council: not convened (to be reviewed by the Architecture Council before acceptance)
+Refined by: [0015](0015-vectora-kit-file-names.md), [0016](0016-framework-folders-in-vectora-kit.md)
 
 ## Context
 

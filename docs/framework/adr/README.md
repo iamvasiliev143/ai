@@ -19,3 +19,4 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0013](0013-contributions-under-mit-with-dco.md) | Contributions to the framework source under MIT with a DCO sign-off, no CLA | accepted |
 | [0014](0014-vendor-skills-and-stack-mcp-servers.md) | Official framework skills and MCP servers by project stack | accepted |
 | [0015](0015-vectora-kit-file-names.md) | Vectora Kit's own files are named after Vectora Kit | accepted |
+| [0016](0016-framework-folders-in-vectora-kit.md) | The folders Vectora Kit owns live in `vectora-kit/` | proposed |
