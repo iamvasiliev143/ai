@@ -1,6 +1,6 @@
 {
   "name": "@vectora-os/kit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Vectora Kit for any repository: agents, skills, workflows, councils, Project Brain, runtime and quality gates for Claude Code, Codex and other agent runtimes.",
   "keywords": [
     "ai-agents",
