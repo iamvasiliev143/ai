@@ -1,9 +1,9 @@
 name: publish
 
-# Publishes @vectora-os/kit to npm when a GitHub Release is published (not installed into projects).
+# Stages @vectora-os/kit on npm when a GitHub Release is published (not installed into projects).
 # npm trusts this workflow through OpenID Connect (trusted publishing): no token is stored, and the
-# package gets a provenance statement. The job waits for the owner's approval in the `npm` environment,
-# so publishing a release never publishes to npm by itself (docs/framework/adr/0018-npm-trusted-publishing.md).
+# package gets a provenance statement. The workflow only stages the version: it stays hidden until
+# the owner approves it on npm with two-factor authentication (docs/framework/adr/0018-npm-trusted-publishing.md).
 on:
   release:
     types: [published]
@@ -19,7 +19,7 @@ jobs:
   npm:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: npm
+    environment: npm # named in the npm trusted publisher; deployments only from v* tags
     permissions:
       contents: read
       id-token: write # OIDC token for npm trusted publishing and provenance
@@ -30,8 +30,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26 # npm 12: trusted publishing needs npm 11.5.1 or newer
+          node-version: 26
           registry-url: https://registry.npmjs.org
+      - name: npm with staged publishing
+        run: npm install --global npm@12.2.3
       - name: The tag matches the package version
         env:
           TAG: ${{ github.event.release.tag_name }}
@@ -43,5 +45,7 @@ jobs:
           fi
       - name: Generate agents and skill links
         run: npm run setup:ai
-      - name: Publish (prepublishOnly runs npm run check)
-        run: npm publish
+      - name: Framework tests and pre-merge gates
+        run: npm run check
+      - name: Stage on npm (the owner approves it with 2FA)
+        run: npm stage publish

@@ -7,7 +7,7 @@ All notable changes to Vectora Kit. Format: [Keep a Changelog](https://keepachan
 ### Changed
 
 - Agent autonomy: when publishing a release starts an automatic publish to a package registry, that publish waits for a human approval, for example a protected deployment environment; the agent does not approve it ([release on instruction](policies/autonomy-levels.md#release-on-instruction)).
-- Vectora Kit releases are published to npm from GitHub Actions with trusted publishing: no npm token, a provenance statement for every version, and the owner's approval before each publish ([ADR 0018](docs/framework/adr/0018-npm-trusted-publishing.md)).
+- Vectora Kit releases are published to npm from GitHub Actions with trusted publishing: no npm token, a provenance statement for every version; the workflow only stages a version, and it becomes public when the owner approves it on npm with two-factor authentication ([ADR 0018](docs/framework/adr/0018-npm-trusted-publishing.md)).
 
 ## [1.0.0] — 2026-12-05
 
