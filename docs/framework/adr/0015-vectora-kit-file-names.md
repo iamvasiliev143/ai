@@ -4,6 +4,7 @@ Status: accepted
 Date: 2026-12-04
 Deciders: repository owner (the renaming and its scope were agreed on 2026-12-04); council: not convened (a naming change with a migration path, no change to behaviour or trust boundaries)
 Refines: [0008](0008-installer-and-project-config.md)
+Refined by: [0016](0016-framework-folders-in-vectora-kit.md)
 
 ## Context
 

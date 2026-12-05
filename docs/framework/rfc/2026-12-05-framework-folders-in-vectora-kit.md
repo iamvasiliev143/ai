@@ -1,6 +1,6 @@
 # RFC: Where the framework folders live in a project
 
-Author: software-architect. Status: under discussion (the owner agreed the [proposed layout](#proposed-layout) on 2026-12-05 as the option to put to the council).
+Author: software-architect. Status: decided — [ADR 0016](../adr/0016-framework-folders-in-vectora-kit.md).
 Affected ADRs: [0008](../adr/0008-installer-and-project-config.md) (manifest, lock-based updates), [0015](../adr/0015-vectora-kit-file-names.md) (Vectora Kit's own files; this question was left out of it as a separate decision), [0001](../adr/0001-ai-organization-architecture.md) (canonical sources in `.agents/`).
 
 ## Question and urgency
@@ -103,7 +103,7 @@ Delivery:
 - The [move-aware update](#prerequisite-for-any-move-move-aware-update) comes first, in the same release: the move map lives in [kit-files.mjs](../../../scripts/lib/kit-files.mjs), `update` moves a changed file to its new path and re-keys the lock.
 - Links inside project-owned files are listed by `update`, not rewritten; scripts read the old paths with a warning until 5.0.
 
-## Open questions for the council
+## Open questions (left for the record)
 
 1. Is there evidence of the collision problem (an installation into a repository with its own `scripts/`, `templates/` or `runtime/`), or is the motivation root clutter only? The measurement plan answers it; it affects the confidence, not the layout.
 2. Does `docs/catalog/` belong with the framework documents? It is generated from `.agents/`, which includes the project's own agents and skills.
@@ -114,13 +114,13 @@ Delivery:
 - Context size: tokens of the AGENTS.md block and of generated agent prompts before and after, same profile.
 - Gate time: `npm run check` before and after, same machine.
 
-## Recommendation (for the council, not a decision)
+## Recommendation
 
 C as in the [proposed layout](#proposed-layout), in 4.0, built on the move-aware update. Reason: one rule anyone can apply ("the kit's folders are in `vectora-kit/`, the project's are at the root"), the most likely collisions are gone, and the cost of the link rewrite is paid once, in the release that already breaks paths. B was the smaller step, but a later B → C would churn the same links twice. Confidence: medium — the collision benefit is assumed until the measurement plan checks it, and the link rewrite across ~230 documents is the main delivery risk. Reversal conditions: the council finds the rewrite too risky for one release → B in 4.0, the rest in 5.0; agents measurably find standards or methods worse after the move (evals before and after) → reconsider which folders stay at the root.
 
 ## Consultations
 
-Pending. The decision changes installed paths and the update procedure, so it goes to the Architecture Council ([councils](../../organization/councils.md)) with these questions:
+Not held: the owner decided without a council. The questions prepared for the roles stay as a checklist for the implementation:
 
 - `devops-engineer` — CI and npm scripts in projects that call `node scripts/…` directly; migration in CI.
 - `context-engineer` — paths in the AGENTS.md block, the preamble and generated agent prompts; token budget.
@@ -130,4 +130,4 @@ Pending. The decision changes installed paths and the update procedure, so it go
 
 ## Decision
 
-Not taken. Option, who decided and date go here; then an ADR refining 0008 and 0015.
+Option C as in the [proposed layout](#proposed-layout), with `docs/catalog/` moving with the framework documents. Decided by the repository owner on 2026-12-05 without convening the council; the consultations above were not held. Recorded in [ADR 0016](../adr/0016-framework-folders-in-vectora-kit.md).
