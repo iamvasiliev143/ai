@@ -21,3 +21,4 @@ Architecture decisions of Vectora Kit itself. They ship and update with the fram
 | [0015](0015-vectora-kit-file-names.md) | Vectora Kit's own files are named after Vectora Kit | accepted |
 | [0016](0016-framework-folders-in-vectora-kit.md) | In a project, the folders Vectora Kit owns live in `vectora-kit/` | accepted |
 | [0017](0017-distribution-through-npm.md) | Vectora Kit is distributed as the `@vectora-os/kit` npm package | accepted |
+| [0018](0018-npm-trusted-publishing.md) | npm releases are published from GitHub Actions with trusted publishing | accepted |

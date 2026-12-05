@@ -74,6 +74,7 @@
     ".github/ISSUE_TEMPLATE/**",
     ".github/workflows/framework-ci.yml",
     ".github/workflows/dco.yml",
+    ".github/workflows/publish.yml",
     ".github/scripts/**",
     ".github/rulesets/**",
     ".github/CODEOWNERS",

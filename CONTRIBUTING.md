@@ -48,6 +48,12 @@ Merge commits and bots (Renovate) are exempt. An AI agent commits under the iden
 - **No dependencies:** tooling is plain Node.js. A new dependency needs a framework ADR.
 - **Evidence:** claims about agent quality come with eval results ([evals](evals/README.md)); performance claims come with before/after measurements.
 
+## Releasing
+
+1. A release pull request updates `CHANGELOG.md` and the version in `package.json` and `README.md`; the owner merges it.
+2. The GitHub Release `v<version>` is published on the merge commit, by the owner or by an agent on the owner's instruction.
+3. The `publish` workflow waits in the `npm` environment; the owner approves it, and `@vectora-os/kit` is published to npm with provenance ([ADR 0018](docs/framework/adr/0018-npm-trusted-publishing.md)). A published version is final: a fix is a new version.
+
 ## Working with AI agents on this repository
 
 This repository runs on itself: the same rules apply to agents contributing here. Agents do not merge or publish, and release only on the owner's explicit instruction ([release on instruction](policies/autonomy-levels.md#release-on-instruction)); reviews run in a separate session; changes to permissions, secrets or invariants need an independent security review ([autonomy levels](policies/autonomy-levels.md), [approval matrix](policies/approval-matrix.md)).

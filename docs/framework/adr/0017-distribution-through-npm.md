@@ -4,6 +4,7 @@ Status: accepted
 Date: 2026-12-05
 Deciders: repository owner (decided on 2026-12-05); council: not convened — the owner decided without one
 Refines: [0008](0008-installer-and-project-config.md)
+Refined by: [0018](0018-npm-trusted-publishing.md)
 
 ## Context
 
