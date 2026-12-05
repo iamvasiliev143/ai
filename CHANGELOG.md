@@ -2,6 +2,13 @@
 
 All notable changes to Vectora Kit. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) as defined in [compatibility](docs/compatibility.md).
 
+## [1.0.2] — 2026-12-05
+
+### Fixed
+
+- In an installed project, a link whose text repeats its target (such as a template path in a skill) now shows the path under `vectora-kit/` in its text as well, not only in its target.
+- The `orchestration` skill had its Runtime section twice.
+
 ## [1.0.1] — 2026-12-05
 
 ### Changed
@@ -44,5 +51,6 @@ First release. Vectora Kit installs an AI engineering organization into any repo
 
 - Contributions are accepted under MIT with a Developer Certificate of Origin sign-off on every commit (`git commit -s`), no CLA ([ADR 0013](docs/framework/adr/0013-contributions-under-mit-with-dco.md), [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+[1.0.2]: https://github.com/vectora-os/kit/releases/tag/v1.0.2
 [1.0.1]: https://github.com/vectora-os/kit/releases/tag/v1.0.1
 [1.0.0]: https://github.com/vectora-os/kit/releases/tag/v1.0.0
