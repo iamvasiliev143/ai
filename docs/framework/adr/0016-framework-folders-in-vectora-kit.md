@@ -1,6 +1,6 @@
 # 0016. In a project, the folders Vectora Kit owns live in `vectora-kit/`
 
-Status: proposed
+Status: accepted
 Date: 2026-12-05
 Deciders: repository owner (option C of the RFC chosen on 2026-12-05; the framework source keeps its layout; no migration; release as 1.0.0); council: not convened — the owner decided without one
 Refines: [0008](0008-installer-and-project-config.md), [0015](0015-vectora-kit-file-names.md)
