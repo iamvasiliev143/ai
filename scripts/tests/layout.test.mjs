@@ -24,6 +24,10 @@ test('layout: relative links are recomputed for the new places of both ends', ()
   assert.equal(text('templates/adr.md', '[b](../policies/x.md) [w](../workflows/README.md)'), '[b](../../policies/x.md) [w](../workflows/README.md)');
   assert.equal(text('docs/architecture.md', '[g](glossary.md) [a](adr/README.md)'), '[g](../../docs/glossary.md) [a](../../docs/adr/README.md)');
   assert.equal(text('AGENTS.md', '[x](https://example.com/templates/a.md) [y](#templates)'), '[x](https://example.com/templates/a.md) [y](#templates)');
+  // a link whose text repeats its target shows the new target; other texts stay
+  assert.equal(text('.agents/skills/x/SKILL.md', '[../../../templates/adr.md](../../../templates/adr.md)'), '[../../../vectora-kit/templates/adr.md](../../../vectora-kit/templates/adr.md)');
+  assert.equal(text('AGENTS.md', '[docs/architecture.md](docs/architecture.md#layout)'), '[vectora-kit/docs/architecture.md](vectora-kit/docs/architecture.md#layout)');
+  assert.equal(text('.agents/skills/x/SKILL.md', '![d](../../../templates/adr.md)'), '![d](../../../vectora-kit/templates/adr.md)');
 });
 
 test('layout: root-relative paths to framework files are rewritten, look-alikes are not', () => {
