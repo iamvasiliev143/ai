@@ -2,31 +2,27 @@
 
 Status: accepted
 Date: 2026-12-05
-Deciders: repository owner (option C of the RFC chosen on 2026-12-05; the framework source keeps its layout; no migration; release as 1.0.0); council: not convened — the owner decided without one
+Deciders: repository owner (decided on 2026-12-05); council: not convened — the owner decided without one
 Refines: [0008](0008-installer-and-project-config.md), [0015](0015-vectora-kit-file-names.md)
 
 ## Context
 
-ADR 0015 moved Vectora Kit's own files into a visible `vectora-kit/` folder and left the framework folders (`workflows/`, `scripts/`, `templates/` and the rest) as a separate decision. Installed into a project, they took thirteen top-level folders, several with names products already use (`scripts/`, `templates/`, `runtime/`, `docs/`, `evals/`). A folder collision mixes product and framework files without warning, and a person opening the repository cannot tell which folders belong to the product.
+[ADR 0015](0015-vectora-kit-file-names.md) puts Vectora Kit's own files into a visible `vectora-kit/` folder. The framework also installs its folders (`workflows/`, `scripts/`, `templates/` and the rest). At the root of a project they would take thirteen top-level folders, several with names products already use (`scripts/`, `templates/`, `runtime/`, `docs/`, `evals/`). A folder collision mixes product and framework files without warning, and a person opening the repository cannot tell which folders belong to the product.
 
 The problem exists in projects, not in the framework source, where the framework is the product.
 
-No project has installed Vectora Kit yet, so the change needs no migration, and the compatibility with the pre-3.0 "aios" names that ADR 0015 kept has nobody to serve.
-
-Inventory, options and measurements: [RFC: Where the framework folders live in a project](../rfc/2026-12-05-framework-folders-in-vectora-kit.md).
-
 ## Options
 
-1. **Change nothing.** The project root stays crowded and collisions stay possible.
-2. **Move the tooling only** (`scripts/`, `runtime/`). Removes the most likely collisions, but a later full move would change the same paths twice.
+1. **Install the folders at the project root.** The project root is crowded and collisions are possible.
+2. **Put only the tooling under `vectora-kit/`** (`scripts/`, `runtime/`). Removes the most likely collisions, but leaves the root crowded.
 3. **In a project, put every folder Vectora Kit owns under `vectora-kit/`; keep at the root what the project owns, extends or tunes.** Two ways to get there:
    - a. the same layout in the framework source: what is in the source is copied one to one;
    - b. the framework source keeps its folders at the root, and the installer maps the paths when it copies.
-4. **Move everything,** including `.agents/` and `project-brain/`. Rejected for the reason ADR 0015 rejected one folder for all: the installer's folder would hold project knowledge and project skills.
+4. **Put everything under `vectora-kit/`,** including `.agents/` and `project-brain/`. Rejected for the reason ADR 0015 rejected one folder for all: the installer's folder would hold project knowledge and project skills.
 
 ## Decision
 
-Option 3b, in version 1.0.0.
+Option 3b.
 
 In a project, a folder goes into `vectora-kit/` when Vectora Kit owns it; it stays at the root when the project owns, extends or is expected to tune it.
 
@@ -40,18 +36,16 @@ In a project, a folder goes into `vectora-kit/` when Vectora Kit owns it; it sta
 | `evals/` | `vectora-kit/evals/` |
 | `docs/agents.md`, `architecture.md`, `compatibility.md`, `concepts.md`, `getting-started.md`, `installation.md`, `roadmap.md`, `docs/catalog/`, `docs/organization/`, `docs/framework/` | `vectora-kit/docs/` |
 
-Stay at the root in both layouts: `.agents/` (canonical agents and skills, extended by the project — [ADR 0001](0001-ai-organization-architecture.md)), `project-brain/` (project knowledge), `policies/` (tuned by the project and approved by a human), the project's `docs/README.md`, `docs/glossary.md`, `docs/adr/`, `docs/rfc/`, and the files ADR 0015 placed (`vectora-kit.yml`, the Vectora Kit blocks in `AGENTS.md`, `CLAUDE.md`, `package.json` and the rest).
+Stay at the root in both layouts: `.agents/` (canonical agents and skills, extended by the project — [ADR 0001](0001-ai-organization-architecture.md)), `project-brain/` (project knowledge), `policies/` (tuned by the project and approved by a human), the project's `docs/README.md`, `docs/glossary.md`, `docs/adr/`, `docs/rfc/`, and the files ADR 0015 names (`vectora-kit.yml`, the Vectora Kit blocks in `AGENTS.md`, `CLAUDE.md`, `package.json` and the rest).
 
 How the two layouts stay consistent ([layout.mjs](../../../scripts/lib/layout.mjs)):
 
-- The manifest keeps source paths. The installer writes each file at its installed path, and the lock records installed paths and the hashes of the files as written, so the update rules of ADR 0008 work unchanged.
-- In Markdown, JSON, YAML and TOML files the installer recomputes relative links for the new places and rewrites root-relative paths to moved folders (`templates/adr.md` → `vectora-kit/templates/adr.md`), including the npm scripts it adds and the Vectora Kit blocks. Only paths that exist in the framework source are rewritten. Third-party skills are copied byte for byte, because their folder hashes are checked. Decision records (framework ADRs and RFCs) keep their wording; only their links are adjusted.
+- The manifest keeps source paths. The installer writes each file at its installed path, and the lock records installed paths and the hashes of the files as written, so the update rules of ADR 0008 apply as they are.
+- In Markdown, JSON, YAML and TOML files the installer recomputes relative links for the new places and rewrites root-relative paths to the folders under `vectora-kit/` (`templates/adr.md` → `vectora-kit/templates/adr.md`), including the npm scripts it adds and the Vectora Kit blocks. Only paths that exist in the framework source are rewritten. Third-party skills are copied byte for byte, because their folder hashes are checked. In decision records (framework ADRs) only links are adjusted.
 - Scripts find the repository root and framework files in either layout (`findRoot`, `kitPath`); `check:framework` validates either layout.
-- A source text that names one of the moved folders without meaning it (a skill's own `scripts/` folder) must be written without the slash; CONTRIBUTING says so.
+- A source text that names one of these folders without meaning it (a skill's own `scripts` folder) is written without the slash; CONTRIBUTING says so.
 
-No migration: the pre-3.0 names of ADR 0015 (`.aios.yml`, `.aios/lock.json`, `aios:` block markers, `<file>.aios-new`, `AI_ORG_PROFILE`) are no longer read. This refines ADR 0015, which kept reading them until 4.0. Version numbering restarts at 1.0.0, and the earlier releases are removed.
-
-Option 3a was rejected by the owner: the problem exists only in projects, so the framework source keeps its layout.
+Option 3a was not chosen: the problem exists only in projects, so the framework source keeps its layout.
 
 ## Consequences
 

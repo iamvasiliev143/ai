@@ -25,7 +25,7 @@ Option 3.
 
 - `CONTRIBUTING.md` states that contributions are accepted under MIT and that there is no CLA, explains the sign-off and how to fix a pull request without it. `README.md` links to it.
 - **`dco` check** (`.github/workflows/dco.yml`, `.github/scripts/check-dco.mjs`): every non-merge commit of a pull request that is not on the base branch must carry `Signed-off-by` with the email of the commit's author (case-insensitive). Merge commits and bots (author name ending in `[bot]`) are exempt. Plain Node.js and git, no third-party action or app.
-- `dco` is a required check in `.github/rulesets/main-pr-and-checks.json`; the workflow and the script are excluded from installation (`aios.manifest.json`), so projects that install Vectora Kit get neither.
+- `dco` is a required check in `.github/rulesets/main-pr-and-checks.json`; the workflow and the script are excluded from installation (`vectora-kit/manifest.json`), so projects that install Vectora Kit get neither.
 - The sign-off rule is not added to the installed [commit standard](../../../standards/commits.md): it is a rule of this repository, not of projects.
 
 ## Consequences

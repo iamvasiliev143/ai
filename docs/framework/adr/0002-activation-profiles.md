@@ -6,7 +6,7 @@ Deciders: repository owner; council: not convened (framework bootstrap — to be
 
 ## Context
 
-Every agent and skill description loaded into a runtime consumes context in every session. With ~110 agents and ~130 skills the descriptions alone cost tens of thousands of tokens and dilute routing. Most projects need a subset.
+Every agent and skill description loaded into a runtime consumes context in every session. With dozens of agents and more than a hundred skills the descriptions alone cost tens of thousands of tokens and dilute routing. Most projects need a subset.
 
 ## Options
 

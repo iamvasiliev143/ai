@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { kitPath } from '../scripts/lib/layout.mjs';
-import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section, successorOf } from '../scripts/lib/org.mjs';
+import { activeAgentIds, loadAgents, loadConfig, profileName, projectExtraAgents, section } from '../scripts/lib/org.mjs';
 import { search, tokenize } from '../scripts/brain.mjs';
 
 export function loadWorkflows(root) {
@@ -33,8 +33,6 @@ export function resolveProfile(root, profile) {
   const active = activeAgentIds(agents, config, name, { extra: projectExtraAgents(config) });
   const assigneeOf = (id) => {
     const a = agents.find((x) => x.id === id);
-    // A merged agent named by a project's own workflow resolves to its successor (ADR 0009).
-    if (!a && successorOf(config, id) !== id) return { ...assigneeOf(successorOf(config, id)), agent: id, retiredInto: successorOf(config, id) };
     if (!a) return null;
     if (active.has(id)) return { agent: id, assignee: id, via: 'active' };
     const fb = a.meta.fallback;

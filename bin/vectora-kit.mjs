@@ -192,49 +192,6 @@ export function projectSeeds(stack = {}, { mcp = true } = {}) {
 
 export const PROJECT_SEEDS = projectSeeds();
 
-// Agents merged into successors (docs/framework/adr/0009-minimal-agent-roster.md): rename them in the project's
-// `agents.extra`, the only place in vectora-kit.yml that names agents. Only those list items change; comments, order and
-// the rest of the file stay as the project wrote them. Returns the new text, or null when nothing changes.
-export function migrateRetiredAgents(file, log = []) {
-  const text = read(file);
-  if (!text) return null;
-  const retired = JSON.parse(norm(readFileSync(join(SOURCE, '.agents', 'org.config.json')))).retiredAgents ?? {};
-  const successor = (id) => {
-    let cur = id;
-    for (let i = 0; Object.hasOwn(retired, cur) && typeof retired[cur] === 'string' && i < 10; i++) cur = retired[cur];
-    return cur;
-  };
-  const eol = String(text).includes('\r\n') ? '\r\n' : '\n'; // keep the project's line endings
-  const lines = norm(text).split('\n');
-  let inAgents = false;
-  let inExtra = false;
-  let changed = false;
-  const rename = (id) => {
-    const next = successor(id);
-    if (next === id) return id;
-    log.push(`migrated: ${CONFIG_FILE} agents.extra "${id}" → "${next}" (merged in ADR 0009)`);
-    changed = true;
-    return next;
-  };
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^[^\s#]/.test(line)) inAgents = /^agents:\s*(#.*)?$/.test(line); // a comment at column 0 does not end a block
-    if (!inAgents) continue;
-    const extra = line.match(/^(\s+extra:\s*)(\[[^\]#]*\])?(\s*#.*)?$/);
-    if (extra) {
-      inExtra = !extra[2];
-      if (extra[2]) lines[i] = `${extra[1]}[${extra[2].slice(1, -1).split(',').map((s) => s.trim()).filter(Boolean).map((s) => s.replace(/^(['"]?)([a-z0-9-]+)\1$/, (m, q, id) => `${q}${rename(id)}${q}`)).join(', ')}]${extra[3] ?? ''}`;
-      continue;
-    }
-    if (inExtra) {
-      const item = line.match(/^(\s+-\s+)(['"]?)([a-z0-9-]+)\2(\s*#.*)?$/);
-      if (item) lines[i] = `${item[1]}${item[2]}${rename(item[3])}${item[2]}${item[4] ?? ''}`;
-      else if (line.trim() && !/^\s+#/.test(line)) inExtra = false;
-    }
-  }
-  return changed ? lines.join(eol) : null;
-}
-
 // ---------- install / update ----------
 
 // What the rewriting of source files may touch: paths that exist in the framework source, and not the
@@ -314,14 +271,6 @@ function plan(dir, { lock, options, mode }) {
     };
     ops.push({ kind: 'write', path: CONFIG_FILE, data: Buffer.from(`# Vectora Kit — project configuration (${installedPath('docs/installation.md')}).\n# Detected by vectora-kit init; edit freely — this file belongs to the project.\n${toYaml(cfg)}\n`), note: 'seeded' });
     log.push(`detected: type ${cfg.project.type}, profile ${cfg.agents.profile}, stack ${JSON.stringify(stack)}`);
-  }
-
-  if (mode === 'update') {
-    const cfg = configFile(dir);
-    if (cfg) {
-      const migrated = migrateRetiredAgents(join(dir, cfg), log);
-      if (migrated) ops.push({ kind: 'write', path: CONFIG_FILE, data: Buffer.from(migrated), note: 'migrated' });
-    }
   }
 
   // Blocks

@@ -6,8 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { detectStack, guessProject, hash, init, migrateRetiredAgents, PROJECT_SEEDS, status, update, VERSION } from '../../bin/vectora-kit.mjs';
-import { successorOf } from '../lib/org.mjs';
+import { detectStack, guessProject, hash, init, PROJECT_SEEDS, status, update, VERSION } from '../../bin/vectora-kit.mjs';
 import { parseYaml } from '../lib/yaml.mjs';
 import { ciWorkflow } from '../lib/ci-workflow.mjs';
 import { projectContext } from '../lib/runtimes.mjs';
@@ -261,53 +260,6 @@ test('update: unchanged files refresh, changed files are kept, conflicts get .ve
   assert.ok(s.modified.includes('vectora-kit/standards/testing.md'));
   assert.ok(s.missing.includes('vectora-kit/standards/tracing.md'));
   assert.ok(s.conflicts.includes('vectora-kit/standards/logging.md.vectora-new'));
-});
-
-test('update renames merged agents in vectora-kit.yml agents.extra and leaves the rest of the file alone', (t) => {
-  const dir = tmp(t, 'retired');
-  init(dir, { profile: 'core' });
-  const yml = join(dir, 'vectora-kit.yml');
-  const before = readFileSync(yml, 'utf8').replace(/^\s*extra:.*$/m, '  extra:\n    - tech-lead # leads the API work\n    - frontend-engineer\n    - "rag-engineer"');
-  writeFileSync(yml, `${before}\n# owner note: keep tech-lead in mind\n`);
-  const r = update(dir);
-  const after = readFileSync(yml, 'utf8');
-  assert.deepEqual(parseYaml(after).agents.extra, ['software-architect', 'frontend-engineer', 'ai-engineer']);
-  assert.match(after, /- software-architect # leads the API work/);
-  assert.match(after, /# owner note: keep tech-lead in mind/, 'comments outside agents.extra are untouched');
-  assert.ok(r.log.some((l) => l.includes('"tech-lead" → "software-architect"')));
-  assert.equal(update(dir).ops.some((o) => o.path === 'vectora-kit.yml'), false, 'a second update changes nothing');
-
-  writeFileSync(yml, readFileSync(yml, 'utf8').replace(/ {2}extra:\n( {4}- .*\n)+/, '  extra: [knowledge-curator, sre]\n'));
-  update(dir);
-  assert.deepEqual(parseYaml(readFileSync(yml, 'utf8')).agents.extra, ['context-engineer', 'sre']);
-});
-
-test('agent migration: column-0 comments, CRLF, commented flow lists and inherited keys', (t) => {
-  const dir = tmp(t, 'yaml-edges');
-  const f = join(dir, 'vectora-kit.yml');
-  // a comment at column 0 inside agents: does not end the block
-  writeFileSync(f, 'agents:\n  profile: core\n# project note\n  extra:\n    - tech-lead\n');
-  assert.match(migrateRetiredAgents(f), /- software-architect/);
-  // CRLF files keep CRLF on every line
-  writeFileSync(f, 'agents:\r\n  profile: core\r\n  extra: [pr-reviewer]\r\nmemory:\r\n  enabled: true\r\n');
-  const crlf = migrateRetiredAgents(f);
-  assert.equal(crlf, 'agents:\r\n  profile: core\r\n  extra: [code-reviewer]\r\nmemory:\r\n  enabled: true\r\n');
-  // a flow list followed by a comment with brackets
-  writeFileSync(f, 'agents:\n  extra: [tech-lead] # keep [x]\n');
-  assert.equal(migrateRetiredAgents(f), 'agents:\n  extra: [software-architect] # keep [x]\n');
-  // names of Object.prototype members are not agents and are left alone
-  writeFileSync(f, 'agents:\n  extra: [constructor, toString, pr-reviewer]\n');
-  assert.equal(migrateRetiredAgents(f), 'agents:\n  extra: [constructor, toString, code-reviewer]\n');
-  // nothing to migrate → no write
-  writeFileSync(f, 'agents:\n  extra: [sre]\n');
-  assert.equal(migrateRetiredAgents(f), null);
-});
-
-test('successorOf ignores inherited keys and stops on cycles', () => {
-  const c = { retiredAgents: { a: 'b', b: 'a', x: 'y' } };
-  assert.equal(successorOf(c, 'constructor'), 'constructor');
-  assert.equal(successorOf(c, 'x'), 'y');
-  assert.equal(typeof successorOf(c, 'a'), 'string');
 });
 
 test('update keeps project-owned seed files and the project part of AGENTS.md', (t) => {
