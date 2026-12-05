@@ -3,7 +3,7 @@
 Status: proposed
 Date: 2026-11-30
 Deciders: repository owner; council: not convened (to be reviewed by the Architecture Council before acceptance)
-Refined by: [0015](0015-vectora-kit-file-names.md), [0016](0016-framework-folders-in-vectora-kit.md)
+Refined by: [0015](0015-vectora-kit-file-names.md), [0016](0016-framework-folders-in-vectora-kit.md), [0017](0017-distribution-through-npm.md)
 
 ## Context
 
@@ -20,7 +20,7 @@ A framework copied into a project as files cannot be updated without overwriting
 Option 3.
 
 - `vectora-kit/manifest.json` classifies every path. Managed files are framework-owned. Seed files are created once and belong to the project. Blocks are shared files where Vectora Kit owns only a marked block, merged npm scripts or deny rules, or a line.
-- `vectora-kit init | update | status` (`bin/vectora-kit.mjs`), run straight from the GitHub repository with `npx vectora-os/kit init`; publishing to npm is optional and not required. State lives in `vectora-kit/lock.json`, which the project commits.
+- `vectora-kit init | update | status` (`bin/vectora-kit.mjs`), run with `npx @vectora-os/kit init` without a global install ([ADR 0017](0017-distribution-through-npm.md)). State lives in `vectora-kit/lock.json`, which the project commits.
 - Update rules: an unchanged file is replaced; a locally changed file is kept, and when the framework also changed it, the new version is written as `<file>.vectora-new`; deletions are respected.
 - `vectora-kit.yml` holds the project, its stack (with stack-based agent activation), profile, memory, quality strictness and runtimes. It is injected into generated agents as Project context.
 - Profiles are files in `.agents/profiles/`.

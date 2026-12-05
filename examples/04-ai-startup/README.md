@@ -11,7 +11,7 @@ package.json
 ## Install
 
 ```bash
-npx vectora-os/kit init --profile ai-company --runtimes claude,codex,opencode
+npx @vectora-os/kit init --profile ai-company --runtimes claude,codex,opencode
 ```
 
 Installer notes:

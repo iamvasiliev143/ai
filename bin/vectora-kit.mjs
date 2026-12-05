@@ -6,7 +6,7 @@
 //   vectora-kit --version
 // What is installed and how: vectora-kit/manifest.json (managed / seed / blocks). State: <dir>/vectora-kit/lock.json.
 // File names: scripts/lib/kit-files.mjs.
-// Run without installing: npx vectora-os/kit init
+// Run without installing: npx @vectora-os/kit init
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -23,7 +23,7 @@ import { BLOCK_RE, CONFIG_FILE, HASH_BLOCK_RE, LOCK_FILE, MARK, NEW_SUFFIX, SCRI
 
 export const SOURCE = resolve(import.meta.dirname, '..');
 export const VERSION = JSON.parse(readFileSync(join(SOURCE, 'package.json'), 'utf8')).version;
-const FRAMEWORK_ONLY_SCRIPTS = new Set(['test']);
+const FRAMEWORK_ONLY_SCRIPTS = new Set(['test', 'prepublishOnly']);
 
 const norm = (buf) => buf.toString('utf8').replace(/\r\n/g, '\n');
 export const hash = (buf) => createHash('sha256').update(norm(buf)).digest('hex').slice(0, 16);

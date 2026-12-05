@@ -13,7 +13,7 @@ Dockerfile
 ## Install
 
 ```bash
-npx vectora-os/kit init 
+npx @vectora-os/kit init 
 ```
 
 Installer notes:
