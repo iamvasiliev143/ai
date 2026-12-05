@@ -6,13 +6,14 @@
 //   npm run council -- tally <dir> --council <name> [--json] [--out <file>]
 //   npm run council -- charters
 // Exit code: 0 — tally produced (any outcome); 1 — invalid input.
+import { findRoot, kitPath } from './lib/layout.mjs';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseFrontmatter } from './lib/org.mjs';
 import { cliArgs, isMain } from './lib/entry.mjs';
 import { detectPackageManager, scriptHint } from './lib/package-manager.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 const VOTES = new Set(['approve', 'conditional', 'reject', 'abstain']);
 
 export function loadCharters(file = join(root, 'policies', 'councils.json')) {

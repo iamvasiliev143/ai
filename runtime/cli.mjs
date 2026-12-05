@@ -9,6 +9,7 @@
 //   approve <run-id> <step> | fail <run-id> <step> [--reason text]
 //   review [--base main] [--files a,b]                reviewers for changed files
 //   evaluate handoff <file> [--card <file>] | evaluate case <case.md> <result.md> | evaluate quality <suite.md> <id> <answer.md>
+import { findRoot, kitPath } from '../scripts/lib/layout.mjs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { outsideSpecialists, route } from './router.mjs';
@@ -21,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { cliArgs } from '../scripts/lib/entry.mjs';
 import { detectPackageManager, scriptHint } from '../scripts/lib/package-manager.mjs';
 
-const root = resolve(import.meta.dirname, '..');
+const root = findRoot(import.meta.dirname);
 const argv = cliArgs();
 const org = (args) => scriptHint(detectPackageManager(root), 'org', args);
 const flags = new Set(['--profile', '--budget', '--workflow', '--handoff', '--reason', '--base', '--files', '--card', '--dir']);

@@ -4,6 +4,7 @@
 // Step states: pending → in_progress → done | waiting_approval → done; failures retry up to 3 times, then blocked.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { kitPath } from '../scripts/lib/layout.mjs';
 import { loadContext, renderContext } from './memory-loader.mjs';
 import { renderTaskCard } from './task-planner.mjs';
 import { checkHandoff } from './evaluator.mjs';
@@ -73,7 +74,7 @@ export function dispatch(root, id, n, { dir } = {}) {
   } else {
     for (const a of step.assignees) {
       const pack = loadContext(root, a.assignee, `${run.request} ${step.action} ${step.output}`);
-      parts.push(`\n## Delegation to \`${a.assignee}\`\n\nStart a separate session with this agent (Claude Code: the \`${a.assignee}\` subagent; Codex: the \`${a.assignee}\` agent) and give it this card.\n\n${renderContext(pack)}\n\nFinish with a handoff report (templates/handoff-report.md); then: \`${completeCmd}\`.\n`);
+      parts.push(`\n## Delegation to \`${a.assignee}\`\n\nStart a separate session with this agent (Claude Code: the \`${a.assignee}\` subagent; Codex: the \`${a.assignee}\` agent) and give it this card.\n\n${renderContext(pack)}\n\nFinish with a handoff report (${kitPath(root, 'templates/handoff-report.md')}); then: \`${completeCmd}\`.\n`);
     }
   }
   const promptPath = join(runsDir(root, dir), id, `step-${n}.md`);

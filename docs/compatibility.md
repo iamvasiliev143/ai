@@ -10,7 +10,7 @@ Vectora Kit follows [Semantic Versioning](https://semver.org/). The version is i
 | New agents, skills, workflows, profiles, runtimes, commands; backward-compatible schema additions | minor |
 | Content fixes and clarifications, bug fixes in tooling | patch |
 
-Migrations between major versions are described in the changelog and handled by `vectora-kit update` where possible (for example, files generated before 1.0 are recognized and replaced).
+Migrations between major versions are described in the changelog and handled by `vectora-kit update` where possible.
 
 ## Requirements
 

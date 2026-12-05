@@ -4,6 +4,7 @@
 import { configFile, profileFromEnv } from './kit-files.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { kitPath } from './layout.mjs';
 import { parseYaml } from './yaml.mjs';
 import { loadSkillsLock } from './skills-lock.mjs';
 
@@ -177,8 +178,7 @@ export function loadConfig(root) {
   return { ...DEFAULT_CONFIG, ...raw, profiles, file: existsSync(file) ? file : null, project: loadProjectConfig(root) };
 }
 
-// Project config: vectora-kit.yml at the repository root (project, stack, agents, memory, quality, runtimes);
-// the pre-3.0 .aios.yml is read with a warning (scripts/lib/kit-files.mjs).
+// Project config: vectora-kit.yml at the repository root (project, stack, agents, memory, quality, runtimes).
 export function loadProjectConfig(root) {
   const name = configFile(root);
   if (!name) return null;
@@ -244,7 +244,7 @@ export function activeAgentIds(agents, config, name, { extra = [] } = {}) {
 
 // Metric ids from the metrics dictionary: first-column backticked ids of its tables.
 export function loadMetricIds(root) {
-  const file = join(root, 'docs', 'organization', 'metrics.md');
+  const file = join(root, kitPath(root, 'docs/organization/metrics.md'));
   if (!existsSync(file)) return null;
   const ids = new Set();
   for (const m of readFileSync(file, 'utf8').matchAll(/^\|\s*`([a-z0-9-]+)`\s*\|/gm)) ids.add(m[1]);

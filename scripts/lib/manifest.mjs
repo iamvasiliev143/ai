@@ -38,7 +38,7 @@ export function classify(manifest, path) {
   return 'project';
 }
 
-const SKIP = new Set(['.git', 'node_modules', '.runs', '.aios']); // .aios: pre-3.0 install state
+const SKIP = new Set(['.git', 'node_modules', '.runs']);
 
 // All files of the framework source by class: { managed: [...], seed: [...] } (posix paths).
 export function frameworkFiles(root, manifest) {

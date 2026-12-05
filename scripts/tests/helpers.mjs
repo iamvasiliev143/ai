@@ -34,7 +34,7 @@ export function makeRepo(files) {
   return {
     root,
     run(script, ...args) {
-      const r = spawnSync(process.execPath, [join(root, SCRIPTS[script]), ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, VECTORA_PROFILE: '', AI_ORG_PROFILE: '' } });
+      const r = spawnSync(process.execPath, [join(root, SCRIPTS[script]), ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, VECTORA_PROFILE: '' } });
       return { code: r.status, out: `${r.stdout}${r.stderr}` };
     },
     cleanup() {

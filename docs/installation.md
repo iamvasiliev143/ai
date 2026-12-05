@@ -38,9 +38,11 @@ The rules are in the framework's installation manifest (`vectora-kit/manifest.js
 
 | Class | Examples | On `update` |
 | --- | --- | --- |
-| **managed** — framework files | `.agents/`, `workflows/`, `playbooks/`, `templates/`, `checklists/`, `standards/`, `policies/`, `prompts/`, `runtime/`, `scripts/`, `evals/`, `integrations/`, framework docs in `docs/` | Replaced if you did not change them; if you did, yours is kept and the new version is written next to it as `<file>.vectora-new` |
+| **managed** — framework files | `.agents/` and `policies/` at the root; everything else in `vectora-kit/`: `vectora-kit/workflows/`, `vectora-kit/playbooks/`, `vectora-kit/templates/`, `vectora-kit/checklists/`, `vectora-kit/standards/`, `vectora-kit/prompts/`, `vectora-kit/runtime/`, `vectora-kit/scripts/`, `vectora-kit/evals/`, `vectora-kit/integrations/`, `vectora-kit/docs/` | Replaced if you did not change them; if you did, yours is kept and the new version is written next to it as `<file>.vectora-new` |
 | **seed** — project-owned starting points | `vectora-kit.yml`, `docs/glossary.md`, `docs/adr/README.md`, `project-brain/context/*`, `.github/` workflow and PR template | Created once if missing, never touched again |
 | **blocks** — shared files | `AGENTS.md` and `docs/README.md` (a block between `vectora-kit:start`/`vectora-kit:end` markers), `.gitignore` (a marked block), `CLAUDE.md` (`@AGENTS.md` line), `package.json` (scripts), `.claude/settings.json` (deny rules) | Only the Vectora Kit part is refreshed; everything else in the file stays yours |
+
+In the framework source repository the same folders live at the root; the installer places them under `vectora-kit/` and rewrites links and paths in the files it copies, so the project root keeps only what the project owns or tunes ([ADR 0016](framework/adr/0016-framework-folders-in-vectora-kit.md)).
 
 Existing files are never overwritten on `init`: a framework file that already exists with different content gets an `.vectora-new` sibling. An npm script name that already exists (for example `check`) is installed as `vectora:check`.
 
@@ -62,10 +64,6 @@ npx vectora-os/kit status        # installed version, files you changed, pending
 | unchanged | removed from the framework | deleted |
 
 `vectora-kit.yml` belongs to the project and is not replaced. The one exception is a migration: when agents are merged ([ADR 0009](framework/adr/0009-minimal-agent-roster.md)), `update` renames them to their successors in `agents.extra` and lists each rename; comments and the rest of the file stay as they were.
-
-### From a version before 3.0
-
-Before 3.0 the files had the old name "aios" ([ADR 0015](framework/adr/0015-vectora-kit-file-names.md)). `update` renames them: `.aios.yml` → `vectora-kit.yml`, `.aios/lock.json` → `vectora-kit/lock.json`, the `aios:start`/`aios:end` block markers → `vectora-kit:start`/`vectora-kit:end`, `<file>.aios-new` → `<file>.vectora-new`, and the npm script `aios:<name>` → `vectora:<name>`. `npm run setup:ai` replaces `.cursor/rules/aios.mdc` and `.windsurf/rules/aios.md`. Rename `AI_ORG_PROFILE` to `VECTORA_PROFILE` yourself, for example in CI. Until 4.0 the old names are still read, with a warning.
 
 Merge `.vectora-new` files with your editor or an agent (`skill-engineer` for skills, `agent-engineer` for agents), delete them, then run `npm run catalog && npm run setup:ai && npm run check`.
 
